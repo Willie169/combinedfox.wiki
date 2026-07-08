@@ -1,0 +1,184 @@
+### Explanations
+
+This explanation assumes Enhanced Tracking Protection (ETP) is set to Strict Mode, which is set in arkenfox user.js with `user_pref("browser.contentblocking.category", "strict");` and overriding it is not supported.
+
+#### Firefox Cookies and Supercookies
+
+- [Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI)](https://blog.mozilla.org/security/2021/02/23/total-cookie-protection): Included in Enhanced Tracking Protection (ETP) Strict Mode. Work by maintaining a separate cookie jar for each website you visit. Any time a website, or third-party content embedded in a website, deposits a cookie in your browser, that cookie is confined to the cookie jar assigned to that website, such that it is not allowed to be shared with any other website.
+- [State Partitioning](https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/State_Partitioning): Enabled by default for all users.
+  - Network Partitioning: Networking-related APIs are not intended to be used for websites to store data, but they can be abused for cross-site tracking. As such, the following network APIs and caches are permanently partitioned by the top-level site: HTTP Cache, Image Cache, Favicon Cache, Connection Pooling, Script Cache, Stylesheet Cache, DNS, HTTP Authentication, Alt-Svc, Speculative Connections, Fonts & Font Cache, HSTS, OCSP, Intermediate CA Cache, TLS Client Certificates, TLS Session Identifiers, Prefetch, Preconnect, CORS-preflight Cache, WebRTC deviceID, Backward/forward cache (bfcache).
+  - Dynamic State Partitioning: To prevent JavaScript-accessible storage APIs from being used for cross-site tracking, accessible storage is partitioned by top-level site. To improve web compatibility, Firefox currently includes some heuristics to grant unpartitioned access to cookies automatically to third parties that receive user interaction. These heuristics are intended to allow some third-party integrations that are common on the web to continue to function.
+- [Fission / Site Isolation](https://wiki.mozilla.org/Project_Fission): Site Isolation is a security feature that offers additional protection in case of large classes of security bugs. Site Isolation safely sandboxes web pages and web frames, isolating them from each other, further strengthening Firefox security. Fission is added in Firefox for Android in [version 147.0](https://www.firefox.com/en-US/firefox/android/147.0/releasenotes). To check it, go to <about:config>, and `fission.autostart` should be `true` if Fission is enabled.
+- First Party Isolation: Replaced by Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI).
+- [Firefox Multi-Account Containers (MAC)](https://addons.mozilla.org/en-US/firefox/addon/multi-account-containers): Use if you want to keep different set of cookies such as login info for a site. If you have no such need, not using it will have no direct impact on your privacy when using Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI).
+
+Disabling Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) will expose you to cross-site cookies, which weaken your privacy a lot. Therefore:
+
+<ul>
+<li>Do not use cookie-related extensions that don't work well with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) and/or Multi-Account Containers, such as Cookie AutoDelete.</li>
+<li>Due to <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1767271">Bug 1767271</a>, adding a site to cookie-clearing exception will also disable it from Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI). Thus, do not add any cookie-clearing exception for untrusted sites. If you want some cookies to be preserved just disable cookie clearing. This will have no direct impact on your privacy when using Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) except for the scenario that you also change your IP address, at which you should consider clearing cookies for anonymity.</li>
+<li>You can view, delete, edit, import, and export cookies using an extension that is compatible with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) and Multi-Account Containers. I recommend Cookie Manager. Refer to [Cookie Manager](#cookie_manager) for more information.</li>
+</ul>
+
+#### Firefox Fingerprint
+
+According to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/arkenfox/user.js/wiki/3.3-Overrides-%5BTo-RFP-or-Not%5D#-summary), a fingerprint protection should protect the real value of each metric, and a script that swallows a randomized value is a naive script. However, all randomizing is detectable. A script that does this is called advanced and varies by scripts. Only Tor Browser and Mullvad Browser with a truthworthy VPN can confidently address advanced scripts due to enough metrics covered and a large crowd. Refer to [Tor Browser](#tor-browser) and [Mullvad Browser](#mullvad-browser) sections for more information.
+
+- [fingerprintingProtection / Fingerprinting Protection (FPP)](https://wiki.mozilla.org/Fingerprinting): FPP is a built-in feature in Firefox that is enabled in Enhanced Tracking Protection (ETP) Strict Mode. As of Firefox 151 Release, last updated 5/12/26, the following protections are enabled:
+  - CanvasRandomization
+  - EfficientCanvasRandomization
+  - FontVisibilityLangPack
+  - JSMathFdlibm
+  - MaxTouchPointsCollapse
+  - NavigatorHWConcurrencyTiered
+  - ScreenAvailToResolution
+- [resistfingeprinting / Resist Fingerprinting (RFP)](https://support.mozilla.org/en-US/kb/resist-fingerprinting): RFP is a built-in solution in Firefox that blocks or randomizes many metrics without requiring a crowd like Tor Browser. However, expect site-breakings when using it, which is mostly due to canvas randomizing. Do not use CanvasBlocker, My Fingerprint, or any other fingerprint extensions when using resistfingerprinting (RFP). For people with higher threat model, consider enabling it. Refer to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/arkenfox/user.js/wiki/3.3-Overrides-%5BTo-RFP-or-Not%5D), [Mozilla Support](https://support.mozilla.org/en-US/kb/resist-fingerprinting), and [MozillaWiki Security/Fingerprinting](https://wiki.mozilla.org/Security/Fingerprinting) for more information. According to [Mozilla Support](https://support.mozilla.org/en-US/kb/resist-fingerprinting), it contains the following changes:
+  - When a website extracts an image from a canvas element, the returned value is random noise to prevent canvas fingerprinting. This can manifest as strange unexpected vertical lines appears as graphic artifacts.
+  - The timezone is reported as UTC or Icelandic.
+  - Math operations in JavaScript may report slightly different values than regular.
+  - The locale is reported as en-US.
+  - The only fonts available to be used by websites are those pre-installed in the Operating System. This also excludes fonts in language packs.
+  - Several properties of the navigator object are fixed, including the hardware concurrency value, application version and build ID. The User Agent version is reported to be the major version (for example, 119.0 instead of 119.1).
+  - Without granting any permission, only one camera and microphone are reported as media devices. Certain device errors may be reported as “not allowed” instead of “not found”. Device Change events are not reported.
+  - Video and Audio Streams Labels are fixed to “Internal Camera” or “Internal Microphone”.
+  - Media Capabilities are reported as being supported, smooth and not power efficient.
+  - The Video Facing Mode is a fixed value.
+  - The preferred sample rate for Audio is reported as 44100, and the sample rate is reported as 48000.
+  - The Audio Context latency is fixed, and the number of maximum channels is reported as 2.
+  - No gamepads are ever reported as present.
+  - The Network Connection type is reported as “Unknown”.
+  - On macOS, the OS Font Smoothing preference is not respected.
+  - All Device Sensors are disabled.
+  - The frame rate is locked at 60fps.
+  - The precision of all reported timestamps, timers and clocks are reduced to 16.67ms (to match 60fps).
+  - The Outer Window dimensions are reported to be the same as the inner window dimensions.
+  - The window.screenX and screenY properties, as well as mozInnerScreenX and mozInnerScreenY, and event screen coordinates are always reported as 0,0.
+  - The screen top, left, width and height, and screen available top, left, width and height are all reported the same as the window inner dimensions.
+  - The Screen Pixel Depth is reported as 24.
+  - The device pixel ratio is reported as 2.0.
+  - The CSS Resolution is reported as the zoom level, instead of taking into account the true device pixel ratio.
+  - The screen orientation is set to Landscape, as the screen angle is set to 0. OrientationChanged events are suppressed.
+  - The Radius, Rotation and Force attributes of Touch Events are set to 0.
+  - The Max Touch Pointers for Pointer Events is set to 0.
+  - Several Pointer Event attributes, such as Tilt and Pressure, are set to constant values.
+  - All pointer events are set to come from a single primary pointing device.
+  - The pointer capabilities are reported to be Coarse (Android) or Fine & Hover (Desktop).
+  - The key codes for Keyboard Events are modified to avoid leaking the keyboard layout.
+  - The WebSpeech API does not report any available voices.
+  - CSS will report the preferred color scheme as Light.
+  - CSS will report preferred reduced motion as False.
+  - CSS will report preferred contrast as No Preference.
+
+I utilize [CanvasBlocker](https://github.com/kkapsner/CanvasBlocker) and [My Fingerprint](https://github.com/omegaee/my-fingerprint) to spoof more metrics on top of fingerprintingProtection (FPP). Refer to [CanvasBlocker](#canvasblocker) and [My Fingerprint](my_fingerprint) for my settings. The reason to use two extensions is to spoof metrics that are not supported by one of them.
+
+My settings of them make more scripts naive and are arguably harder to detect than Block Fingerprint of Brave browser in tests. In [CanvasBlocker Detection test](https://canvasblocker.kkapsner.de/test/detectionTest.html), it only fails `known pixel value test 10: API tampering detected`, which is an [known issue of CanvasBlocker](https://github.com/kkapsner/CanvasBlocker/issues/593), while Block Fingerprint of Brave browser fails `error properties: API tampering detected`, `known pixel value test 1: API tampering detected`, `known pixel value test 10: API tampering detected`, and `readout - in - out test: API tampering detected`. In [CanvasBlocker webGL test](https://canvasblocker.kkapsner.de/test/webGL-Test.html), it has stealthy parameter spoofing and consistent offscreen canvas spoofing, while [using only CanvasBlocker fails the later](https://github.com/kkapsner/CanvasBlocker/issues/473) and using My Fingerprint only doesn't spoof parameter. See [Bug 1390089](https://bugzilla.mozilla.org/show_bug.cgi?id=1390089) for more information about offscreen canvas. Keep in mind that it does not, never has claimed to, and likely never will defeat advanced fingerprinting.
+
+However, this comes with a price that the performance becomes slower due to fingerprint randomization process, which can be tested on [CanvasBlocker performance test](https://canvasblocker.kkapsner.de/test/performanceTest.html).
+
+### Firefox Referrer Policy
+
+The HTTP `Referer` request header contains the absolute or partial address from which a resource has been requested. There are problematic uses such as tracking or stealing information, or even just side effects such as inadvertently leaking sensitive information.
+
+`Referrer`-Policy header: The `Referrer`-Policy header provides fine-grained control over how and when browsers transmit the Referer header.
+- `no-referrer`: Never send the Referer header.
+- `same-origin`: Send the `Referrer` header, but only on same-origin requests.
+- `strict-origin`: Send the `Referrer` header to all origins, but only include the URL without the path (e.g., `https://example.com/`).
+- `strict-origin-when-cross-origin`: Send the full `Referrer` header on same-origin requests and only the URL without the path on cross-origin requests.
+
+The following settings in Firefox control `Referrer`-Policy:
+- `network.http.referer.defaultPolicy`: set the default referrer policy (default 2)
+  - 0 = `no-referrer`
+  - 1 = `same-origin`
+  - 2 = `strict-origin-when-cross-origin`
+- `network.http.referer.defaultPolicy.pbmode`: same as `network.http.referer.defaultPolicy` but only for Private Browsing (default 2)
+- `network.http.referer.defaultPolicy.trackers`: same as `network.http.referer.defaultPolicy` but only for trackers (default 2)
+- `network.http.referer.defaultPolicy.trackers.pbmode`: same as `network.http.referer.defaultPolicy.trackers` but only for Private Browsing (default 2)
+- `network.http.sendRefererHeader`: controls whether or not to send a referrer regardless of origin (default 2)
+  - 0 = never send the header
+  - 1 = send the header only when clicking on links and similar elements
+  - 2 = send on all requests (e.g. images, links, etc.)
+- `network.http.referer.trimmingPolicy`: controls how much referrer to send regardless of origin (default 0). There's no need to set it other than 0. Only cross-origin requests matter.
+  - 0 = send the full URL
+  - 1 = send the URL without its query string
+  - 2 = only send the origin
+- `network.http.referer.XOriginTrimmingPolicy`: same as `network.http.referer.trimmingPolicy` but only for referrers across origins (default 0, 2 recommended by me and used in arkenfox).
+- `network.http.referer.XOriginPolicy`: controls whether or not to send a referrer across origins (default 0)
+  - 0 = (default) send the referrer in all cases
+  - 1 = send a referrer only when the base domains are the same
+  - 2 = send a referrer only on same-origin
+- `network.http.referer.spoofSource`: (default false). False is recommended since spoofing can affect Cross-Site Request Forgery (CSRF) protection according to [arkenfox](https://github.com/arkenfox/user.js/blob/master/user.js).
+  - false = use real referrer
+  - true = spoof with URI of the current request
+- `network.http.referer.disallowCrossSiteRelaxingDefault`: controls whether or not a referrer across origins can relax default `Referrer`-Policy, true means not (default true)
+- `network.http.referer.disallowCrossSiteRelaxingDefault.pbmode`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for Private Browsing (default true)
+- `network.http.referer.disallowCrossSiteRelaxingDefault.top_navigation`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for top navigations (default false due to [Bug 1734328](https://bugzilla.mozilla.org/show_bug.cgi?id=1734328), ETP Strict Mode set to true).
+- `network.http.referer.disallowCrossSiteRelaxingDefault.pbmode.top_navigation`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for Private Browsing (default true)
+
+### Firefox WebGPU
+
+To enable WebGPU in Firefox, go to <about:config>, and set `dom.webgpu.enabled` and `gfx.webrender.all` to `true`. This may not work on some GPUs and platforms.
+
+### Firefox for Android Debug Menu
+
+To enable Debug menu in Firefox for Android and its forks, go to Settings > About Firefox (or fork's name), and click Firefox's (or fork's) logo five times. Entries such as Install extension from file and Secret Settings will be shown in Settings.
+
+### Tests
+
+Refer to arkenfox wiki:
+- [Appendix A Test Sites](https://github.com/arkenfox/user.js/wiki/Appendix-A-Test-Sites)
+- [Appendix B Test Sites [Fingerprinting]](https://github.com/arkenfox/user.js/wiki/Appendix-B-Test-Sites-%5BFingerprinting%5D)
+
+### Cross-Site Leaks (XS-Leaks)
+
+For people with higher threat model only.
+
+According to [XS-Leaks Wiki](https://xsleaks.dev),
+
+<blockquote>Cross-site leaks (aka XS-Leaks, XSLeaks) are a class of vulnerabilities derived from side-channels built into the web platform. They take advantage of the web’s core principle of composability, which allows websites to interact with each other, and abuse legitimate mechanisms to infer information about the user.</blockquote>
+
+Virtually all browsers, including Tor Browser, are subjected to it. You can test it on [XSinator XS-Leak Browser Test Suite](https://xsinator.com/testing.html). Note that many tests may have different results on multiple runs on the same setup and may be influenced by features such as fingerprint spoofing.
+
+Refer to:
+- [XSinator.com: From a Formal Model to the Automatic Evaluation of Cross-Site Leaks in Web Browsers (paper)](https://xsinator.com/paper.pdf)
+- [XS-Leaks Wiki](https://xsleaks.dev)
+- [MDN](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XS-Leaks)
+- [Bug 1742425](https://bugzilla.mozilla.org/show_bug.cgi?id=1742425)
+
+### Tor Browser
+
+<blockquote>Tor Browser is a privacy-focused web browser that routes your traffic through the Tor network, hiding your real IP address, preventing tracking, and protecting you against surveillance and censorship. Tor Browser uses the Tor network to protect your privacy and anonymity.
+
+Tor is a program you can run on your computer that helps keep you safe on the Internet. It protects you by bouncing your communications around a distributed network of relays run by volunteers all around the world: it prevents somebody watching your Internet connection from learning what sites you visit, and it prevents the sites you visit from learning your physical location. This set of volunteer relays is called the Tor network.</blockquote>
+
+Tor Browser uses [resistfingeprinting (RFP)](https://support.mozilla.org/en-US/kb/resist-fingerprinting) and letterboxing as well as other anti-fingerprinting features to mitigate browser fingerprinting and protect user privacy and achieve nearly identical fingerprint across its users. Expect site-breakings when using it.
+
+It is recommended to use Tor Browser instead of normal browsers like Firefox and Brave if your thread model calls for it or for accessing hidden services.
+
+Tor Browser includes NoScript by default to help control JavaScript. It's strongly discouraged to install new add-ons or change configs in Tor Browser because they can compromise your privacy and security by making your fingerprint unique.
+
+Refer to [Tor Project](www.torproject.org) for more information.
+
+### Mullvad Browser
+
+<blockquote>By using a trustworthy VPN in combination with a privacy-focused browser, you can put up a better resistance against the mass surveillance of today. That's why Mullvad partnered with the Tor Project to develop Mullvad Browser – a browser designed to minimize tracking and fingerprints.</blockquote>
+
+Mullvad Browser is roughly the Tor Browser without the Tor Network, typically used with a trustworthy VPN. Mullvad Browser uses [resistfingeprinting (RFP)](https://support.mozilla.org/en-US/kb/resist-fingerprinting) and letterboxing as well as other anti-fingerprinting features to mitigate browser fingerprinting and protect user privacy and achieve nearly identical fingerprint across its users. Expect site-breakings when using it.
+
+<blockquote>
+Differences with Tor Browser:
+- No Tor Network patches
+- No multilanguage support
+- No onboarding patches
+- Different branding/installer metadata
+- WebRTC is enabled
+- Web Audio API is enabled (needed for WebRTC)
+- uBlock Origin / Mullvad Browser Extension
+- NoScript Cross-tab Identity Leak Protection is disabled by default
+- Mullvad DoH
+- A Tor Browser specific cryptocurrency targeted protection is removed
+- No drag and drop protections (it's a specific proxy-bypass measure)
+- No download warning popup (the one that says that you should use Tails to open downloads)
+</blockquote>
+
+Refer to [Mullvad](https://mullvad.net/en/browser) and [Tor Project](https://support.torproject.org/mullvad-browser/faqs) for more information.
+
