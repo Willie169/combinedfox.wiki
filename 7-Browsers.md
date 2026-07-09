@@ -1,5 +1,3 @@
-### Browsers
-
 ### Tor Browser
 
 <blockquote>Tor Browser is a privacy-focused web browser that routes your traffic through the Tor network, hiding your real IP address, preventing tracking, and protecting you against surveillance and censorship. Tor Browser uses the Tor network to protect your privacy and anonymity.

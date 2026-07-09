@@ -1,5 +1,3 @@
-### 3. Backup
-
 The easiest and complete way to backup is to copy and paste your entire profile folder when Firefox is closed. Just backing up `prefs.js` file is not enough and not recommended.
 
 To find your profile folder, go to <about:support> in Firefox, find the **Profile Directory** or **Profile Folder** item in the **Application Basics**, which is typically about 9th to 11th, and click **Open Directory** or **Open Folder** button.

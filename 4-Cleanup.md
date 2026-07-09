@@ -1,5 +1,3 @@
-### 4. Cleanup
-
 Run arkenfox's cleanup script for the existing profile you want to apply or update combinedfox for:
 - macOS and Linux: [prefsCleaner.sh](https://github.com/arkenfox/user.js/raw/refs/heads/master/prefsCleaner.sh)
 - Windows: [prefsCleaner.bat](https://github.com/arkenfox/user.js/raw/refs/heads/master/prefsCleaner.bat)

@@ -1,5 +1,3 @@
-### 6. Apply and Update
-
 A [Cleanup](https://github.com/Willie169/combinedfox/wiki/4-Cleanup) is necessary before Update.
 
 For the initial Apply, either use a new profile, which can be created in New or Profiles entry of Firefox application menu at the top right, or do a [Cleanup](https://github.com/Willie169/combinedfox/wiki/4-Cleanup).

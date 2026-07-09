@@ -1,5 +1,3 @@
-### Home
-
 - [1. User.js](https://github.com/Willie169/combinedfox/wiki/1-User.js)
 - [2. Content](https://github.com/Willie169/combinedfox/wiki/2-Content)
 - [3. Backup](https://github.com/Willie169/combinedfox/wiki/3-Backup)

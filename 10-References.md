@@ -1,5 +1,3 @@
-### References
-
 - <https://api-dashboard.search.brave.com/app/documentation/news-search/query>
 - <https://assets.ironfoxoss.org/ublock/assets.jsont>
 - <https://blog.mozilla.org/security/2021/01/26/supercookie-protections>

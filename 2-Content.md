@@ -1,5 +1,3 @@
-### 2. Content
-
 combinedfox contains the following content applied in the following order (the later overrides the former):
 - [arkenfox user.js](https://raw.githubusercontent.com/arkenfox/user.js/refs/heads/master/user.js)
 - [Betterfox Peskyfox.js](https://github.com/yokoffing/Betterfox/raw/refs/heads/main/Peskyfox.js)

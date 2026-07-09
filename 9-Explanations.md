@@ -1,5 +1,3 @@
-### Explanations
-
 This explanation assumes Enhanced Tracking Protection (ETP) is set to Strict Mode, which is set in arkenfox user.js with `user_pref("browser.contentblocking.category", "strict");` and overriding it is not supported.
 
 #### Firefox Cookies and Supercookies

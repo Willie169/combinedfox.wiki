@@ -1,5 +1,3 @@
-### 5. Overrides
-
 combinedfox includes hundreds of preference changes from various sources. Since everybody has their own mileage, threat model, and habits, almost everyone will need some overrides.
 
 Remember that if a preference is listed multiple times, then the last value would override the others. Your overrides are applied the last, which means that they will override values in combinedfox and be the final values.
