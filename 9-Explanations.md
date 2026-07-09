@@ -122,12 +122,6 @@ To enable WebGPU in Firefox, go to <about:config>, and set `dom.webgpu.enabled` 
 
 To enable Debug menu in Firefox for Android and its forks, go to Settings > About Firefox (or fork's name), and click Firefox's (or fork's) logo five times. Entries such as Install extension from file and Secret Settings will be shown in Settings.
 
-### Tests
-
-Refer to arkenfox wiki:
-- [Appendix A Test Sites](https://github.com/arkenfox/user.js/wiki/Appendix-A-Test-Sites)
-- [Appendix B Test Sites [Fingerprinting]](https://github.com/arkenfox/user.js/wiki/Appendix-B-Test-Sites-%5BFingerprinting%5D)
-
 ### Cross-Site Leaks (XS-Leaks)
 
 For people with higher threat model only.
@@ -144,41 +138,9 @@ Refer to:
 - [MDN](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XS-Leaks)
 - [Bug 1742425](https://bugzilla.mozilla.org/show_bug.cgi?id=1742425)
 
-### Tor Browser
+### Tests
 
-<blockquote>Tor Browser is a privacy-focused web browser that routes your traffic through the Tor network, hiding your real IP address, preventing tracking, and protecting you against surveillance and censorship. Tor Browser uses the Tor network to protect your privacy and anonymity.
-
-Tor is a program you can run on your computer that helps keep you safe on the Internet. It protects you by bouncing your communications around a distributed network of relays run by volunteers all around the world: it prevents somebody watching your Internet connection from learning what sites you visit, and it prevents the sites you visit from learning your physical location. This set of volunteer relays is called the Tor network.</blockquote>
-
-Tor Browser uses [resistfingeprinting (RFP)](https://support.mozilla.org/en-US/kb/resist-fingerprinting) and letterboxing as well as other anti-fingerprinting features to mitigate browser fingerprinting and protect user privacy and achieve nearly identical fingerprint across its users. Expect site-breakings when using it.
-
-It is recommended to use Tor Browser instead of normal browsers like Firefox and Brave if your thread model calls for it or for accessing hidden services.
-
-Tor Browser includes NoScript by default to help control JavaScript. It's strongly discouraged to install new add-ons or change configs in Tor Browser because they can compromise your privacy and security by making your fingerprint unique.
-
-Refer to [Tor Project](www.torproject.org) for more information.
-
-### Mullvad Browser
-
-<blockquote>By using a trustworthy VPN in combination with a privacy-focused browser, you can put up a better resistance against the mass surveillance of today. That's why Mullvad partnered with the Tor Project to develop Mullvad Browser – a browser designed to minimize tracking and fingerprints.</blockquote>
-
-Mullvad Browser is roughly the Tor Browser without the Tor Network, typically used with a trustworthy VPN. Mullvad Browser uses [resistfingeprinting (RFP)](https://support.mozilla.org/en-US/kb/resist-fingerprinting) and letterboxing as well as other anti-fingerprinting features to mitigate browser fingerprinting and protect user privacy and achieve nearly identical fingerprint across its users. Expect site-breakings when using it.
-
-<blockquote>
-Differences with Tor Browser:
-- No Tor Network patches
-- No multilanguage support
-- No onboarding patches
-- Different branding/installer metadata
-- WebRTC is enabled
-- Web Audio API is enabled (needed for WebRTC)
-- uBlock Origin / Mullvad Browser Extension
-- NoScript Cross-tab Identity Leak Protection is disabled by default
-- Mullvad DoH
-- A Tor Browser specific cryptocurrency targeted protection is removed
-- No drag and drop protections (it's a specific proxy-bypass measure)
-- No download warning popup (the one that says that you should use Tails to open downloads)
-</blockquote>
-
-Refer to [Mullvad](https://mullvad.net/en/browser) and [Tor Project](https://support.torproject.org/mullvad-browser/faqs) for more information.
+Refer to arkenfox wiki:
+- [Appendix A Test Sites](https://github.com/arkenfox/user.js/wiki/Appendix-A-Test-Sites)
+- [Appendix B Test Sites [Fingerprinting]](https://github.com/arkenfox/user.js/wiki/Appendix-B-Test-Sites-%5BFingerprinting%5D)
 
