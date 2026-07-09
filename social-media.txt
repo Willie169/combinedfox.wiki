@@ -1,11 +1,16 @@
-# https://www.reddit.com/r/uBlockOrigin/comments/1umyx8i/bypass_for_twitterx_age_verification_prompt
+! Title: combinedfox filters - social media
+! Version: 9July2026v1
+! Expires: 4 days
+! Homepage: https://github.com/Willie169/combinedfox
+
+! https://www.reddit.com/r/uBlockOrigin/comments/1umyx8i/bypass_for_twitterx_age_verification_prompt
 !#if !cap_html_filtering
 x.com##+js(trusted-replace-xhr-response, /AgeVerificationPrompt/g, , url:/TweetDetail|TweetResultByRestId|UserTweets|HomeTimeline|HomeLatestTimeline|SearchTimeline/)
 !#else
 /TweetDetail|TweetResultByRestId|UserTweets|HomeTimeline|HomeLatestTimeline|SearchTimeline/$xhr,1p,domain=x.com,replace=/AgeVerificationPrompt//g
 !#endif
 
-# https://www.reddit.com/r/uBlockOrigin/comments/1dzrnq3/comment/lcjd4x1/
+! https://www.reddit.com/r/uBlockOrigin/comments/1dzrnq3
 reddit.com##xpromo-nsfw-blocking-container:shadow(.prompt:has(> .viewInApp))
 reddit.com##[bundlename="desktop_rpl_nsfw_blocking_modal"]:remove()
 ! Reddit - Block loader of nsfw modal
@@ -17,4 +22,3 @@ reddit.com##.overlay
 ! Reddit - Remove blur, backdrop...
 reddit.com##.blurred:style(filter: unset !important; background: unset !important; pointer-events: unset !important; display: unset !important;)
 reddit.com##.outer:style(height: unset !important;)
-
