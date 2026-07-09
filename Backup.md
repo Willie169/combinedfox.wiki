@@ -10,4 +10,4 @@ It is recommended to backup before any big change to a profile, such as applying
 
 Be aware that this is your entire profile, so keep it secret. Rolling back will also rollback cookies, saved passwords, bookmarks, extensions etc.
 
-Next: [4. Cleanup](https://github.com/Willie169/combinedfox/wiki/4-Cleanup) 
+Next: [Cleanup](https://github.com/Willie169/combinedfox/wiki/Cleanup) 

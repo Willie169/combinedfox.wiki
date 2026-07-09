@@ -1,5 +1,3 @@
-This explanation assumes Enhanced Tracking Protection (ETP) is set to Strict Mode, which is set in arkenfox user.js with `user_pref("browser.contentblocking.category", "strict");` and overriding it is not supported.
-
 ### Firefox Cookies and Supercookies
 
 - [Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI)](https://blog.mozilla.org/security/2021/02/23/total-cookie-protection): Included in Enhanced Tracking Protection (ETP) Strict Mode. Work by maintaining a separate cookie jar for each website you visit. Any time a website, or third-party content embedded in a website, deposits a cookie in your browser, that cookie is confined to the cookie jar assigned to that website, such that it is not allowed to be shared with any other website.

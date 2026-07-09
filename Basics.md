@@ -23,6 +23,8 @@ The combinedfox `user.js` is designed specifically for Firefox and its forks on 
 
 Note that we discourage connecting over Tor on browsers other than Tor Browser and discourage applying any `user.js` on Tor Browser or Mullvad Browser. Use Tor Browser or Mullvad Browser with a truthworthy VPN if your threat model calls for it or for accessing hidden services. Read [Tor Browser](#tor-browser) and [Mullvad Browser](#mullvad-browser) sections for more information.
 
+Note that Enhanced Tracking Protection (ETP) is set to Strict mode in arkenfox user.js with `user_pref("browser.contentblocking.category", "strict");` and overriding it is not supported.
+
 Note that Firefox for Android (Fenix) and its forks are not supported. However, you can apply the preferences manually in <about:config> and UI in forks that don't disable access to <about:config>, such as Fennec F-Droid and IronFox. Read [Fennec F-Droid](#fennec-fdroid) and [IronFox](#ironfox) sections for more information. Note that not all preferences can be changed in <about:config>. Read [IronFox Documentation Why are certain preferences locked?](https://ironfoxoss.org/docs/faq/#why-are-certain-preferences-locked) before using <about:config> on Android.
 
 ### Content of combinedfox user.js
@@ -37,7 +39,6 @@ combinedfox contains the following content applied in the following order (the l
 
 ### Target of combinedfox instructions
 
-The combinedfox instructions in this wiki cover both desktop and Android. For iOS user, most of them don't apply.
+The combinedfox instructions in this wiki cover both desktop and Android. For iOS user, most of them don't apply. For those differ accross Enhanced Tracking Protection (ETP) mode, Strict Mode is assumed if not otherwise specified.
 
-Next: [3. Backup](https://github.com/Willie169/combinedfox/wiki/3-Backup)
-
+Next: [Backup](https://github.com/Willie169/combinedfox/wiki/Backup)
