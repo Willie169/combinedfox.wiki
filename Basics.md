@@ -12,13 +12,13 @@ A `user.js` applies prefs in the order they are written. If a preference is list
 ### Terms
 
 The follwing terms are used accross this repo:
-- Firefox is used interchangeably with Firefox and its forks.
-- Chromium is used interchangeably with Chromium and its forks.
+- Firefox is used interchangeably with Firefox-based browsers.
+- Chromium is used interchangeably with Chromium-based browsers.
 - Dekstop means macOS, Linux, and Windows.
 
 ### Targets of combinedfox user.js
 
-The combinedfox `user.js` is designed specifically for Firefox and its forks on Desktop for daily browsing.
+The combinedfox `user.js` is designed specifically for Firefox-based browsers on Desktop for daily browsing.
 
 Note that we discourage connecting over Tor on browsers other than Tor Browser and discourage applying any `user.js` on Tor Browser or Mullvad Browser. Use Tor Browser or Mullvad Browser with a truthworthy VPN if your threat model calls for it or for accessing hidden services. Read [Tor Browser](#tor-browser) and [Mullvad Browser](#mullvad-browser) sections for more information.
 
