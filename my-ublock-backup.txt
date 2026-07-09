@@ -4,7 +4,8 @@
   "userSettings": {
     "advancedUserEnabled": true,
     "cloudStorageEnabled": true,
-    "externalLists": "https://assets.celenity.dev/ublock/phoenix/quick-fixes.txt\nhttps://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/doh.txt\nhttps://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/dyndns.txt\nhttps://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt\nhttps://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.medium.txt\nhttps://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=bpc-paywall-filter.txt\nhttps://gitlab.com/DandelionSprout/adfilt/-/raw/master/AdRemovalListForUnusualAds.txt\nhttps://gitlab.com/DandelionSprout/adfilt/-/raw/master/Anti%C2%ABGooglePreferredSource%C2%BBList.txt\nhttps://gitlab.com/DandelionSprout/adfilt/-/raw/master/AntiFunctionalityRemovalList.txt\nhttps://gitlab.com/DandelionSprout/adfilt/-/raw/master/BrowseWebsitesWithoutLoggingIn.txt\nhttps://gitlab.com/DandelionSprout/adfilt/-/raw/master/Dandelion%20Sprout's%20Anti-Malware%20List.txt\nhttps://gitlab.com/DandelionSprout/adfilt/-/raw/master/EmptyPaddingRemover.txt\nhttps://gitlab.com/DandelionSprout/adfilt/-/raw/master/I%20Don't%20Want%20to%20Download%20Your%20Browser.txt\nhttps://gitlab.com/DandelionSprout/adfilt/-/raw/master/LegitimateURLShortener.txt\nhttps://gitlab.com/DandelionSprout/adfilt/-/raw/master/Special%20security%20lists/IDNHomographProtection-USLatinTLDsOnly.txt\nhttps://gitlab.com/DandelionSprout/adfilt/-/raw/master/stayingonbrowser/Staying%20On%20The%20Phone%20Browser\nhttps://gitlab.com/celenityy/BadBlock/-/raw/pages/abp/click-tracking.txt\nhttps://gitlab.com/celenityy/BadBlock/-/raw/pages/hardened/block-page-visibility.txt\nhttps://raw.githubusercontent.com/liamengland1/miscfilters/refs/heads/master/antipaywall.txt\nhttps://raw.githubusercontent.com/yokoffing/filterlists/main/click2load.txt",
+    "externalLists":
+    "https://assets.celenity.dev/ublock/phoenix/quick-fixes.txt\nhttps://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/doh.txt\nhttps://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/dyndns.txt\nhttps://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt\nhttps://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.medium.txt\nhttps://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters/blob/raw?file=bpc-paywall-filter.txt\nhttps://gitlab.com/DandelionSprout/adfilt/-/raw/master/AdRemovalListForUnusualAds.txt\nhttps://gitlab.com/DandelionSprout/adfilt/-/raw/master/Anti%C2%ABGooglePreferredSource%C2%BBList.txt\nhttps://gitlab.com/DandelionSprout/adfilt/-/raw/master/AntiFunctionalityRemovalList.txt\nhttps://gitlab.com/DandelionSprout/adfilt/-/raw/master/BrowseWebsitesWithoutLoggingIn.txt\nhttps://gitlab.com/DandelionSprout/adfilt/-/raw/master/Dandelion%20Sprout's%20Anti-Malware%20List.txt\nhttps://gitlab.com/DandelionSprout/adfilt/-/raw/master/EmptyPaddingRemover.txt\nhttps://gitlab.com/DandelionSprout/adfilt/-/raw/master/I%20Don't%20Want%20to%20Download%20Your%20Browser.txt\nhttps://gitlab.com/DandelionSprout/adfilt/-/raw/master/LegitimateURLShortener.txt\nhttps://gitlab.com/DandelionSprout/adfilt/-/raw/master/Special%20security%20lists/IDNHomographProtection-USLatinTLDsOnly.txt\nhttps://gitlab.com/DandelionSprout/adfilt/-/raw/master/stayingonbrowser/Staying%20On%20The%20Phone%20Browser\nhttps://gitlab.com/celenityy/BadBlock/-/raw/pages/abp/click-tracking.txt\nhttps://gitlab.com/celenityy/BadBlock/-/raw/pages/hardened/block-page-visibility.txt\nhttps://raw.githubusercontent.com/liamengland1/miscfilters/refs/heads/master/antipaywall.txt\nhttps://raw.githubusercontent.com/wiki/Willie169/combinedfox/social-media.txt\nhttps://raw.githubusercontent.com/yokoffing/filterlists/main/click2load.txt",
     "importedLists": [
       "https://assets.celenity.dev/ublock/phoenix/quick-fixes.txt",
       "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/doh.txt",
@@ -25,6 +26,7 @@
       "https://gitlab.com/celenityy/BadBlock/-/raw/pages/abp/click-tracking.txt",
       "https://gitlab.com/celenityy/BadBlock/-/raw/pages/hardened/block-page-visibility.txt",
       "https://raw.githubusercontent.com/liamengland1/miscfilters/refs/heads/master/antipaywall.txt",
+      "https://raw.githubusercontent.com/wiki/Willie169/combinedfox/social-media.txt",
       "https://raw.githubusercontent.com/yokoffing/filterlists/main/click2load.txt"
     ],
     "popupPanelSections": 63,
@@ -115,6 +117,7 @@
     "https://gitlab.com/celenityy/BadBlock/-/raw/pages/abp/click-tracking.txt",
     "https://gitlab.com/celenityy/BadBlock/-/raw/pages/hardened/block-page-visibility.txt",
     "https://raw.githubusercontent.com/liamengland1/miscfilters/refs/heads/master/antipaywall.txt",
+    "https://raw.githubusercontent.com/wiki/Willie169/combinedfox/social-media.txt",
     "https://raw.githubusercontent.com/yokoffing/filterlists/main/click2load.txt"
   ],
   "hiddenSettings": {},
