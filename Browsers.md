@@ -1,5 +1,12 @@
-Make sure your browsers are up-to-date for security reason.
+### General
 
+
+- For security reason, always update browser as soon as possible. Do not wait on arkenfox, Betterfox, or combinedfox.
+- For security reason, always use browsers that update frequently enough. If the fork you like applies security patches too late, you may try to apply their changes via `user.js`, settings, etc.
+
+### Linux General
+
+- For security reason, it's recommended to install browsers managed by native package manager such as APT and DNF instead of Snap or Flatpak.
 
 ### Tor Browser
 
@@ -7,11 +14,13 @@ Make sure your browsers are up-to-date for security reason.
 
 Tor is a program you can run on your computer that helps keep you safe on the Internet. It protects you by bouncing your communications around a distributed network of relays run by volunteers all around the world: it prevents somebody watching your Internet connection from learning what sites you visit, and it prevents the sites you visit from learning your physical location. This set of volunteer relays is called the Tor network.</blockquote>
 
-Tor Browser uses [resistfingeprinting (RFP)](https://support.mozilla.org/en-US/kb/resist-fingerprinting) and letterboxing as well as other anti-fingerprinting features to mitigate browser fingerprinting and protect user privacy and achieve nearly identical fingerprint across its users. Expect site-breakings when using it.
+Tor Browser is available on both desktop and Android.
+
+Tor Browser uses resistfingeprinting (RFP) and letterboxing as well as other anti-fingerprinting features to mitigate browser fingerprinting and protect user privacy and achieve nearly identical fingerprint across its users. Refer to [Firefox Fingerprint](#firefox-fingerprint) for more information. Expect site-breakings when using it.
 
 It is recommended to use Tor Browser instead of normal browsers like Firefox and Brave if your thread model calls for it or for accessing hidden services.
 
-Tor Browser includes NoScript by default to help control JavaScript. It's strongly discouraged to install new add-ons or change configs in Tor Browser because they can compromise your privacy and security by making your fingerprint unique.
+Tor Browser includes NoScript Security Suite by default to help control JavaScript. It's strongly discouraged to install new add-ons or change configs in Tor Browser because they can compromise your privacy and security by making your fingerprint unique.
 
 Refer to [Tor Project](www.torproject.org) for more information.
 
@@ -19,7 +28,9 @@ Refer to [Tor Project](www.torproject.org) for more information.
 
 <blockquote>By using a trustworthy VPN in combination with a privacy-focused browser, you can put up a better resistance against the mass surveillance of today. That's why Mullvad partnered with the Tor Project to develop Mullvad Browser – a browser designed to minimize tracking and fingerprints.</blockquote>
 
-Mullvad Browser is roughly the Tor Browser without the Tor Network, typically used with a trustworthy VPN. Mullvad Browser uses [resistfingeprinting (RFP)](https://support.mozilla.org/en-US/kb/resist-fingerprinting) and letterboxing as well as other anti-fingerprinting features to mitigate browser fingerprinting and protect user privacy and achieve nearly identical fingerprint across its users. Expect site-breakings when using it.
+Mullvad Browser is only available on desktop.
+
+Mullvad Browser is roughly the Tor Browser without the Tor Network, typically used with a trustworthy VPN. Mullvad Browser uses resistfingeprinting (RFP) and letterboxing as well as other anti-fingerprinting features to mitigate browser fingerprinting and protect user privacy and achieve nearly identical fingerprint across its users. Refer to [Firefox Fingerprint](#firefox-fingerprint) for more information. Expect site-breakings when using it.
 
 <blockquote>
 Differences with Tor Browser:

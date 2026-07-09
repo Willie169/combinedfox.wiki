@@ -20,7 +20,7 @@ Upon each release of arkenfox, Betterfox, or combinedfox, and upon any modificat
 4. [Cleanup](https://github.com/Willie169/combinedfox/wiki/4-Cleanup#4-cleanup)
 5. Update combinedfox `user.js`
 
-Always update Firefox as soon as possible. Do not wait on arkenfox, Betterfox, or combinedfox.
+For security reason, always update browser as soon as possible. Do not wait on arkenfox, Betterfox, or combinedfox.
 
 Refer to [arkenfox wiki 3.4 Apply & Update & Maintain](https://github.com/arkenfox/user.js/wiki/3.4-Apply-&-Update-&-Maintain) for more information.
 
