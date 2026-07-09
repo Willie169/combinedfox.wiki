@@ -16,4 +16,4 @@ for more overrides.
 
 Note that overriding `user_pref("browser.contentblocking.category", "strict");` is not supported.
 
-Next: [Apply and Update](https://github.com/Willie169/combinedfox/wiki/6-Apply-and-Update)
+Next: [6. Apply and Update](https://github.com/Willie169/combinedfox/wiki/6-Apply-and-Update)

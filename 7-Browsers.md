@@ -96,4 +96,4 @@ For people with higher threat models, note that Firefox and its forks on Android
 
 The fingerprint and tracking resistance of Firefox forks is Firefox Browser without Enhanced Tracking Protection (ETP) Strict Mode < Firefox Browser with Enhanced Tracking Protection (ETP) Strict Mode < LibreWolf < Mullvad Browser with a trustworthy VPN = Tor Browser, while the likelihood of breaking sites and functions is the same.
 
-
+Next: [8. Extensions](https://github.com/Willie169/combinedfox/wiki/8-Extensions)

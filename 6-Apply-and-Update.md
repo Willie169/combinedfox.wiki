@@ -48,4 +48,4 @@ In stage 2, we will compose the final `user.js` using arkenfox's updater with ov
 2. Read [arkenfox wiki 5.1 Updater [Options]](https://github.com/arkenfox/user.js/wiki/5.1-Updater-%5BOptions%5D).
 3. Execute with the option you want. If you get an `Update failed. Make sure Powershell is allowed internet access` error, run as administrator. If you still get the error, run `Get-ChildItem env:\__PSLockDownPolicy`, and if you have a PSLockDownPolicy, change it to `Full Language Mode` (value 8) according to <https://stackoverflow.com/questions/57032747/how-to-change-powershell-mode-to-fulllanguage-mode-from-constrained-mode#57032893>.
 
-Next: [Browsers](https://github.com/Willie169/combinedfox/wiki/7-Browsers)
+Next: [7. Browsers](https://github.com/Willie169/combinedfox/wiki/7-Browsers)

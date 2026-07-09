@@ -10,4 +10,4 @@ A line starting with `//` is a single-line comment. Lines quoted with `/*` and `
 
 A `user.js` applies prefs in the order they are written. If a preference is listed multiple times, then the last value would override the others.
 
-Next: [Content](https://github.com/Willie169/combinedfox/wiki/2-Content)
+Next: [2. Content](https://github.com/Willie169/combinedfox/wiki/2-Content)

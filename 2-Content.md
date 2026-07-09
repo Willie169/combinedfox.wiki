@@ -8,4 +8,4 @@ combinedfox contains the following content applied in the following order (the l
 - [combinedfox extra overrides extra-overrides.js](https://github.com/Willie169/combinedfox/raw/refs/heads/main/extra-overrides.js)
 - Your overrides.
 
-Next: [Backup](https://github.com/Willie169/combinedfox/wiki/3-Backup)
+Next: [3. Backup](https://github.com/Willie169/combinedfox/wiki/3-Backup)
