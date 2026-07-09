@@ -1,7 +1,6 @@
 ### User.js
 
-A `user.js` file is a Javascript file in your profile folder used to set preferences for that profile when Firefox starts. You can update the user.js while Firefox is open, it is only read when Firefox starts. If a preference set in `user.js` is changed in <about:config>, it will be overridden back to the value set in `user.js` when Firefox starts next time. Each preference must follow Mozilla's syntax, which is `user_pref("prefname", value);` (note
-that the semicolon is required), where `prefname` is a string, and there are three main types of values:
+A `user.js` file is a Javascript file in your profile folder used to set preferences for that profile when Firefox starts. You can update the user.js while Firefox is open, it is only read when Firefox starts. If a preference set in `user.js` is changed in <about:config>, it will be overridden back to the value set in `user.js` when Firefox starts next time. Each preference must follow Mozilla's syntax, which is `user_pref("prefname", value);` (note that the semicolon is required), where `prefname` is a string, and there are three main types of values:
 - Boolean: `true` or `false` without quotes.
 - Integer: a number without quotes, e.g., 6.
 - String: a string quoted with `""`, e.g., `"https://www.duckduckgo.com"`.
@@ -37,8 +36,8 @@ combinedfox contains the following content applied in the following order (the l
 - [combinedfox extra overrides extra-overrides.js](https://github.com/Willie169/combinedfox/raw/refs/heads/main/extra-overrides.js)
 - Your overrides.
 
-### Target of combinedfox instructions
+### Target of combinedfox instructions and extensions settings
 
-The combinedfox instructions in this wiki cover both desktop and Android. For iOS user, most of them don't apply. For those differ accross Enhanced Tracking Protection (ETP) mode, Strict Mode is assumed if not otherwise specified.
+The combinedfox instructions and extensions settings in this wiki cover both desktop and Android. For iOS user, most of them don't apply. For those differ accross Enhanced Tracking Protection (ETP) modes, Strict Mode is assumed if not otherwise specified.
 
 Next: [Backup](https://github.com/Willie169/combinedfox/wiki/Backup)
