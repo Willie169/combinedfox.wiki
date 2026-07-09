@@ -1,0 +1,6 @@
+# https://www.reddit.com/r/uBlockOrigin/comments/1umyx8i/bypass_for_twitterx_age_verification_prompt/
+!#if !cap_html_filtering
+x.com##+js(trusted-replace-xhr-response, /AgeVerificationPrompt/g, , url:/TweetDetail|TweetResultByRestId|UserTweets|HomeTimeline|HomeLatestTimeline|SearchTimeline/)
+!#else
+/TweetDetail|TweetResultByRestId|UserTweets|HomeTimeline|HomeLatestTimeline|SearchTimeline/$xhr,1p,domain=x.com,replace=/AgeVerificationPrompt//g
+!#endif
