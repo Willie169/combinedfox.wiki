@@ -1,5 +1,7 @@
 ### Introduction
 
+It is highly recommended to read [combinedfox wiki](https://github.com/Willie169/combinedfox/wiki) and [arkenfox wiki](https://github.com/arkenfox/user.js/wiki) and recommended to read all files listed in [content of combinedfox user.js](#content-of-combinedfox-userjs) before using combinedfox `user.js`.
+
 To apply combinedfox `user.js`, you can either use a new profile, which can be created in New or Profiles entry of Firefox application menu at the top right, or an existing profile.
 
 To go to the profile folder, go to <about:support> in Firefox, find the **Profile Directory** or **Profile Folder** item in the **Application Basics**, which is typically about 9th to 11th, and click **Open Directory** or **Open Folder** button.
@@ -17,8 +19,7 @@ Upon each release of arkenfox, Betterfox, or combinedfox, and upon any modificat
 1. Check for the latest [changelog of arkenfox](https://github.com/arkenfox/user.js/issues?utf8=%E2%9C%93&q=is%3Aissue+label%3Achangelog)
 2. Check for the latest [release notes of Betterfox](https://github.com/yokoffing/Betterfox/releases)
 3. Check for the latest [release notes of combinedfox](https://github.com/yokoffing/combinedfox/releases)
-4. [Cleanup](https://github.com/Willie169/combinedfox/wiki/4-Cleanup#4-cleanup)
-5. Update combinedfox `user.js`
+4. Update combinedfox `user.js`
 
 For security reason, always update browser as soon as possible. Do not wait on arkenfox, Betterfox, or combinedfox.
 
