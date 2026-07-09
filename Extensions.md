@@ -82,4 +82,4 @@ The following extensions should NOT be used because they may weaken your privacy
   - break other privacy or security configurations, or
   - are unwantedly fingerprintable.
 
-Next: [9. Explanations](https://github.com/Willie169/combinedfox/wiki/9-Explanations)
+Next: [Explanations](https://github.com/Willie169/combinedfox/wiki/Explanations)
