@@ -1,3 +1,6 @@
+Make sure your browsers are up-to-date for security reason.
+
+
 ### Tor Browser
 
 <blockquote>Tor Browser is a privacy-focused web browser that routes your traffic through the Tor network, hiding your real IP address, preventing tracking, and protecting you against surveillance and censorship. Tor Browser uses the Tor network to protect your privacy and anonymity.
@@ -53,9 +56,7 @@ IronFox uses configs from [Phoenix](https://phoenix.celenity.dev/) as well as Ir
 
 Refer to [IronFox documentation](https://ironfoxoss.org/docs) and [repo](https://gitlab.com/ironfox-oss/IronFox) for more information.
 
-## Browsers
 
-Make sure your browsers are up-to-date for security reason.
 
 ### Android Browsers
 

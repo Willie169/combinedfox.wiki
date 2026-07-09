@@ -1,6 +1,6 @@
 This explanation assumes Enhanced Tracking Protection (ETP) is set to Strict Mode, which is set in arkenfox user.js with `user_pref("browser.contentblocking.category", "strict");` and overriding it is not supported.
 
-#### Firefox Cookies and Supercookies
+### Firefox Cookies and Supercookies
 
 - [Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI)](https://blog.mozilla.org/security/2021/02/23/total-cookie-protection): Included in Enhanced Tracking Protection (ETP) Strict Mode. Work by maintaining a separate cookie jar for each website you visit. Any time a website, or third-party content embedded in a website, deposits a cookie in your browser, that cookie is confined to the cookie jar assigned to that website, such that it is not allowed to be shared with any other website.
 - [State Partitioning](https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/State_Partitioning): Enabled by default for all users.
@@ -18,7 +18,7 @@ Disabling Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) w
 <li>You can view, delete, edit, import, and export cookies using an extension that is compatible with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) and Multi-Account Containers. I recommend Cookie Manager. Refer to [Cookie Manager](#cookie_manager) for more information.</li>
 </ul>
 
-#### Firefox Fingerprint
+### Firefox Fingerprint
 
 According to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/arkenfox/user.js/wiki/3.3-Overrides-%5BTo-RFP-or-Not%5D#-summary), a fingerprint protection should protect the real value of each metric, and a script that swallows a randomized value is a naive script. However, all randomizing is detectable. A script that does this is called advanced and varies by scripts. Only Tor Browser and Mullvad Browser with a truthworthy VPN can confidently address advanced scripts due to enough metrics covered and a large crowd. Refer to [Tor Browser](#tor-browser) and [Mullvad Browser](#mullvad-browser) sections for more information.
 

@@ -13,34 +13,34 @@ Upon each release of arkenfox, Betterfox, or combinedfox, and upon any modificat
 
 Always update Firefox as soon as possible. Do not wait on arkenfox, Betterfox, or combinedfox.
 
-#### Stage 1
+### Stage 1
 
 In stage 1, we will compose the intermediate file `user-overrides.js`.
 
-##### For macOS and Linux
+#### For macOS and Linux
 
 1. Download [`overrides-updater.sh`](https://github.com/Willie169/combinedfox/raw/refs/heads/main/overrides-updater.sh). Downloading to the profile folder is recommended.
 2. Make it executable: `chmod +x overrides-updater.sh`.
 3. Read the instructions: `./overrides-updater.sh -h`.
 4. Execute with the option you want. Remember to specify your overrides file if it's not `custom-overrides.js`.
 
-##### For Windows
+#### For Windows
 
 1. Download [`user-overrides.js`](https://github.com/Willie169/combinedfox/raw/refs/heads/main/user-overrides.js) to the profile folder.
 2. Append your overrides to `user-overrides.js`.
 
-#### Stage 2
+### Stage 2
 
 In stage 2, we will compose the final `user.js` using arkenfox's updater with overrides file `user-overrides.js` generated in stage 1. Refer to [arkenfox wiki 3.4 Apply & Update & Maintain](https://github.com/arkenfox/user.js/wiki/3.4-Apply-&-Update-&-Maintain) and [arkenfox wiki 5.1 Updater [Options]](https://github.com/arkenfox/user.js/wiki/5.1-Updater-%5BOptions%5D) for more information. A simplified procedure is listed below.
 
-##### For macOS and Linux
+#### For macOS and Linux
 
 1. Download [`updater.sh`](https://github.com/arkenfox/user.js/raw/refs/heads/master/updater.sh). Downloading to the profile folder is recommended.
 2. Make it executable: `chmod +x updater.sh`.
 3. Read [arkenfox wiki 5.1 Updater [Options]](https://github.com/arkenfox/user.js/wiki/5.1-Updater-%5BOptions%5D).
 4. Execute with the option you want. There is not need to specify overrides file(s) since it's the default `user-overrides.js` as generated in stage 1.
 
-##### For Windows
+#### For Windows
 
 1. Download [`updater.bat`](https://github.com/arkenfox/user.js/raw/refs/heads/master/updater.bat). Downloading to the profile folder is recommended.
 2. Read [arkenfox wiki 5.1 Updater [Options]](https://github.com/arkenfox/user.js/wiki/5.1-Updater-%5BOptions%5D).
