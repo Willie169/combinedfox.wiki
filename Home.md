@@ -2,5 +2,6 @@
 2. [Usage](https://github.com/Willie169/combinedfox/wiki/Usage)
 3. [Browsers](https://github.com/Willie169/combinedfox/wiki/Browsers)
 4. [Extensions](https://github.com/Willie169/combinedfox/wiki/Extensions)
-5. [Explanations](https://github.com/Willie169/combinedfox/wiki/Explanations)
-6. [References](https://github.com/Willie169/combinedfox/wiki/References)
+5. [Search Engines](https://github.com/Willie169/combinedfox/wiki/Search-Engines)
+6. [Explanations](https://github.com/Willie169/combinedfox/wiki/Explanations)
+7. [References](https://github.com/Willie169/combinedfox/wiki/References)
