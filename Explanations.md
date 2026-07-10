@@ -64,6 +64,8 @@ According to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/ar
   - CSS will report the preferred color scheme as Light.
   - CSS will report preferred reduced motion as False.
   - CSS will report preferred contrast as No Preference.
+- Request English versions of web pages for enhanced privacy (`privacy.spoof_english`): When `privacy.resistFingerprinting = true`, a new option becomes available in General > Choose your preferred language for displaying pages > Choose > Request English versions of web pages for enhanced privacy, which changes three config settings: `intl.accept_languages = en-US, en`, `javascript.use_us_english_locale = true`, ` privacy.spoof_english = 2`. When `privacy.resistFingerprinting = false`, `javascript.use_us_english_locale` and `privacy.spoof_english` are not available and will not work even if set.
+- Letterboxing (`privacy.resistFingerprinting.letterboxing`): Dynamically resizes the inner window by applying margins in stepped ranges. This is independent of RFP.
 
 I utilize [CanvasBlocker](https://github.com/kkapsner/CanvasBlocker) and [My Fingerprint](https://github.com/omegaee/my-fingerprint) to spoof more metrics on top of fingerprintingProtection (FPP). Refer to [CanvasBlocker](#canvasblocker) and [My Fingerprint](my_fingerprint) for my settings. The reason to use two extensions is to spoof metrics that are not supported by one of them.
 
