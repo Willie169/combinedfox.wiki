@@ -73,7 +73,6 @@ The following extensions should NOT be used because they may weaken your privacy
 - Chameleon and other fingerprint protection extensions: Already covered by settings and extensions in this repo. Use multiple extensions to protect a metric may cause significant performance issue. Refer to [Firefox Fingerprint](#firefox-fingerprint) section.
 - Extensions that block page visibility API, usually to allow background audio/video playback on sites such as YouTube: Achieved in uBlock Origin with <a href="https://gitlab.com/celenityy/BadBlock/-/raw/pages/hardened/block-page-visibility.txt">Block Page Visibility</a> list.
 - LocalCDN, Decentraleyes, and other CDN extensions: According to [arkenfox wiki 4.1 Extensions](https://github.com/arkenfox/user.js/wiki/4.1-Extensions),
-  - Most of them are outdated.
   - They may break some sites.
   - They may be fingerprinted [according to cypherpunks, a Tor Project developer](https://gitlab.torproject.org/tpo/applications/tor-browser/-/work_items/22089#note_2639594).
 - All extensions that
