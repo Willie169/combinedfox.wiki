@@ -2,7 +2,7 @@
 
 - The instructions don't apply on iOS.
 - For security reason, always update browser as soon as possible. Do not wait on arkenfox, Betterfox, or combinedfox.
-- For security reason, always use browsers that update frequently enough. If the fork you like applies security patches too late, you may try to apply their changes via `user.js`, settings, etc.
+- For security reason, always use browsers that update frequently enough. If the one you like applies security patches too late, you may try to apply their changes via `user.js`, settings, etc.
 - On Linux, for security reason, it's recommended to install browsers managed by native package manager such as APT and DNF instead of Snap or Flatpak.
 - We discourage connecting over Tor on browsers other than Tor Browser and discourage applying any `user.js` on Tor Browser or Mullvad Browser. Use Tor Browser or Mullvad Browser with a truthworthy VPN if your threat model calls for it or for accessing hidden services. Read [Tor Browser](#tor-browser) and [Mullvad Browser](#mullvad-browser) sections for more information.
 - For people with higher threat models, note that Firefox-based browsers are less secure than Chromium-based browsers in terms of sandboxing on Linux and Android and exploit mitigations. Refer to [madaidans](https://madaidans-insecurities.github.io/firefox-chromium.html) and [GrapheneOS](https://grapheneos.org/usage#web-browsing) for more information. However, Chromium-based browsers might lack enough privacy features for some people.
