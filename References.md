@@ -56,7 +56,6 @@
 - <https://github.com/mozilla/multi-account-containers>
 - <https://github.com/omegaee/my-fingerprint>
 - <https://github.com/R3DHULK/Ultra-Volume-Booster>
-- <https://github.com/ray-lothian/UserAgent-Switcher>
 - <https://github.com/Rob--W/cookie-manager>
 - <https://github.com/Tobi823/ffupdater>
 - <https://github.com/Violentmonkey/Violentmonkey>
@@ -66,7 +65,6 @@
 - <https://github.com/yokoffing/filterlists>
 - <https://gitlab.com/DandelionSprout/adfilt>
 - <https://gitlab.com/ironfox-oss/IronFox>
-- <https://gitlab.com/ntninja/user-agent-switcher>
 - <https://gitlab.com/secure-system/Insular>
 - <https://gitlab.torproject.org/tpo/applications/tor-browser/-/work_items/22089#note_2639594>
 - <https://grapheneos.org/usage#web-browsing>
@@ -98,4 +96,8 @@
 - <https://xsinator.com/paper.pdf>
 - <https://xsinator.com/testing.html>
 - <https://xsleaks.dev>
-
+- <https://github.com/sblask-webextensions/webextension-skip-redirect>
+- <https://github.com/FirefoxBar/HeaderEditor>
+- <https://github.com/tumpio/requestcontrol>
+- <https://he.firefoxcn.net>
+- <https://github.com/tumpio/requestcontrol/issues/109>
