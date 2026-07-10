@@ -98,6 +98,4 @@
 - <https://xsleaks.dev>
 - <https://github.com/sblask-webextensions/webextension-skip-redirect>
 - <https://github.com/FirefoxBar/HeaderEditor>
-- <https://github.com/tumpio/requestcontrol>
 - <https://he.firefoxcn.net>
-- <https://github.com/tumpio/requestcontrol/issues/109>
