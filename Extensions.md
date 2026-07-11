@@ -1,4 +1,4 @@
-Here are the extensions recommended for Firefox and its forks on desktop and Android.
+Here are the extensions recommended for Firefox-based browsers for desktop and Android.
 
 Note for Android: If an extension is shown as un available, click Desktop site and ensure the link starts with `https://addons.mozilla.org/en-US/firefox` instead of `https://addons.mozilla.org/en-US/android` (en-US may be replaced with other languages), then the Add to Firefox button may become clickable. Those need this will be labeled Android (Desktop) below. However, Firefox for Android lacks many APIs needed by some extensions. Thus, being able to be added doesn't imply being able to function.
 

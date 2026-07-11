@@ -1,0 +1,2 @@
+Note that Firefox for Android (Fenix) and its forks are not supported. However, you can apply the preferences manually in <about:config> and UI in forks that don't disable access to <about:config>, such as Fennec F-Droid and IronFox. Read [Fennec F-Droid](#fennec-fdroid) and [IronFox](#ironfox) sections for more information. Note that not all preferences can be changed in <about:config>. Read [IronFox Documentation Why are certain preferences locked?](https://ironfoxoss.org/docs/faq/#why-are-certain-preferences-locked) before using <about:config> on Android.
+

@@ -15,7 +15,7 @@
 
 ### Tor Browser
 
-Tor Browser is available on both desktop and Android.
+Tor Browser is available for desktop and Android.
 
 <blockquote>Tor Browser is a privacy-focused web browser that routes your traffic through the Tor network, hiding your real IP address, preventing tracking, and protecting you against surveillance and censorship. Tor Browser uses the Tor network to protect your privacy and anonymity.
 
@@ -29,7 +29,7 @@ Refer to [Tor Project](www.torproject.org) for more information.
 
 ### Mullvad Browser
 
-Mullvad Browser is only available on desktop.
+Mullvad Browser is available for desktop.
 
 <blockquote>By using a trustworthy VPN in combination with a privacy-focused browser, you can put up a better resistance against the mass surveillance of today. That's why Mullvad partnered with the Tor Project to develop Mullvad Browser – a browser designed to minimize tracking and fingerprints.</blockquote>
 

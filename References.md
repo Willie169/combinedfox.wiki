@@ -99,3 +99,6 @@
 - <https://github.com/FirefoxBar/HeaderEditor>
 - <https://he.firefoxcn.net>
 - <https://support.mozilla.org/en-US/kb/linux-security-warning>
+- <https://bugzilla.mozilla.org/show_bug.cgi?id=1539075>
+- <https://librewolf.net>
+- <https://codeberg.org/librewolf>
