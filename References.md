@@ -104,3 +104,4 @@
 - <https://codeberg.org/librewolf>
 - <https://blog.mozilla.org/attack-and-defense/2020/06/10/understanding-web-security-checks-in-firefox-part-1>
 - <https://palant.info/2022/08/31/when-extension-pages-are-web-accessible>
+- <https://groups.google.com/a/chromium.org/g/chromium-extensions/c/0ei-UCHNm34/m/lDaXwQhzBAAJ>
