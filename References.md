@@ -30,7 +30,6 @@
 - <https://github.com/AdguardTeam/AdGuardExtra>
 - <https://github.com/Anarios/return-youtube-dislike>
 - <https://github.com/arkenfox/user.js>
-- <https://github.com/arkenfox/user.js/issues/1439>
 - <https://github.com/arkenfox/user.js/wiki>
 - <https://github.com/belaviyo/save-images>
 - <https://github.com/bitwarden/clients>
@@ -99,3 +98,4 @@
 - <https://github.com/sblask-webextensions/webextension-skip-redirect>
 - <https://github.com/FirefoxBar/HeaderEditor>
 - <https://he.firefoxcn.net>
+- <https://support.mozilla.org/en-US/kb/linux-security-warning>
