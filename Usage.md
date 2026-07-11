@@ -141,4 +141,11 @@ Read [arkenfox wiki 3.4 Apply & Update & Maintain](https://github.com/arkenfox/u
 
 Read [arkenfox wiki 5.1 Updater [Options]](https://github.com/arkenfox/user.js/wiki/5.1-Updater-%5BOptions%5D#-windows) and execute `updater.bat` accordingly. There is no need to specify overrides if you follow [Compose `user-overrides.js`](#compose-user-overidesjs) section previously since it's the default `user-overrides.js`. 
 
+### Update One-liner
+
+For macOS and Linux, running the following one-liner in the profile folder will [cleanup](#cleanup), [compose `user-overrides.js`](#compose-user-overidesjs), and [compose `user.js`](#compose-userjs) silently. Only run this whem you know what you're doing.
+```
+./prefsCleaners.sh -s && ./overrides-updater.sh -s -u && ./updater.sh -s -u
+```
+
 Next: [Browsers](https://github.com/Willie169/combinedfox/wiki/Browsers)
