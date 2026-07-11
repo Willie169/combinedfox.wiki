@@ -52,7 +52,7 @@ Reasons of using and not using each CanvasBlocker option:
   according to [Advanced Tor Browser Fingerprinting by Jose Carlos Norte](https://web.archive.org/web/20250713080246/https://jcarlosnorte.com/security/2016/03/06/advanced-tor-browser-fingerprinting.html).
 - SVG API (not used): Spoofing it breaks some sites.
 - TextMetrics API (used): It's fingerprintable according to [ClientRects and text-metrics fingerprinting: sub-pixel rendering as identity by Daniel Mercer](https://blog.crawlex.net/blog/clientrects-text-metrics-fingerprint).
-- Block data URL pages (not used): It sets content-security-policy (CSP) and affects the CSP of uBlock Origin.
+- Block data URL pages (not used): It sets content-security-policy (CSP) and affects the CSP of uBlock Origin according to [CanvasBlocker issue 214](https://github.com/kkapsner/CanvasBlocker/issues/214).
 
 ### Optional
 
