@@ -150,18 +150,20 @@ Mullvad Browser is roughly the Tor Browser without the Tor Network, typically us
 
 <blockquote>
 Differences with Tor Browser:
-- No Tor Network patches
-- No multilanguage support
-- No onboarding patches
-- Different branding/installer metadata
-- WebRTC is enabled
-- Web Audio API is enabled (needed for WebRTC)
-- uBlock Origin / Mullvad Browser Extension
-- NoScript Cross-tab Identity Leak Protection is disabled by default
-- Mullvad DoH
-- A Tor Browser specific cryptocurrency targeted protection is removed
-- No drag and drop protections (it's a specific proxy-bypass measure)
-- No download warning popup (the one that says that you should use Tails to open downloads)
+<ul>
+<li>No Tor Network patches</li>
+<li>No multilanguage support</li>
+<li>No onboarding patches</li>
+<li>Different branding/installer metadata</li>
+<li>WebRTC is enabled</li>
+<li>Web Audio API is enabled (needed for WebRTC)</li>
+<li>uBlock Origin / Mullvad Browser Extension</li>
+<li>NoScript Cross-tab Identity Leak Protection is disabled by default</li>
+<li>Mullvad DoH</li>
+<li>A Tor Browser specific cryptocurrency targeted protection is removed</li>
+<li>No drag and drop protections (it's a specific proxy-bypass measure)</li>
+<li>No download warning popup (the one that says that you should use Tails to open downloads)</li>
+</ul>
 </blockquote>
 
 Refer to [Mullvad](https://mullvad.net/en/browser) and [Tor Project](https://support.torproject.org/mullvad-browser/faqs) for more information.

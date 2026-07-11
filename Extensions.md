@@ -1,6 +1,24 @@
+### Introduction
+
 Here are the extensions recommended for Firefox-based browsers for desktop and Android.
 
 Note for Android: If an extension is shown as un available, click Desktop site and ensure the link starts with `https://addons.mozilla.org/en-US/firefox` instead of `https://addons.mozilla.org/en-US/android` (en-US may be replaced with other languages), then the Add to Firefox button may become clickable. Those need this will be labeled Android (Desktop) below. However, Firefox for Android lacks many APIs needed by some extensions. Thus, being able to be added doesn't imply being able to function.
+
+According to [arkenfox wiki 4.1 Extensions](https://github.com/arkenfox/user.js/wiki/4.1-Extensions),
+
+> We recommend keeping extensions to a minimum: they have [privileged access](https://blog.mozilla.org/attack-and-defense/2020/06/10/understanding-web-security-checks-in-firefox-part-1/) within your browser, require you to trust the developer, can make you [stand out](https://en.wikipedia.org/wiki/Device_fingerprint#Browser_fingerprint), and [weaken](https://groups.google.com/a/chromium.org/g/chromium-extensions/c/0ei-UCHNm34/m/lDaXwQhzBAAJ) site isolation. For those interested, [here](https://palant.info/categories/extension-security-basics/) is an ongoing series on the basics of browser extension security by Wladimir Palant.
+
+
+- All extensions that
+  - you don't trust to give the requested permissions,
+  - break other privacy or security configurations, or
+  - are unwantedly fingerprintable.
+
+
+
+### uBlock Origin
+
+uB
 
 Types:
 - 2: Needed for privacy or security.
@@ -71,10 +89,6 @@ The following extensions should NOT be used because they may weaken your privacy
 - LocalCDN, Decentraleyes, and other CDN extensions: According to [arkenfox wiki 4.1 Extensions](https://github.com/arkenfox/user.js/wiki/4.1-Extensions),
   - They may break some sites.
   - They may be fingerprinted [according to cypherpunks, a Tor Project developer](https://gitlab.torproject.org/tpo/applications/tor-browser/-/work_items/22089#note_2639594).
-- All extensions that
-  - you don't trust to give the requested permissions,
-  - break other privacy or security configurations, or
-  - are unwantedly fingerprintable.
 
 The following extensions are redundant:
 - Extensions that block page visibility API, usually to allow background audio/video playback on sites such as YouTube: Achieved in uBlock Origin with <a href="https://gitlab.com/celenityy/BadBlock/-/raw/pages/hardened/block-page-visibility.txt">Block Page Visibility</a> list.
