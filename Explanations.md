@@ -24,15 +24,15 @@ Disabling Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) w
 
 According to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/arkenfox/user.js/wiki/3.3-Overrides-%5BTo-RFP-or-Not%5D#-summary), a fingerprint protection should protect the real value of each metric, and a script that swallows a randomized value is a naive script. However, all randomizing is detectable. A script that does this is called advanced and varies by scripts. Only Tor Browser and Mullvad Browser with a truthworthy VPN can confidently address advanced scripts due to enough metrics covered and a large crowd. Refer to [Tor Browser](#tor-browser) and [Mullvad Browser](#mullvad-browser) sections for more information.
 
-- [fingerprintingProtection / Fingerprinting Protection (FPP)](https://wiki.mozilla.org/Fingerprinting): FPP is a built-in feature in Firefox that is enabled in Enhanced Tracking Protection (ETP) Strict Mode. As of Firefox 151 Release, last updated 5/12/26, the following protections are enabled:
-  - CanvasRandomization
-  - EfficientCanvasRandomization
-  - FontVisibilityLangPack
+- [fingerprintingProtection / Fingerprinting Protection (FPP)](https://support.mozilla.org/en-US/kb/firefox-protection-against-fingerprinting): FPP is a built-in feature in Firefox that is enabled in Enhanced Tracking Protection (ETP) Strict Mode. According to [Mozilla Support](https://support.mozilla.org/en-US/kb/firefox-protection-against-fingerprinting) and [Mozilla Wiki](https://wiki.mozilla.org/Fingerprinting), the following protections are enabled:
+  - The “Known Fingerprinters” protection feature works by blocking scripts listed in Disconnect’s fingerprinting list. This prevents companies specializing in fingerprinting from examining your device and obtaining details about their hardware, software or IP address. While this serves as an initial defense, it does not safeguard you against companies that are not included in the list. Additionally, we sometimes have to create exceptions for this list to ensure that websites continue to work as intended. 
+  - CanvasRandomization and EfficientCanvasRandomization: Random data is introduced to images generated in canvas elements when the website reads back the image. If a website merely renders data to the canvas element, it will render without alteration. Although typically this does not happen, if the website reads the image data (and potentially displays it to you again), it will have subtle noise that may affect how the image is displayed.
+  - FontVisibilityLangPack: Locally installed fonts (specifically, fonts that are not in the list of standard fonts shipped by your operating system) will not be used to render text on a page.
   - JSMathFdlibm
-  - MaxTouchPointsCollapse
-  - NavigatorHWConcurrencyTiered
-  - ScreenAvailToResolution
-- [resistfingeprinting / Resist Fingerprinting (RFP)](https://support.mozilla.org/en-US/kb/resist-fingerprinting): RFP is a built-in solution in Firefox that blocks or randomizes many metrics without requiring a crowd like Tor Browser. However, expect site-breakings when using it, which is mostly due to canvas randomizing. Do not use CanvasBlocker, My Fingerprint, or any other fingerprint extensions when using resistfingerprinting (RFP). For people with higher threat model, consider enabling it. Refer to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/arkenfox/user.js/wiki/3.3-Overrides-%5BTo-RFP-or-Not%5D), [Mozilla Support](https://support.mozilla.org/en-US/kb/resist-fingerprinting), and [MozillaWiki Security/Fingerprinting](https://wiki.mozilla.org/Security/Fingerprinting) for more information. According to [Mozilla Support](https://support.mozilla.org/en-US/kb/resist-fingerprinting), it contains the following changes:
+  - MaxTouchPointsCollapse: The number of simultaneous touches your hardware supports is reported as either 0, 1, and for all other values, 5.
+  - NavigatorHWConcurrencyTiered: The number of processor cores is reported as either 4 (if you have 4 or fewer cores) or 8 (if you have more than 4 cores).
+  - ScreenAvailToResolution: The Available Screen Resolution (your Screen Resolution subtracting any dock or taskbar) is reported as your Screen Resolution.
+- [resistfingeprinting / Resist Fingerprinting (RFP)](https://support.mozilla.org/en-US/kb/resist-fingerprinting): RFP is a built-in solution in Firefox that blocks or randomizes many metrics without requiring a crowd like Tor Browser. However, expect site-breakings when using it, which is mostly due to canvas randomizing. Do not use CanvasBlocker, My Fingerprint, or any other fingerprint extensions when using resistfingerprinting (RFP). For people with higher threat model, consider enabling it. Refer to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/arkenfox/user.js/wiki/3.3-Overrides-%5BTo-RFP-or-Not%5D), [Mozilla Support](https://support.mozilla.org/en-US/kb/resist-fingerprinting) and [MozillaWiki Security/Fingerprinting](https://wiki.mozilla.org/Security/Fingerprinting) for more information. According to [Mozilla Support](https://support.mozilla.org/en-US/kb/resist-fingerprinting), it contains the following changes:
   - When a website extracts an image from a canvas element, the returned value is random noise to prevent canvas fingerprinting. This can manifest as strange unexpected vertical lines appears as graphic artifacts.
   - The timezone is reported as UTC or Icelandic.
   - Math operations in JavaScript may report slightly different values than regular.
@@ -70,6 +70,7 @@ According to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/ar
   - CSS will report preferred contrast as No Preference.
 - Request English versions of web pages for enhanced privacy (`privacy.spoof_english`): When `privacy.resistFingerprinting = true`, a new option becomes available in General > Choose your preferred language for displaying pages > Choose > Request English versions of web pages for enhanced privacy, which changes three config settings: `intl.accept_languages = en-US, en`, `javascript.use_us_english_locale = true`, ` privacy.spoof_english = 2`. When `privacy.resistFingerprinting = false`, `javascript.use_us_english_locale` and `privacy.spoof_english` are not available in UI but can be set in `user.js` or <about:config>.
 - Letterboxing (`privacy.resistFingerprinting.letterboxing`): Dynamically resizes the inner window by applying margins in stepped ranges. This is independent of RFP.
+- Mitigating using extensions: Refer to [Fingerprint Protection Extensions](#fingerprint-protection-extensions) section.
 
 ### Referrer Policy
 
@@ -109,14 +110,6 @@ The following settings in Firefox control `Referrer`-Policy:
 - `network.http.referer.disallowCrossSiteRelaxingDefault.pbmode`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for Private Browsing (default true)
 - `network.http.referer.disallowCrossSiteRelaxingDefault.top_navigation`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for top navigations (default false due to [Bug 1734328](https://bugzilla.mozilla.org/show_bug.cgi?id=1734328), ETP Strict Mode set to true).
 - `network.http.referer.disallowCrossSiteRelaxingDefault.pbmode.top_navigation`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for Private Browsing (default true)
-
-### WebGL
-
-I utilize [CanvasBlocker](https://github.com/kkapsner/CanvasBlocker) and [My Fingerprint](https://github.com/omegaee/my-fingerprint) to spoof more metrics on top of fingerprintingProtection (FPP). Refer to [CanvasBlocker](#canvasblocker) and [My Fingerprint](my-fingerprint) for my settings. The reason to use two extensions is to spoof metrics that are not supported by one of them.
-
-My settings of them make more scripts naive and are arguably harder to detect than Block Fingerprint of Brave browser in tests. In [CanvasBlocker Detection test](https://canvasblocker.kkapsner.de/test/detectionTest.html), it only fails `known pixel value test 10: API tampering detected`, which is an [known issue of CanvasBlocker](https://github.com/kkapsner/CanvasBlocker/issues/593), while Block Fingerprint of Brave browser fails `error properties: API tampering detected`, `known pixel value test 1: API tampering detected`, `known pixel value test 10: API tampering detected`, and `readout - in - out test: API tampering detected`. In [CanvasBlocker webGL test](https://canvasblocker.kkapsner.de/test/webGL-Test.html), it has stealthy parameter spoofing and consistent offscreen canvas spoofing, while [using only CanvasBlocker fails the later](https://github.com/kkapsner/CanvasBlocker/issues/473) and using My Fingerprint only doesn't spoof parameter. See [Bug 1390089](https://bugzilla.mozilla.org/show_bug.cgi?id=1390089) for more information about offscreen canvas. Keep in mind that it does not, never has claimed to, and likely never will defeat advanced fingerprinting.
-
-However, this comes with a price that the performance becomes slower due to fingerprint randomization process, which can be tested on [CanvasBlocker performance test](https://canvasblocker.kkapsner.de/test/performanceTest.html).
 
 ### WebGPU
 

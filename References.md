@@ -105,3 +105,13 @@
 - <https://blog.mozilla.org/attack-and-defense/2020/06/10/understanding-web-security-checks-in-firefox-part-1>
 - <https://palant.info/2022/08/31/when-extension-pages-are-web-accessible>
 - <https://groups.google.com/a/chromium.org/g/chromium-extensions/c/0ei-UCHNm34/m/lDaXwQhzBAAJ>
+- <https://palant.info/2022/08/17/impact-of-extension-privileges>
+- <https://palant.info/categories/extension-security-basics>
+- <https://palant.info/2022/08/24/attack-surface-of-extension-pages>
+- <https://palant.info/2022/08/10/anatomy-of-a-basic-extension>
+- <https://en.wikipedia.org/wiki/Cross-site_scripting>
+- <https://support.mozilla.org/en-US/kb/firefox-protection-against-fingerprinting>
+- <https://mathiasbynens.github.io/rel-noopener>
+- <https://privacytests.org>
+- <https://blog.crawlex.net/blog/clientrects-text-metrics-fingerprint>
+- <https://web.archive.org/web/20250713080246/https://jcarlosnorte.com/security/2016/03/06/advanced-tor-browser-fingerprinting.html>
