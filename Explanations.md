@@ -1,4 +1,8 @@
-### Firefox Cookies and Supercookies
+### Introduction
+
+This page contains some explanations about some topics of Firefox for desktop and Android.
+
+### Cookies and Supercookies
 
 - [Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI)](https://blog.mozilla.org/security/2021/02/23/total-cookie-protection): Included in Enhanced Tracking Protection (ETP) Strict Mode. Work by maintaining a separate cookie jar for each website you visit. Any time a website, or third-party content embedded in a website, deposits a cookie in your browser, that cookie is confined to the cookie jar assigned to that website, such that it is not allowed to be shared with any other website.
 - [State Partitioning](https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/State_Partitioning): Enabled by default for all users.
@@ -16,7 +20,7 @@ Disabling Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) w
 <li>You can view, delete, edit, import, and export cookies using an extension that is compatible with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) and Multi-Account Containers. I recommend Cookie Manager. Refer to [Cookie Manager](#cookie_manager) for more information.</li>
 </ul>
 
-### Firefox Fingerprint
+### Fingerprint
 
 According to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/arkenfox/user.js/wiki/3.3-Overrides-%5BTo-RFP-or-Not%5D#-summary), a fingerprint protection should protect the real value of each metric, and a script that swallows a randomized value is a naive script. However, all randomizing is detectable. A script that does this is called advanced and varies by scripts. Only Tor Browser and Mullvad Browser with a truthworthy VPN can confidently address advanced scripts due to enough metrics covered and a large crowd. Refer to [Tor Browser](#tor-browser) and [Mullvad Browser](#mullvad-browser) sections for more information.
 
@@ -64,16 +68,10 @@ According to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/ar
   - CSS will report the preferred color scheme as Light.
   - CSS will report preferred reduced motion as False.
   - CSS will report preferred contrast as No Preference.
-- Request English versions of web pages for enhanced privacy (`privacy.spoof_english`): When `privacy.resistFingerprinting = true`, a new option becomes available in General > Choose your preferred language for displaying pages > Choose > Request English versions of web pages for enhanced privacy, which changes three config settings: `intl.accept_languages = en-US, en`, `javascript.use_us_english_locale = true`, ` privacy.spoof_english = 2`. When `privacy.resistFingerprinting = false`, `javascript.use_us_english_locale` and `privacy.spoof_english` are not available and will not work even if set.
+- Request English versions of web pages for enhanced privacy (`privacy.spoof_english`): When `privacy.resistFingerprinting = true`, a new option becomes available in General > Choose your preferred language for displaying pages > Choose > Request English versions of web pages for enhanced privacy, which changes three config settings: `intl.accept_languages = en-US, en`, `javascript.use_us_english_locale = true`, ` privacy.spoof_english = 2`. When `privacy.resistFingerprinting = false`, `javascript.use_us_english_locale` and `privacy.spoof_english` are not available in UI but can be set in `user.js` or <about:config>.
 - Letterboxing (`privacy.resistFingerprinting.letterboxing`): Dynamically resizes the inner window by applying margins in stepped ranges. This is independent of RFP.
 
-I utilize [CanvasBlocker](https://github.com/kkapsner/CanvasBlocker) and [My Fingerprint](https://github.com/omegaee/my-fingerprint) to spoof more metrics on top of fingerprintingProtection (FPP). Refer to [CanvasBlocker](#canvasblocker) and [My Fingerprint](my_fingerprint) for my settings. The reason to use two extensions is to spoof metrics that are not supported by one of them.
-
-My settings of them make more scripts naive and are arguably harder to detect than Block Fingerprint of Brave browser in tests. In [CanvasBlocker Detection test](https://canvasblocker.kkapsner.de/test/detectionTest.html), it only fails `known pixel value test 10: API tampering detected`, which is an [known issue of CanvasBlocker](https://github.com/kkapsner/CanvasBlocker/issues/593), while Block Fingerprint of Brave browser fails `error properties: API tampering detected`, `known pixel value test 1: API tampering detected`, `known pixel value test 10: API tampering detected`, and `readout - in - out test: API tampering detected`. In [CanvasBlocker webGL test](https://canvasblocker.kkapsner.de/test/webGL-Test.html), it has stealthy parameter spoofing and consistent offscreen canvas spoofing, while [using only CanvasBlocker fails the later](https://github.com/kkapsner/CanvasBlocker/issues/473) and using My Fingerprint only doesn't spoof parameter. See [Bug 1390089](https://bugzilla.mozilla.org/show_bug.cgi?id=1390089) for more information about offscreen canvas. Keep in mind that it does not, never has claimed to, and likely never will defeat advanced fingerprinting.
-
-However, this comes with a price that the performance becomes slower due to fingerprint randomization process, which can be tested on [CanvasBlocker performance test](https://canvasblocker.kkapsner.de/test/performanceTest.html).
-
-### Firefox Referrer Policy
+### Referrer Policy
 
 The HTTP `Referer` request header contains the absolute or partial address from which a resource has been requested. There are problematic uses such as tracking or stealing information, or even just side effects such as inadvertently leaking sensitive information.
 
@@ -112,7 +110,15 @@ The following settings in Firefox control `Referrer`-Policy:
 - `network.http.referer.disallowCrossSiteRelaxingDefault.top_navigation`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for top navigations (default false due to [Bug 1734328](https://bugzilla.mozilla.org/show_bug.cgi?id=1734328), ETP Strict Mode set to true).
 - `network.http.referer.disallowCrossSiteRelaxingDefault.pbmode.top_navigation`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for Private Browsing (default true)
 
-### Firefox WebGPU
+### WebGL
+
+I utilize [CanvasBlocker](https://github.com/kkapsner/CanvasBlocker) and [My Fingerprint](https://github.com/omegaee/my-fingerprint) to spoof more metrics on top of fingerprintingProtection (FPP). Refer to [CanvasBlocker](#canvasblocker) and [My Fingerprint](my_fingerprint) for my settings. The reason to use two extensions is to spoof metrics that are not supported by one of them.
+
+My settings of them make more scripts naive and are arguably harder to detect than Block Fingerprint of Brave browser in tests. In [CanvasBlocker Detection test](https://canvasblocker.kkapsner.de/test/detectionTest.html), it only fails `known pixel value test 10: API tampering detected`, which is an [known issue of CanvasBlocker](https://github.com/kkapsner/CanvasBlocker/issues/593), while Block Fingerprint of Brave browser fails `error properties: API tampering detected`, `known pixel value test 1: API tampering detected`, `known pixel value test 10: API tampering detected`, and `readout - in - out test: API tampering detected`. In [CanvasBlocker webGL test](https://canvasblocker.kkapsner.de/test/webGL-Test.html), it has stealthy parameter spoofing and consistent offscreen canvas spoofing, while [using only CanvasBlocker fails the later](https://github.com/kkapsner/CanvasBlocker/issues/473) and using My Fingerprint only doesn't spoof parameter. See [Bug 1390089](https://bugzilla.mozilla.org/show_bug.cgi?id=1390089) for more information about offscreen canvas. Keep in mind that it does not, never has claimed to, and likely never will defeat advanced fingerprinting.
+
+However, this comes with a price that the performance becomes slower due to fingerprint randomization process, which can be tested on [CanvasBlocker performance test](https://canvasblocker.kkapsner.de/test/performanceTest.html).
+
+### WebGPU
 
 To enable WebGPU in Firefox, go to <about:config>, and set `dom.webgpu.enabled` and `gfx.webrender.all` to `true`. This may not work on some GPUs and platforms.
 
