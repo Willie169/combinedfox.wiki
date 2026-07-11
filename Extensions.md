@@ -33,12 +33,13 @@ uBlock Origin is necessary for your privacy and security.
 
 ### Fingerprint Protection Extensions
 
+CanvasBlocker extension can be used to spoof more metrics than built-in Fingerprinting Protection (FPP).
+
 <table>
 <tr><td>CanvasBlocker</td><td><a href="https://github.com/kkapsner/CanvasBlocker">GitHub</a></td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/canvasblocker">Desktop</a></td><td><a href="https://addons.mozilla.org/en-US/android/addon/canvasblocker">Android</a></td><td><a href="CanvasBlocker-settings.json">CanvasBlocker-settings.json</a> is my settings. To apply it, go to <a href="https://github.com/Willie169/combinedfox/raw/refs/heads/main/CanvasBlocker-settings.json">https://github.com/Willie169/combinedfox/raw/refs/heads/main/CanvasBlocker-settings.json</a> to download the file, go to options page by clicking the hyperlink in the welcome page or clicking Preferences of the extension, click Load in CanvasBlocker settings export, and select the file. Note that using it will slow down the performance.</td><td>Alters some JS APIs to prevent fingerprinting.</td></tr>
-<tr><td>My Fingerprint</td><td><a href="https://github.com/omegaee/my-fingerprint">GitHub</a></td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/my-fingerprint">Desktop</a></td><td><a href="https://addons.mozilla.org/en-US/android/addon/my-fingerprint">Android</a></td><td><a href="My_Fingerprint.json">My_Fingerprint.json</a> is my settings. To apply it, go to any site, click My Fingerprint from Extensions, go to <code>Config > Script Config</code> and turn on Fast Injection Mode, go to <code>More > Subscribe</code>, paste <code>https://raw.githubusercontent.com/Willie169/combinedfox/refs/heads/main/My_Fingerprint.json</code> in it, and click the check mark. Do not use My Fingerprint when using resistfingerprinting (RFP). </td><td>Protect Your Browser Fingerprints</td></tr>
 </table>
 
-Reasons of using and not using the CanvasBlocker options:
+Reasons of using and not using each CanvasBlocker option:
 - Canvas API other than WebGL, Navigator API, and Screen API (not used): Fingerprint protection is already covered by built-in fingerprintingProtection / Fingerprinting Protection (FPP) or resistfingeprinting / Resist Fingerprinting (RFP), which is more robust and performant and defeats naive scripts, according to [arkenfox issue 1775](https://github.com/arkenfox/user.js/issues/1775). Refer to [Fingerprint](#fingerprint) section for more information.
 - WebGL in Canvas API (used):
   > webgl, like canvas, is the intersection of a lot of entropy (math, gpu, anything fonts, anything css eg colors, etc) along with other entropy such as your graphics card info, parameters and values.
