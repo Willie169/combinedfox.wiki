@@ -41,7 +41,7 @@ CanvasBlocker extension can be used to spoof more metrics than built-in Fingerpr
 </table>
 
 Reasons of using and not using each CanvasBlocker option:
-- Canvas API other than WebGL, Navigator API, and Screen API (not used): Fingerprint protection is already covered by built-in fingerprintingProtection / Fingerprinting Protection (FPP) or resistfingeprinting / Resist Fingerprinting (RFP), which is more robust and performant and defeats naive scripts, according to [arkenfox issue 1775](https://github.com/arkenfox/user.js/issues/1775). Refer to [Fingerprint](#fingerprint) section for more information.
+- Canvas API other than WebGL, Navigator API, and Screen API (not used): Fingerprint protection is already covered by built-in fingerprintingProtection / Fingerprinting Protection (FPP), which is more robust and performant and defeats naive scripts, according to [arkenfox issue 1775](https://github.com/arkenfox/user.js/issues/1775). Refer to [Fingerprint](#fingerprint) section for more information.
 - WebGL in Canvas API (used):
   > webgl, like canvas, is the intersection of a lot of entropy (math, gpu, anything fonts, anything css eg colors, etc) along with other entropy such as your graphics card info, parameters and values.
   according to [arkenfox issue 1657](https://github.com/arkenfox/user.js/issues/1657) and [1804](https://github.com/arkenfox/user.js/issues/1804) and WebGL is enabled by default and not disabled by default in arkenfox (pref 4520) and combinedfox.
