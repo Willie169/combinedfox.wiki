@@ -72,6 +72,8 @@ According to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/ar
 - Letterboxing (`privacy.resistFingerprinting.letterboxing`): Dynamically resizes the inner window by applying margins in stepped ranges. This is independent of RFP.
 - Mitigating using extensions: Refer to [Fingerprint Protection Extensions](#fingerprint-protection-extensions) section.
 
+Refer to [W3C Group Note Mitigating Browser Fingerprinting in Web Specifications](https://www.w3.org/TR/fingerprinting-guidance) and [thorin's stuff by  Thorin Oakenpants](https://arkenfox.github.io/thorin)
+
 ### Referrer Policy
 
 The HTTP `Referer` request header contains the absolute or partial address from which a resource has been requested. There are problematic uses such as tracking or stealing information, or even just side effects such as inadvertently leaking sensitive information.

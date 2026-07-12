@@ -115,3 +115,5 @@
 - <https://privacytests.org>
 - <https://blog.crawlex.net/blog/clientrects-text-metrics-fingerprint>
 - <https://web.archive.org/web/20250713080246/https://jcarlosnorte.com/security/2016/03/06/advanced-tor-browser-fingerprinting.html>
+- <https://www.w3.org/TR/fingerprinting-guidance>
+- <https://arkenfox.github.io/thorin>
