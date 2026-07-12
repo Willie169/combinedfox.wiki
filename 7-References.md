@@ -121,3 +121,5 @@
 - <https://xsinator.com/paper.pdf>
 - <https://xsinator.com/testing.html>
 - <https://xsleaks.dev>
+- <https://educatedguesswork.org/posts/traffic-relaying>
+- <https://www.ndss-symposium.org/ndss2017/ndss-2017-programme/cross-browser-fingerprinting-os-and-hardware-level-features>

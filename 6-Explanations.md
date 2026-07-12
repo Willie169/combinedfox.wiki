@@ -22,8 +22,34 @@ Disabling Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) w
 
 ### Fingerprint
 
-According to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/arkenfox/user.js/wiki/3.3-Overrides-%5BTo-RFP-or-Not%5D#-summary), a fingerprint protection should protect the real value of each metric, and a script that swallows a randomized value is a naive script. However, all randomizing is detectable. A script that does this is called advanced and varies by scripts. Only Tor Browser and Mullvad Browser with a truthworthy VPN can confidently address advanced scripts due to enough metrics covered and a large crowd. Refer to [Tor Browser](#tor-browser) and [Mullvad Browser](#mullvad-browser) sections for more information.
+Use Tor Browser and Mullvad Browser with a truthworthy VPN if your threat model calls for it. Refer to [Tor Browser](#tor-browser) and [Mullvad Browser](#mullvad-browser) sections for more information.
 
+According to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/arkenfox/user.js/wiki/3.3-Overrides-%5BTo-RFP-or-Not%5D#-summary),
+
+> If you do nothing on desktop, you are already uniquely identifiable - screen, window and font metrics alone are probably enough - add timezone name, preferred languages, and several dozen other metrics and it is game over. [Here](https://www.ndss-symposium.org/ndss2017/ndss-2017-programme/cross-browser-fingerprinting-os-and-hardware-level-features) is a link to the results of a study done in 2016 showing a 99.24% unique hit rate (and that is excluding [IP addresses](https://educatedguesswork.org/posts/traffic-relaying)).
+>
+> Changing a few prefs from default is not going to make you "more unique" - there is no such thing. Not to be confused with simple information paradoxes: such as claiming to be blink rather than gecko.
+>
+> Here are some fingerprint protection basics
+>
+> - RULE 1
+>   - Protect the real value of each metric - it does not matter how it does it
+> - NAIVE
+>   - A script that "swallows" a randomized value is a "naive" script
+>   - The more randomized metrics, the greater the chance a script becomes naive
+>   - Fooling naive scripts does not require a crowd
+> - ADVANCED
+>   - All randomizing is detectable [this is a fact] - a script that does this is an "advanced" script
+>   - Advanced scripts are not all the same - i.e they have levels of sophistication
+>   - Defeating advanced scripts requires a crowd, the larger the better
+> - RULE 2
+>   - Cover enough metrics
+>   - Optionally randomized to catch naive scripts
+>   - Ultimately enough that it becomes too hard or costly or impossible [because all randomizing can be detected]
+>
+> Only Tor Browser can confidently address advanced scripts: enough metrics covered and a large crowd. The best any other browser can confidently do is fool naive scripts - if you're not convinced, add the loose data points from your IP/VPN.
+
+Fingerprint protection in Firefox:
 - [fingerprintingProtection / Fingerprinting Protection (FPP)](https://support.mozilla.org/en-US/kb/firefox-protection-against-fingerprinting) (default Standard, arkenfox Strict, combinedfox Strict, modes other than Strict are not supported by arkenfox and combinedfox): FPP is a built-in feature in Firefox that is enabled in Enhanced Tracking Protection (ETP) Strict mode. According to [Mozilla Support](https://support.mozilla.org/en-US/kb/firefox-protection-against-fingerprinting) and [Mozilla Wiki](https://wiki.mozilla.org/Fingerprinting), the following protections are enabled:
   - The “Known Fingerprinters” protection feature works by blocking scripts listed in Disconnect’s fingerprinting list. This prevents companies specializing in fingerprinting from examining your device and obtaining details about their hardware, software or IP address. While this serves as an initial defense, it does not safeguard you against companies that are not included in the list. Additionally, we sometimes have to create exceptions for this list to ensure that websites continue to work as intended. 
   - CanvasRandomization and EfficientCanvasRandomization: Random data is introduced to images generated in canvas elements when the website reads back the image. If a website merely renders data to the canvas element, it will render without alteration. Although typically this does not happen, if the website reads the image data (and potentially displays it to you again), it will have subtle noise that may affect how the image is displayed.
@@ -70,7 +96,7 @@ According to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/ar
   - CSS will report preferred contrast as No Preference.
 - Request English versions of web pages for enhanced privacy (`privacy.spoof_english`) (default `false`, arkenfox `false`, combinedfox `true`): When `privacy.resistFingerprinting = true`, a new option becomes available in General > Choose your preferred language for displaying pages > Choose > Request English versions of web pages for enhanced privacy, which changes three config settings: `intl.accept_languages = en-US, en`, `javascript.use_us_english_locale = true`, ` privacy.spoof_english = 2`. When `privacy.resistFingerprinting = false`, `javascript.use_us_english_locale` and `privacy.spoof_english` are not available in UI but can be set in `user.js` or <about:config>.
 - Letterboxing (`privacy.resistFingerprinting.letterboxing`) (default `false`, arkenfox `false`, combinedfox `true`): Dynamically resizes the inner window by applying margins in stepped ranges when `privacy.resistFingerprinting.letterboxing = true`. This is independent of RFP.
-- Mitigating using extensions: Refer to [Fingerprint Protection Extensions](#fingerprint-protection-extensions) section.
+- Extensions: Refer to [Fingerprint Protection Extensions](#fingerprint-protection-extensions) section.
 
 Refer to [W3C Group Note Mitigating Browser Fingerprinting in Web Specifications](https://www.w3.org/TR/fingerprinting-guidance) and [thorin's stuff by  Thorin Oakenpants](https://arkenfox.github.io/thorin) for more information.
 
