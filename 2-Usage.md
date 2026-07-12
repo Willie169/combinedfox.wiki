@@ -85,7 +85,7 @@ Overriding `user_pref("browser.contentblocking.category", "strict");` is not sup
 
 ### Cleanup
 
-Execute [`prefsCleaner.sh`](https://github.com/arkenfox/user.js/raw/refs/heads/master/prefsCleaner.sh) for macOS and Linux and [`prefsCleaner.bat`](https://github.com/arkenfox/user.js/raw/refs/heads/master/prefsCleaner.bat) for Windows to cleanup the preferences. Read [arkenfox wiki 3.5 prefsCleaner](https://github.com/arkenfox/user.js/wiki/3.5-prefsCleaner) for more instructions.
+Execute [`prefsCleaner.sh`](https://github.com/arkenfox/user.js/raw/refs/heads/master/prefsCleaner.sh) for macOS and Linux and [`prefsCleaner.bat`](https://github.com/arkenfox/user.js/raw/refs/heads/master/prefsCleaner.bat) for Windows to cleanup the preferences. Do not delete `user.js` before cleanup when updating. The scripts depend on it. Read [arkenfox wiki 3.5 prefsCleaner](https://github.com/arkenfox/user.js/wiki/3.5-prefsCleaner) for more instructions.
 
 ### Compose `user-overrides.js`
 
