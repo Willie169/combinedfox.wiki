@@ -133,7 +133,7 @@ To enable WebGPU in Firefox, go to <about:config>, and set `dom.webgpu.enabled` 
 
 ### Telemetry
 
-Arkenfox does not consider Firefox telemetry to be a privacy or security concern and disable it since most arkenfox users prefer it disabled. [combinedfox overrides for arkenfox user.js arkenfox-overrides.js](https://github.com/Willie169/combinedfox/raw/refs/heads/main/arkenfox-overrides.js) enables it again, while Firefox Home Activity Stream telemetry, Studies, amd Normandy/Shield remain disabled in combinedfox.
+[combinedfox overrides for arkenfox user.js arkenfox-overrides.js](https://github.com/Willie169/combinedfox/raw/refs/heads/main/arkenfox-overrides.js) re-enables the disabled telemetry in TELEMETRY section in arkenfox, while Firefox Home Activity Stream telemetry, Studies, and Normandy/Shield remain disabled.
 
 ```
 /*** [SECTION 8500]: TELEMETRY
@@ -161,6 +161,8 @@ Arkenfox does not consider Firefox telemetry to be a privacy or security concern
 ```
 
 Refer to links above, [arkenfox issue 1660](https://github.com/arkenfox/user.js/issues/1660), and [1942](https://github.com/arkenfox/user.js/issues/1942) for more information.
+
+Crash Reports are disabled in arkenfox and remain disabled in combinedfox because arkenfox/combinedfox modifies a lot of preferences, which makes the crash reports not productive to be sent to Mozilla, according to [arkenfox issue 1625](https://github.com/arkenfox/user.js/issues/1625). The recommended way is to reproduce it in a new profile then send your crash report.
 
 ### Tor Browser
 
