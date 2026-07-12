@@ -1,0 +1,66 @@
+{
+	"request": [
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "redirect",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "auto",
+			"name": "Redirect X to XCancel",
+			"condition": {
+				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:twitter|x)\\.com\\/(.*)$"
+			},
+			"to": "https://xcancel.com/$1",
+			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "redirect",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "web_request",
+			"name": "Brave Search Disable AI",
+			"condition": {
+				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:search\\.brave\\.com\\/search\\?)((?!.*summary=).*)$"
+			},
+			"to": "https://search.brave.com/search?summary=0&$1",
+			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "redirect",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "web_request",
+			"name": "Google Search Disable AI",
+			"condition": {
+				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:google\\.com\\/search\\?)((?!.*udm=).*)$"
+			},
+			"to": "https://www.google.com/search?udm=14&$1",
+			"encoding": "utf-8"
+		}
+	],
+	"sendHeader": [
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "modifySendHeader",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "auto",
+			"name": "YouTube User-Agent Spoof to Windows Chrome",
+			"condition": {
+				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:youtu\\.be\\/|youtube\\.com\\/(?:embed\\/|v\\/|playlist\\?|watch\\?v=|watch\\?.+(?:&|&#38;);v=))([a-zA-Z0-9\\-_]{11})?(?:(?:\\?|&|&#38;)index=((?:\\d){1,3}))?(?:(?:\\?|&|&#38;)?list=([a-zA-Z\\-_0-9]{34}))?(?:\\S+)?$"
+			},
+			"headers": {
+				"user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+			},
+			"encoding": "utf-8"
+		}
+	],
+	"receiveHeader": [],
+	"receiveBody": []
+}

@@ -1,5 +1,3 @@
-### References
-
 - <https://addons.mozilla.org/en-US/android>
 - <https://addons.mozilla.org/en-US/firefox>
 - <https://api-dashboard.search.brave.com/app/documentation/news-search/query>
@@ -90,6 +88,7 @@
 - <https://madaidans-insecurities.github.io/firefox-chromium.html>
 - <https://mathiasbynens.github.io/rel-noopener>
 - <https://mullvad.net/en/browser>
+- <https://news.ycombinator.com/item?id=40450267>
 - <https://openuserjs.org>
 - <https://palant.info/2022/08/10/anatomy-of-a-basic-extension>
 - <https://palant.info/2022/08/17/impact-of-extension-privileges>
@@ -97,6 +96,7 @@
 - <https://palant.info/2022/08/31/when-extension-pages-are-web-accessible>
 - <https://palant.info/categories/extension-security-basics>
 - <https://privacytests.org>
+- <https://regex101.com/r/cN7bT5/1>
 - <https://serpapi.com/blog/google-search-parameters>
 - <https://sourceforge.net/projects/mobidevtools>
 - <https://support.mozilla.org>
@@ -114,8 +114,10 @@
 - <https://www.privacyguides.org>
 - <https://www.reddit.com/r/uBlockOrigin/comments/1dzrnq3>
 - <https://www.reddit.com/r/uBlockOrigin/comments/1umyx8i/bypass_for_twitterx_age_verification_prompt>
+- <https://www.regexpro.dev/patterns/twitter-url>
 - <https://www.torproject.org>
 - <https://www.w3.org/TR/fingerprinting-guidance>
+- <https://www.whatismybrowser.com>
 - <https://xsinator.com/paper.pdf>
 - <https://xsinator.com/testing.html>
 - <https://xsleaks.dev>
