@@ -160,6 +160,8 @@ Arkenfox does not consider Firefox telemetry to be a privacy or security concern
 ***/
 ```
 
+Refer to links above, [arkenfox issue 1660](https://github.com/arkenfox/user.js/issues/1660), and [1942](https://github.com/arkenfox/user.js/issues/1942) for more information.
+
 ### Tor Browser
 
 Tor Browser is available for desktop and Android.
