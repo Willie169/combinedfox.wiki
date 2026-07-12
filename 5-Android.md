@@ -27,4 +27,12 @@ IronFox is only available on Android.
 
 Refer to [IronFox documentation](https://ironfoxoss.org/docs) and [repo](https://gitlab.com/ironfox-oss/IronFox) for more information.
 
+
+### Debug Menu
+
+To enable Debug menu in Firefox for Android and its forks, go to Settings > About Firefox (or fork's name), and click Firefox's (or fork's) logo five times. Entries such as Install extension from file and Secret Settings will be shown in Settings.
+
+
+
 Next: [6. Explanations](https://github.com/Willie169/combinedfox/wiki/6-Explanations)
+

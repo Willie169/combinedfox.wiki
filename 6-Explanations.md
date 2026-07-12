@@ -72,7 +72,7 @@ According to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/ar
 - Letterboxing (`privacy.resistFingerprinting.letterboxing`): Dynamically resizes the inner window by applying margins in stepped ranges. This is independent of RFP.
 - Mitigating using extensions: Refer to [Fingerprint Protection Extensions](#fingerprint-protection-extensions) section.
 
-Refer to [W3C Group Note Mitigating Browser Fingerprinting in Web Specifications](https://www.w3.org/TR/fingerprinting-guidance) and [thorin's stuff by  Thorin Oakenpants](https://arkenfox.github.io/thorin)
+Refer to [W3C Group Note Mitigating Browser Fingerprinting in Web Specifications](https://www.w3.org/TR/fingerprinting-guidance) and [thorin's stuff by  Thorin Oakenpants](https://arkenfox.github.io/thorin) for more information.
 
 ### Referrer Policy
 
@@ -113,13 +113,23 @@ The following settings in Firefox control `Referrer`-Policy:
 - `network.http.referer.disallowCrossSiteRelaxingDefault.top_navigation`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for top navigations (default false due to [Bug 1734328](https://bugzilla.mozilla.org/show_bug.cgi?id=1734328), ETP Strict Mode set to true).
 - `network.http.referer.disallowCrossSiteRelaxingDefault.pbmode.top_navigation`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for Private Browsing (default true)
 
+### Cross-Site Leaks (XS-Leaks)
+
+According to [XS-Leaks Wiki](https://xsleaks.dev),
+
+<blockquote>Cross-site leaks (aka XS-Leaks, XSLeaks) are a class of vulnerabilities derived from side-channels built into the web platform. They take advantage of the web’s core principle of composability, which allows websites to interact with each other, and abuse legitimate mechanisms to infer information about the user.</blockquote>
+
+Virtually all browsers, including Tor Browser, are subjected to it. You can test it on [XSinator XS-Leak Browser Test Suite](https://xsinator.com/testing.html). Note that many tests may have different results on multiple runs on the same setup and may be influenced by features such as fingerprint spoofing.
+
+Refer to:
+- [XSinator.com: From a Formal Model to the Automatic Evaluation of Cross-Site Leaks in Web Browsers (paper)](https://xsinator.com/paper.pdf)
+- [XS-Leaks Wiki](https://xsleaks.dev)
+- [MDN](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XS-Leaks)
+- [Bug 1742425](https://bugzilla.mozilla.org/show_bug.cgi?id=1742425)
+
 ### WebGPU
 
 To enable WebGPU in Firefox, go to <about:config>, and set `dom.webgpu.enabled` and `gfx.webrender.all` to `true`. This may not work on some GPUs and platforms.
-
-### Firefox for Android Debug Menu
-
-To enable Debug menu in Firefox for Android and its forks, go to Settings > About Firefox (or fork's name), and click Firefox's (or fork's) logo five times. Entries such as Install extension from file and Secret Settings will be shown in Settings.
 
 ### Tor Browser
 
@@ -162,22 +172,6 @@ Differences with Tor Browser:
 </blockquote>
 
 Refer to [Mullvad](https://mullvad.net/en/browser) and [Tor Project](https://support.torproject.org/mullvad-browser/faqs) for more information.
-
-### Cross-Site Leaks (XS-Leaks)
-
-For people with higher threat model only.
-
-According to [XS-Leaks Wiki](https://xsleaks.dev),
-
-<blockquote>Cross-site leaks (aka XS-Leaks, XSLeaks) are a class of vulnerabilities derived from side-channels built into the web platform. They take advantage of the web’s core principle of composability, which allows websites to interact with each other, and abuse legitimate mechanisms to infer information about the user.</blockquote>
-
-Virtually all browsers, including Tor Browser, are subjected to it. You can test it on [XSinator XS-Leak Browser Test Suite](https://xsinator.com/testing.html). Note that many tests may have different results on multiple runs on the same setup and may be influenced by features such as fingerprint spoofing.
-
-Refer to:
-- [XSinator.com: From a Formal Model to the Automatic Evaluation of Cross-Site Leaks in Web Browsers (paper)](https://xsinator.com/paper.pdf)
-- [XS-Leaks Wiki](https://xsleaks.dev)
-- [MDN](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XS-Leaks)
-- [Bug 1742425](https://bugzilla.mozilla.org/show_bug.cgi?id=1742425)
 
 ### Tests
 
