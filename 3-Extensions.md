@@ -45,7 +45,7 @@ Reasons of using and not using each CanvasBlocker option:
 - WebGL in Canvas API (used):
   > webgl, like canvas, is the intersection of a lot of entropy (math, gpu, anything fonts, anything css eg colors, etc) along with other entropy such as your graphics card info, parameters and values.
   according to [arkenfox issue 1657](https://github.com/arkenfox/user.js/issues/1657) and [1804](https://github.com/arkenfox/user.js/issues/1804) and WebGL is enabled by default and not disabled by default in arkenfox (pref 4520) and combinedfox.
-- Audio API (not used): It's now equivalent to your architecture and OS, which can't be spoofed with JavaScript enabled, and thus spoofing audio API may actually move you to a smaller bucket, according to [arkenfox issue 1701](https://github.com/arkenfox/user.js/issues/1701).
+- Audio API (not used): It's implied by your architecture and OS, which can't be spoofed with JavaScript enabled, and thus spoofing audio API may actually move you to a smaller bucket, according to [arkenfox issue 1701](https://github.com/arkenfox/user.js/issues/1701).
 - History API (not used): It doesn't help privacy, security, anonymity, etc. and is remove from arkenfox, according to [arkenfox issue 808](https://github.com/arkenfox/user.js/issues/808).
 - Window API (not used): `window.opener` is already protected by Firefox according to [About rel=noopener by Mathias Bynens](https://mathiasbynens.github.io/rel-noopener). `window.name` is already protected by Firefox according to [PrivacyTests.org](https://privacytests.org).
 - DOMRect API (used):
