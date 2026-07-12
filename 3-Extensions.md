@@ -36,6 +36,7 @@ uBlock Origin is necessary for your privacy and security.
 CanvasBlocker extension can be used to spoof more metrics than built-in Fingerprinting Protection (FPP).
 
 <table>
+<tr><th>Name</th><th>Source Code</th><th>Desktop</th><th>Android</th><th>My Settings and Remarks</th><th>Self Description</th></tr>
 <tr><td>CanvasBlocker</td><td><a href="https://github.com/kkapsner/CanvasBlocker">GitHub</a></td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/canvasblocker">Desktop</a></td><td><a href="https://addons.mozilla.org/en-US/android/addon/canvasblocker">Android</a></td><td><a href="CanvasBlocker-settings.json">CanvasBlocker-settings.json</a> is my settings. To apply it, go to <a href="https://github.com/Willie169/combinedfox/raw/refs/heads/main/CanvasBlocker-settings.json">https://github.com/Willie169/combinedfox/raw/refs/heads/main/CanvasBlocker-settings.json</a> to download the file, go to options page by clicking the hyperlink in the welcome page or clicking Preferences of the extension, click Load in CanvasBlocker settings export, and select the file. Note that using it will slow down the performance.</td><td>Alters some JS APIs to prevent fingerprinting.</td></tr>
 </table>
 
