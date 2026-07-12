@@ -4,7 +4,7 @@ This page contains some explanations about some topics of recent enough versions
 
 ### Cookies and Supercookies
 
-- [Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI)](https://blog.mozilla.org/security/2021/02/23/total-cookie-protection): Included in Enhanced Tracking Protection (ETP) Strict Mode. Work by maintaining a separate cookie jar for each website you visit. Any time a website, or third-party content embedded in a website, deposits a cookie in your browser, that cookie is confined to the cookie jar assigned to that website, such that it is not allowed to be shared with any other website.
+- [Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI)](https://blog.mozilla.org/security/2021/02/23/total-cookie-protection): Included in Enhanced Tracking Protection (ETP) Strict mode. Work by maintaining a separate cookie jar for each website you visit. Any time a website, or third-party content embedded in a website, deposits a cookie in your browser, that cookie is confined to the cookie jar assigned to that website, such that it is not allowed to be shared with any other website.
 - [State Partitioning](https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/State_Partitioning): Enabled by default for all users.
   - Network Partitioning: Networking-related APIs are not intended to be used for websites to store data, but they can be abused for cross-site tracking. As such, the following network APIs and caches are permanently partitioned by the top-level site: HTTP Cache, Image Cache, Favicon Cache, Connection Pooling, Script Cache, Stylesheet Cache, DNS, HTTP Authentication, Alt-Svc, Speculative Connections, Fonts & Font Cache, HSTS, OCSP, Intermediate CA Cache, TLS Client Certificates, TLS Session Identifiers, Prefetch, Preconnect, CORS-preflight Cache, WebRTC deviceID, Backward/forward cache (bfcache).
   - Dynamic State Partitioning: To prevent JavaScript-accessible storage APIs from being used for cross-site tracking, accessible storage is partitioned by top-level site. To improve web compatibility, Firefox currently includes some heuristics to grant unpartitioned access to cookies automatically to third parties that receive user interaction. These heuristics are intended to allow some third-party integrations that are common on the web to continue to function.
@@ -24,7 +24,7 @@ Disabling Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) w
 
 According to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/arkenfox/user.js/wiki/3.3-Overrides-%5BTo-RFP-or-Not%5D#-summary), a fingerprint protection should protect the real value of each metric, and a script that swallows a randomized value is a naive script. However, all randomizing is detectable. A script that does this is called advanced and varies by scripts. Only Tor Browser and Mullvad Browser with a truthworthy VPN can confidently address advanced scripts due to enough metrics covered and a large crowd. Refer to [Tor Browser](#tor-browser) and [Mullvad Browser](#mullvad-browser) sections for more information.
 
-- [fingerprintingProtection / Fingerprinting Protection (FPP)](https://support.mozilla.org/en-US/kb/firefox-protection-against-fingerprinting) (default Standard, arkenfox Strict, combinedfox Strict, modes other than Strict are not supported by arkenfox and combinedfox): FPP is a built-in feature in Firefox that is enabled in Enhanced Tracking Protection (ETP) Strict Mode. According to [Mozilla Support](https://support.mozilla.org/en-US/kb/firefox-protection-against-fingerprinting) and [Mozilla Wiki](https://wiki.mozilla.org/Fingerprinting), the following protections are enabled:
+- [fingerprintingProtection / Fingerprinting Protection (FPP)](https://support.mozilla.org/en-US/kb/firefox-protection-against-fingerprinting) (default Standard, arkenfox Strict, combinedfox Strict, modes other than Strict are not supported by arkenfox and combinedfox): FPP is a built-in feature in Firefox that is enabled in Enhanced Tracking Protection (ETP) Strict mode. According to [Mozilla Support](https://support.mozilla.org/en-US/kb/firefox-protection-against-fingerprinting) and [Mozilla Wiki](https://wiki.mozilla.org/Fingerprinting), the following protections are enabled:
   - The “Known Fingerprinters” protection feature works by blocking scripts listed in Disconnect’s fingerprinting list. This prevents companies specializing in fingerprinting from examining your device and obtaining details about their hardware, software or IP address. While this serves as an initial defense, it does not safeguard you against companies that are not included in the list. Additionally, we sometimes have to create exceptions for this list to ensure that websites continue to work as intended. 
   - CanvasRandomization and EfficientCanvasRandomization: Random data is introduced to images generated in canvas elements when the website reads back the image. If a website merely renders data to the canvas element, it will render without alteration. Although typically this does not happen, if the website reads the image data (and potentially displays it to you again), it will have subtle noise that may affect how the image is displayed.
   - FontVisibilityLangPack: Locally installed fonts (specifically, fonts that are not in the list of standard fonts shipped by your operating system) will not be used to render text on a page.
@@ -42,7 +42,7 @@ According to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/ar
   - Without granting any permission, only one camera and microphone are reported as media devices. Certain device errors may be reported as “not allowed” instead of “not found”. Device Change events are not reported.
   - Video and Audio Streams Labels are fixed to “Internal Camera” or “Internal Microphone”.
   - Media Capabilities are reported as being supported, smooth and not power efficient.
-  - The Video Facing Mode is a fixed value.
+  - The Video Facing mode is a fixed value.
   - The preferred sample rate for Audio is reported as 44100, and the sample rate is reported as 48000.
   - The Audio Context latency is fixed, and the number of maximum channels is reported as 2.
   - No gamepads are ever reported as present.
@@ -114,7 +114,9 @@ When you connect to public Wi-Fi, like an airport, coffee shop, or a corporate g
 The following preferences in Firefox control TRR/DoH behavior:
 - `captivedetect.canonicalURL`: (default, combinedfox: http://detectportal.firefox.com/canonical.html, arkenfox: <code></code>)
 - `network.captive-portal-service.enabled`: (default, combinedfox: true, arkenfox: false)
-When `captivedetect.canonicalURL` is set to http://detectportal.firefox.com/canonical.html and `network.captive-portal-service.enabled` is set to true, Firefox tests if the connection is a captive portal by regularly connecting to http://detectportal.firefox.com/canonical.html and make connections to this URL to check if your current network supports certain technologies such as IPv6. Note that the DNS request is sent to native DNS resolver no matter what TRR preferences are.
+When `captivedetect.canonicalURL` is set to http://detectportal.firefox.com/canonical.html and `network.captive-portal-service.enabled` is set to true, Firefox tests if the connection is a captive portal by regularly connecting to http://detectportal.firefox.com/canonical.html and make connections to this URL to check if your current network supports certain technologies such as IPv6. Note that the DNS request of detectportal.firefox.com is sent to native DNS resolver no matter what TRR preferences are.
+
+Some captive portal can't be connected or can't login when `network.trr.mode = 3`, with the cost of DNS leak, you can set Privacy and Security > DNS over HTTPS to Off or set <code>network.ttr.mode</code> preference to <code>5</code> in <a href="about:config">about:config</a> temporarily.
 
 Others:
 - `network.trr.wait-for-portal`: According to [Mozilla Wiki](https://wiki.mozilla.org/Trusted_Recursive_Resolver),
@@ -124,7 +126,7 @@ Others:
   > While quitting, it also resolves incoming.telemetry.mozilla.org with the native resolver.
   which is also cited by [Mozilla Wiki](https://wiki.mozilla.org/Trusted_Recursive_Resolver),
   > The native resolver will still be used for portal detection and telemetry (Bug 1593873)
-  However, I can't reproduce such connection and the bug is labeled RESOLVED INVALID, so I'll assmue that it doesn't exist now. Note that the behavior about detectportal.firefox.com is expected and can be disabled with ``network.captive-portal-service.enabled = false`.
+  However, I can't reproduce such connection and the bug is labeled RESOLVED INVALID, so I'll assmue that it doesn't exist now. Note that the behavior about detectportal.firefox.com is expected and can be disabled with `network.captive-portal-service.enabled = false`.
 
 ### Referrer Policy
 
@@ -162,8 +164,29 @@ The following preferences in Firefox control `Referrer`-Policy:
   - true - spoof with URI of the current request
 - `network.http.referer.disallowCrossSiteRelaxingDefault`: controls whether or not a referrer across origins can relax default `Referrer`-Policy, true means not (default true)
 - `network.http.referer.disallowCrossSiteRelaxingDefault.pbmode`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for Private Browsing (default true)
-- `network.http.referer.disallowCrossSiteRelaxingDefault.top_navigation`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for top navigations (default false due to [Bug 1734328](https://bugzilla.mozilla.org/show_bug.cgi?id=1734328), ETP Strict Mode set to true).
+- `network.http.referer.disallowCrossSiteRelaxingDefault.top_navigation`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for top navigations (default false due to [Bug 1734328](https://bugzilla.mozilla.org/show_bug.cgi?id=1734328), ETP Strict mode set to true).
 - `network.http.referer.disallowCrossSiteRelaxingDefault.pbmode.top_navigation`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for Private Browsing (default true)
+
+### Do Not Track (DNT) and Global Privacy Control (GPC)
+
+According to [Wikipedia](https://en.wikipedia.org/wiki/Do_Not_Track),
+
+> Do Not Track (DNT) is a deprecated non-standard HTTP header field designed to allow internet users to opt out of tracking by websites, which includes the collection of data regarding a user's activity across multiple distinct contexts, and the retention, use, or sharing of data derived from that activity outside the context in which it occurred.
+>
+> However, the header failed to find widespread respect among publishers, due to the lack of legislation requiring companies to support the DNT header and confusion about the header's meaning. The DNT header was abandoned by standards bodies such as the W3C.
+
+According to [Wikipedia](https://en.wikipedia.org/wiki/Global_Privacy_Control),
+
+> Global Privacy Control (GPC) is a set of web technologies that can be used to inform websites of the user's wish to have their information not be sold or used by ad trackers. Unlike the now-deprecated Do Not Track header, which was unsuccessful as it was ignored by third parties, GPC is intended to have legal force under privacy laws.
+
+- DNT is controlled by `privacy.donottrackheader.enabled` preference. (default, combined: false)
+- GPC in non-private browsing mode is controlled by `privacy.globalprivacycontrol.enabled` preference (default: false, combinedfox: true)
+- GPC in non-private browsing mode is controlled by `privacy.globalprivacycontrol.pbmode.enabled` preference (default: true)
+- Since [Firefox 135](https://www.firefox.com/en-US/firefox/135.0/releasenotes),
+  > The “Do Not Track” checkbox has been removed from preferences. If you wish to ask websites to respect your privacy, you can use the “Tell websites not to sell or share my data” setting instead. This option is built on top of the Global Privacy Control (GPC).
+- Since Firefox 141, DNT is no longer sent with Enhanced Tracking Protection Strict mode, according to [Bug 1951781](https://bugzilla.mozilla.org/show_bug.cgi?id=1951781).
+
+Avoid changing your fingerprint out of the big bucket is the most important part since gain in tracking protection by sending them is little, if not none, with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) enabled. Thus, arkenfox recommends and leaves it following the Firefox default behavior, which is `privacy.donottrackheader.enabled = false`, `privacy.globalprivacycontrol.enabled = false`, `privacy.globalprivacycontrol.pbmode.enabled = true`. combinedfox, however, changes `privacy.globalprivacycontrol.enabled` to true because I think that the fingerprint changing is now less informative when `privacy.globalprivacycontrol.pbmode.enabled` is true by default and GPC is now honored by a lot of highly ranked sites and enforced in many regions. Refer to [Bug 1670058](https://bugzilla.mozilla.org/show_bug.cgi?id=1670058), [arkenfox issue 1542](https://github.com/arkenfox/user.js/issues/1542), and [2032](https://github.com/arkenfox/user.js/issues/2032) for more information.
 
 ### Cross-Site Leaks (XS-Leaks)
 
@@ -174,7 +197,7 @@ According to [XS-Leaks Wiki](https://xsleaks.dev),
 Virtually all browsers, including Tor Browser, are subjected to it. You can test it on [XSinator XS-Leak Browser Test Suite](https://xsinator.com/testing.html). Note that many tests may have different results on multiple runs on the same setup and may be influenced by features such as fingerprint spoofing.
 
 Refer to:
-- [XSinator.com: From a Formal Model to the Automatic Evaluation of Cross-Site Leaks in Web Browsers (paper)](https://xsinator.com/paper.pdf)
+- [XSinator.com: From a Formal model to the Automatic Evaluation of Cross-Site Leaks in Web Browsers (paper)](https://xsinator.com/paper.pdf)
 - [XS-Leaks Wiki](https://xsleaks.dev)
 - [MDN](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XS-Leaks)
 - [Bug 1742425](https://bugzilla.mozilla.org/show_bug.cgi?id=1742425)

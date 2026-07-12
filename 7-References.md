@@ -113,3 +113,9 @@
 - <https://github.com/mozilla-firefox/firefox>
 - <https://github.com/wesinator/TRRprefs>
 - <https://support.mozilla.org/en-US/kb/captive-portal>
+- <https://bugzilla.mozilla.org/show_bug.cgi?id=1593873>
+- <https://en.wikipedia.org/wiki/Do_Not_Track>
+- <https://www.firefox.com>
+- <https://en.wikipedia.org/wiki/Global_Privacy_Control>
+- <https://bugzilla.mozilla.org/show_bug.cgi?id=1951781>
+- <https://bugzilla.mozilla.org/show_bug.cgi?id=1670058>

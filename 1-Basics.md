@@ -42,7 +42,7 @@ The combinedfox instructions and extensions settings in this wiki cover recent e
 
 For iOS, most of them don't apply.
 
-For those differ accross Enhanced Tracking Protection (ETP) modes, Strict Mode is assumed if not otherwise specified.
+For those differ accross Enhanced Tracking Protection (ETP) modes, Strict mode is assumed if not otherwise specified.
 
 ### Browsers
 
