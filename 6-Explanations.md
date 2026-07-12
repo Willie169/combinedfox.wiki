@@ -1,6 +1,6 @@
 ### Introduction
 
-This page contains some explanations about some topics of Firefox for desktop and Android.
+This page contains some explanations about some topics of recent enough versions of Firefox for desktop and Android.
 
 ### Cookies and Supercookies
 
@@ -24,7 +24,7 @@ Disabling Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) w
 
 According to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/arkenfox/user.js/wiki/3.3-Overrides-%5BTo-RFP-or-Not%5D#-summary), a fingerprint protection should protect the real value of each metric, and a script that swallows a randomized value is a naive script. However, all randomizing is detectable. A script that does this is called advanced and varies by scripts. Only Tor Browser and Mullvad Browser with a truthworthy VPN can confidently address advanced scripts due to enough metrics covered and a large crowd. Refer to [Tor Browser](#tor-browser) and [Mullvad Browser](#mullvad-browser) sections for more information.
 
-- [fingerprintingProtection / Fingerprinting Protection (FPP)](https://support.mozilla.org/en-US/kb/firefox-protection-against-fingerprinting): FPP is a built-in feature in Firefox that is enabled in Enhanced Tracking Protection (ETP) Strict Mode. According to [Mozilla Support](https://support.mozilla.org/en-US/kb/firefox-protection-against-fingerprinting) and [Mozilla Wiki](https://wiki.mozilla.org/Fingerprinting), the following protections are enabled:
+- [fingerprintingProtection / Fingerprinting Protection (FPP)](https://support.mozilla.org/en-US/kb/firefox-protection-against-fingerprinting) (default Standard, arkenfox Strict, combinedfox Strict, modes other than Strict are not supported by arkenfox and combinedfox): FPP is a built-in feature in Firefox that is enabled in Enhanced Tracking Protection (ETP) Strict Mode. According to [Mozilla Support](https://support.mozilla.org/en-US/kb/firefox-protection-against-fingerprinting) and [Mozilla Wiki](https://wiki.mozilla.org/Fingerprinting), the following protections are enabled:
   - The “Known Fingerprinters” protection feature works by blocking scripts listed in Disconnect’s fingerprinting list. This prevents companies specializing in fingerprinting from examining your device and obtaining details about their hardware, software or IP address. While this serves as an initial defense, it does not safeguard you against companies that are not included in the list. Additionally, we sometimes have to create exceptions for this list to ensure that websites continue to work as intended. 
   - CanvasRandomization and EfficientCanvasRandomization: Random data is introduced to images generated in canvas elements when the website reads back the image. If a website merely renders data to the canvas element, it will render without alteration. Although typically this does not happen, if the website reads the image data (and potentially displays it to you again), it will have subtle noise that may affect how the image is displayed.
   - FontVisibilityLangPack: Locally installed fonts (specifically, fonts that are not in the list of standard fonts shipped by your operating system) will not be used to render text on a page.
@@ -32,7 +32,7 @@ According to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/ar
   - MaxTouchPointsCollapse: The number of simultaneous touches your hardware supports is reported as either 0, 1, and for all other values, 5.
   - NavigatorHWConcurrencyTiered: The number of processor cores is reported as either 4 (if you have 4 or fewer cores) or 8 (if you have more than 4 cores).
   - ScreenAvailToResolution: The Available Screen Resolution (your Screen Resolution subtracting any dock or taskbar) is reported as your Screen Resolution.
-- [resistfingeprinting / Resist Fingerprinting (RFP)](https://support.mozilla.org/en-US/kb/resist-fingerprinting): RFP is a built-in solution in Firefox that blocks or randomizes many metrics without requiring a crowd like Tor Browser. However, expect site-breakings when using it, which is mostly due to canvas randomizing. Do not use CanvasBlocker, My Fingerprint, or any other fingerprint extensions when using resistfingerprinting (RFP). For people with higher threat model, consider enabling it. Refer to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/arkenfox/user.js/wiki/3.3-Overrides-%5BTo-RFP-or-Not%5D), [Mozilla Support](https://support.mozilla.org/en-US/kb/resist-fingerprinting) and [MozillaWiki Security/Fingerprinting](https://wiki.mozilla.org/Security/Fingerprinting) for more information. According to [Mozilla Support](https://support.mozilla.org/en-US/kb/resist-fingerprinting), it contains the following changes:
+- [resistfingeprinting / Resist Fingerprinting (RFP)](https://support.mozilla.org/en-US/kb/resist-fingerprinting) (default `false`, arkenfox `false`, combinedfox `false`): RFP is a built-in solution in Firefox that blocks or randomizes many metrics without requiring a crowd like Tor Browser. However, expect site-breakings when using it, which is mostly due to canvas randomizing. Do not use CanvasBlocker, My Fingerprint, or any other fingerprint extensions when using resistfingerprinting (RFP). For people with higher threat model, consider enabling it. Refer to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/arkenfox/user.js/wiki/3.3-Overrides-%5BTo-RFP-or-Not%5D), [Mozilla Support](https://support.mozilla.org/en-US/kb/resist-fingerprinting) and [MozillaWiki Security/Fingerprinting](https://wiki.mozilla.org/Security/Fingerprinting) for more information. According to [Mozilla Support](https://support.mozilla.org/en-US/kb/resist-fingerprinting), it contains the following changes:
   - When a website extracts an image from a canvas element, the returned value is random noise to prevent canvas fingerprinting. This can manifest as strange unexpected vertical lines appears as graphic artifacts.
   - The timezone is reported as UTC or Icelandic.
   - Math operations in JavaScript may report slightly different values than regular.
@@ -68,11 +68,63 @@ According to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/ar
   - CSS will report the preferred color scheme as Light.
   - CSS will report preferred reduced motion as False.
   - CSS will report preferred contrast as No Preference.
-- Request English versions of web pages for enhanced privacy (`privacy.spoof_english`): When `privacy.resistFingerprinting = true`, a new option becomes available in General > Choose your preferred language for displaying pages > Choose > Request English versions of web pages for enhanced privacy, which changes three config settings: `intl.accept_languages = en-US, en`, `javascript.use_us_english_locale = true`, ` privacy.spoof_english = 2`. When `privacy.resistFingerprinting = false`, `javascript.use_us_english_locale` and `privacy.spoof_english` are not available in UI but can be set in `user.js` or <about:config>.
-- Letterboxing (`privacy.resistFingerprinting.letterboxing`): Dynamically resizes the inner window by applying margins in stepped ranges. This is independent of RFP.
+- Request English versions of web pages for enhanced privacy (`privacy.spoof_english`) (default `false`, arkenfox `false`, combinedfox `true`): When `privacy.resistFingerprinting = true`, a new option becomes available in General > Choose your preferred language for displaying pages > Choose > Request English versions of web pages for enhanced privacy, which changes three config settings: `intl.accept_languages = en-US, en`, `javascript.use_us_english_locale = true`, ` privacy.spoof_english = 2`. When `privacy.resistFingerprinting = false`, `javascript.use_us_english_locale` and `privacy.spoof_english` are not available in UI but can be set in `user.js` or <about:config>.
+- Letterboxing (`privacy.resistFingerprinting.letterboxing`) (default `false`, arkenfox `false`, combinedfox `true`): Dynamically resizes the inner window by applying margins in stepped ranges when `privacy.resistFingerprinting.letterboxing = true`. This is independent of RFP.
 - Mitigating using extensions: Refer to [Fingerprint Protection Extensions](#fingerprint-protection-extensions) section.
 
 Refer to [W3C Group Note Mitigating Browser Fingerprinting in Web Specifications](https://www.w3.org/TR/fingerprinting-guidance) and [thorin's stuff by  Thorin Oakenpants](https://arkenfox.github.io/thorin) for more information.
+
+### Trusted Recursive Resolver (TRR) / DNS-over-HTTPS (DoH) and Captive Portal detection
+
+DNS-over-HTTPS (DoH) allows DNS to be resolved with enhanced privacy, secure transfers and comparable performance.
+
+The following preferences in Firefox control TRR/DoH behavior: (Only those found in my <about:config> are listed to prevent listing removed preferences, and default value found there are used.)
+- `network.trr.mode`: The resolver mode.
+  - 0 - Off (default). use standard native resolving only (don't use TRR at all).
+  - 1 - Reserved (used to be Race mode)
+  - 2 - First. Use TRR first, and only if the name resolve fails use the native resolver as a fallback.
+  - 3 - Only (set in combinedfox). Only use TRR, never use the native resolver except that the native resolver will still be used for portal detection if `network.captive-portal-service.enabled = true`.
+  - 4 - Reserved (used to be Shadow mode)
+  - 5 - Off by choice. This is the same as 0 but marks it as done by choice and not done by default.
+- `network.trr.uri`: (default: none, combinedfox: https://mozilla.cloudflare-dns.com/dns-query) set the URI for your DoH server. That's the URL Firefox will issue its HTTP request to. It must be a HTTPS URL. If "useGET" is enabled, Firefox will append "?dns=...." to the URI when it makes its HTTP requests. For the default POST requests, they will be issued to exactly the specified URI.
+- `network.trr.custom_uri`: (default: none, combinedfox: https://mozilla.cloudflare-dns.com/dns-query) The custom DoH URI supplied by the user in the GUI preferences ("Custom"). This is not necessarily the same URI as will be used for DoH resolution, but is only used to store the user supplied text field value. See network.trr.uri for the setting that actually affects resolution. Modifying this should not be necessary unless you want to update the preferences GUI.
+- `network.trr.credentials`: (default: none) set credentials that will be used in the HTTP requests to the DoH end-point. It is the right-hand side content, the value, sent in the Authorization: request header.
+- `network.trr.allow-rfc1918`: (default: false) If set to false, TRR asks the resolver to disable ECS (EDNS Client Subnet: the method where the resolver passes on the subnet of the client asking the question). Some resolvers will use ECS to the upstream if this request is not passed on to them.
+- `network.trr.useGET`: (default: true) When the browser issues a request to the DoH server to resolve host names, it can do that using POST or GET. If set to false, it uses POST; if set to true, it uses GET.
+- `network.trr.confirmationNS`: (default: example.com) Firefox will check an NS entry at startup to verify that TRR works to ensure proper configuration. This preference sets which domain to check. The verification only checks for a positive answer, it doesn't actually care what the response data says. Set this to `skip` to completely avoid confirmation.
+- `network.trr.bootstrapAddr` (`network.trr.bootstrapAddress` before Firefox 89): (default: none, combinedfox: 1.1.1.1) by setting this field to the IP address of the host name used in "network.trr.uri", you can bypass using the system native resolver for it.
+- `network.trr.request_timeout_ms`: (default: 1500) is the number of milliseconds a request and the corresponding response from the DoH server is allowed to take until considered failed and discarded.
+- `network.trr.request_timeout_mode_trronly_ms`: (default: 30000) is the number of milliseconds a request and the corresponding response from the DoH server is allowed to take until considered failed and discarded in TRR-only mode.
+- `network.trr.max-fails`: (default: 15) If this many DoH requests fail in a row, consider TRR broken and go back to verify-NS state. This is meant to detect situations when the DoH server dies.
+- `network.trr.disable-ECS`: (default: true) If set, TRR asks the resolver to disable ECS (EDNS Client Subnet: the method where the resolver passes on the subnet of the client asking the question). Some resolvers will use ECS to the upstream if this request is not passed on to them.
+- `network.trr.excluded-domains`: (default: <code></code>) Comma separated list of domain names to be resolved using the native resolver instead of TRR. Users may add domains they wish to exclude from TRR to this pref.
+- `network.trr.exclude-etc-hosts`: (default: true) Make host names from /etc/hosts fall back to platform DNS, which will use the rules in /etc/hosts.
+- `network.trr.builtin-excluded-domains`: (default: localhost,local) Comma separated list of bulit-in domain names to be resolved using the native resolver instead of TRR.
+- `network.trr.send_user-agent_headers`: (default: false) When false the User-Agent header will not be set on TRR requests.
+- `network.trr.send_accept-language_headers`: (default: false) When false the Accept-Language header will not be set on TRR requests.
+- `network.trr.clear-cache-on-pref-change`: (default: true) When true, the DNS+TRR cache will be cleared when a relevant TRR pref changes.
+- `network.trr.retry_on_recoverable_errors`: (default: false) Determine the behavior after a first failed lookup attempt with TRR in mode 2. When false, retry with native. When true,
+  - Retry with native if the first attempt failed because we got NXDOMAIN, an unreachable address (TRR_DISABLED_FLAG), or we skipped TRR because Confirmation failed.
+  - Trigger a "RetryTRR" Confirmation which will start a fresh connection for TRR, and then retry the lookup with TRR.
+  - If the second attempt failed, fallback to native if `network.trr.strict_native_fallback` is false.
+- `network.trr.strict_native_fallback`: (default false) Described in `network.trr.retry_on_recoverable_errors`.
+
+When you connect to public Wi-Fi, like an airport, coffee shop, or a corporate guest network, you often see a web page asking you to sign in, accept terms, or enter a password before you can use the internet. This page is called a captive portal. Most captive portals ask you to agree to an Acceptable Use Policy (AUP).
+
+The following preferences in Firefox control TRR/DoH behavior:
+- `captivedetect.canonicalURL`: (default, combinedfox: http://detectportal.firefox.com/canonical.html, arkenfox: <code></code>)
+- `network.captive-portal-service.enabled`: (default, combinedfox: true, arkenfox: false)
+When `captivedetect.canonicalURL` is set to http://detectportal.firefox.com/canonical.html and `network.captive-portal-service.enabled` is set to true, Firefox tests if the connection is a captive portal by regularly connecting to http://detectportal.firefox.com/canonical.html and make connections to this URL to check if your current network supports certain technologies such as IPv6. Note that the DNS request is sent to native DNS resolver no matter what TRR preferences are.
+
+Others:
+- `network.trr.wait-for-portal`: According to [Mozilla Wiki](https://wiki.mozilla.org/Trusted_Recursive_Resolver),
+  > (default: false) set this boolean to **true** to tell Firefox to wait for the captive portal detection before TRR is used. (on Android, this will default to **false** since the captive portal handling is done outside of Firefox, by the OS itself.)
+  However, I can't find it in <about:config> or codebase, and adding it with value false while `network.trr.mode = 3`, `captivedetect.canonicalURL = "http://detectportal.firefox.com/canonical.html"`, and `network.captive-portal-service.enabled = true` doesn't eliminate native DNS requests of `detectportal.firefox.com` on my machine, so I'll assume that it has been removed.
+- [Bug 1593873](https://bugzilla.mozilla.org/show_bug.cgi?id=1593873): When `network.trr.mode = 3`,
+  > While quitting, it also resolves incoming.telemetry.mozilla.org with the native resolver.
+  which is also cited by [Mozilla Wiki](https://wiki.mozilla.org/Trusted_Recursive_Resolver),
+  > The native resolver will still be used for portal detection and telemetry (Bug 1593873)
+  However, I can't reproduce such connection and the bug is labeled RESOLVED INVALID, so I'll assmue that it doesn't exist now. Note that the behavior about detectportal.firefox.com is expected and can be disabled with ``network.captive-portal-service.enabled = false`.
 
 ### Referrer Policy
 
@@ -84,30 +136,30 @@ The HTTP `Referer` request header contains the absolute or partial address from 
 - `strict-origin`: Send the `Referrer` header to all origins, but only include the URL without the path (e.g., `https://example.com/`).
 - `strict-origin-when-cross-origin`: Send the full `Referrer` header on same-origin requests and only the URL without the path on cross-origin requests.
 
-The following settings in Firefox control `Referrer`-Policy:
+The following preferences in Firefox control `Referrer`-Policy:
 - `network.http.referer.defaultPolicy`: set the default referrer policy (default 2)
-  - 0 = `no-referrer`
-  - 1 = `same-origin`
-  - 2 = `strict-origin-when-cross-origin`
+  - 0 - `no-referrer`
+  - 1 - `same-origin`
+  - 2 - `strict-origin-when-cross-origin`
 - `network.http.referer.defaultPolicy.pbmode`: same as `network.http.referer.defaultPolicy` but only for Private Browsing (default 2)
 - `network.http.referer.defaultPolicy.trackers`: same as `network.http.referer.defaultPolicy` but only for trackers (default 2)
 - `network.http.referer.defaultPolicy.trackers.pbmode`: same as `network.http.referer.defaultPolicy.trackers` but only for Private Browsing (default 2)
 - `network.http.sendRefererHeader`: controls whether or not to send a referrer regardless of origin (default 2)
-  - 0 = never send the header
-  - 1 = send the header only when clicking on links and similar elements
-  - 2 = send on all requests (e.g. images, links, etc.)
+  - 0 - never send the header
+  - 1 - send the header only when clicking on links and similar elements
+  - 2 - send on all requests (e.g. images, links, etc.)
 - `network.http.referer.trimmingPolicy`: controls how much referrer to send regardless of origin (default 0). There's no need to set it other than 0. Only cross-origin requests matter.
-  - 0 = send the full URL
-  - 1 = send the URL without its query string
-  - 2 = only send the origin
+  - 0 - send the full URL
+  - 1 - send the URL without its query string
+  - 2 - only send the origin
 - `network.http.referer.XOriginTrimmingPolicy`: same as `network.http.referer.trimmingPolicy` but only for referrers across origins (default 0, 2 recommended by me and used in arkenfox).
 - `network.http.referer.XOriginPolicy`: controls whether or not to send a referrer across origins (default 0)
-  - 0 = (default) send the referrer in all cases
-  - 1 = send a referrer only when the base domains are the same
-  - 2 = send a referrer only on same-origin
+  - 0 - (default) send the referrer in all cases
+  - 1 - send a referrer only when the base domains are the same
+  - 2 - send a referrer only on same-origin
 - `network.http.referer.spoofSource`: (default false). False is recommended since spoofing can affect Cross-Site Request Forgery (CSRF) protection according to [arkenfox](https://github.com/arkenfox/user.js/blob/master/user.js).
-  - false = use real referrer
-  - true = spoof with URI of the current request
+  - false - use real referrer
+  - true - spoof with URI of the current request
 - `network.http.referer.disallowCrossSiteRelaxingDefault`: controls whether or not a referrer across origins can relax default `Referrer`-Policy, true means not (default true)
 - `network.http.referer.disallowCrossSiteRelaxingDefault.pbmode`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for Private Browsing (default true)
 - `network.http.referer.disallowCrossSiteRelaxingDefault.top_navigation`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for top navigations (default false due to [Bug 1734328](https://bugzilla.mozilla.org/show_bug.cgi?id=1734328), ETP Strict Mode set to true).

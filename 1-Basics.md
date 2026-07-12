@@ -18,7 +18,7 @@ The follwing terms are used accross this repo:
 
 ### Targets of combinedfox user.js
 
-The combinedfox `user.js` is designed specifically for Firefox-based browsers for Desktop for daily browsing for privacy, security, and usability.
+The combinedfox `user.js` is designed specifically for recent enough versions of Firefox-based browsers for Desktop for daily browsing for privacy, security, and usability.
 
 We discourage connecting over Tor on browsers other than Tor Browser and discourage applying any `user.js` on Tor Browser or Mullvad Browser. Use Tor Browser or Mullvad Browser with a truthworthy VPN if your threat model calls for it or for accessing hidden services. Read [Tor Browser](#tor-browser) and [Mullvad Browser](#mullvad-browser) sections for more information.
 
@@ -38,7 +38,7 @@ combinedfox contains the following content applied in the following order (the l
 
 ### Target of combinedfox instructions and extensions settings
 
-The combinedfox instructions and extensions settings in this wiki cover Firefox-based browsers for desktop and Android.
+The combinedfox instructions and extensions settings in this wiki cover recent enough versions of Firefox-based browsers for desktop and Android.
 
 For iOS, most of them don't apply.
 

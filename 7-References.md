@@ -106,3 +106,10 @@
 - <https://xsleaks.dev>
 - <https://dopiaza.org/goodies/data-uri-generator>
 - <https://firefox-source-docs.mozilla.org/index.html>
+- <https://codeberg.org/rusty-snake/firefox-config>
+- <https://git.nixnet.services/Narsil/desktop_user.js>
+- <https://wiki.mozilla.org/Trusted_Recursive_Resolver>
+- <https://support.mozilla.org/en-US/kb/how-stop-firefox-making-automatic-connections>
+- <https://github.com/mozilla-firefox/firefox>
+- <https://github.com/wesinator/TRRprefs>
+- <https://support.mozilla.org/en-US/kb/captive-portal>
