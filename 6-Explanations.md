@@ -10,13 +10,13 @@ This page contains some explanations about some topics of Firefox for desktop an
   - Dynamic State Partitioning: To prevent JavaScript-accessible storage APIs from being used for cross-site tracking, accessible storage is partitioned by top-level site. To improve web compatibility, Firefox currently includes some heuristics to grant unpartitioned access to cookies automatically to third parties that receive user interaction. These heuristics are intended to allow some third-party integrations that are common on the web to continue to function.
 - [Fission / Site Isolation](https://wiki.mozilla.org/Project_Fission): Site Isolation is a security feature that offers additional protection in case of large classes of security bugs. Site Isolation safely sandboxes web pages and web frames, isolating them from each other, further strengthening Firefox security. Fission is added in Firefox for Android in [version 147.0](https://www.firefox.com/en-US/firefox/android/147.0/releasenotes). To check it, go to <about:config>, and `fission.autostart` should be `true` if Fission is enabled.
 - First Party Isolation: Replaced by Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI).
-- [Firefox Multi-Account Containers (MAC)](https://addons.mozilla.org/en-US/firefox/addon/multi-account-containers): Use if you want to keep different set of cookies such as login info for a site. If you have no such need, not using it will have no direct impact on your privacy when using Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI).
+- [Firefox Multi-Account Containers (MAC)](https://addons.mozilla.org/en-US/firefox/addon/multi-account-containers): Use if you want to keep different set of cookies such as login info for a site. If you have no such need, not using it will have little direct impact on your privacy when using Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI).
 
 Disabling Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) will expose you to cross-site cookies, which weaken your privacy a lot. Therefore:
 
 <ul>
-<li>Do not use cookie-related extensions that don't work well with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) and/or Multi-Account Containers, such as Cookie AutoDelete.</li>
-<li>Due to <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1767271">Bug 1767271</a>, adding a site to cookie-clearing exception will also disable it from Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI). Thus, do not add any cookie-clearing exception for untrusted sites. If you want some cookies to be preserved just disable cookie clearing. This will have no direct impact on your privacy when using Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) except for the scenario that you also change your IP address, at which you should consider clearing cookies for anonymity.</li>
+<li>Do not use cookier or supercookie-related extensions or functionalities of extensions that don't work well with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) and/or Multi-Account Containers, such as Cookie AutoDelete.</li>
+<li>Due to <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1767271">Bug 1767271</a>, adding a site to cookie-clearing exception will also disable it from Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI). Thus, do not add any cookie-clearing exception for untrusted sites. If you want some cookies to be preserved just disable cookie clearing. This will have little direct impact on your privacy when using Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI).</li>
 <li>You can view, delete, edit, import, and export cookies using an extension that is compatible with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) and Multi-Account Containers. I recommend Cookie Manager. Refer to [Cookie Manager](#cookie-manager) for more information.</li>
 </ul>
 
@@ -129,7 +129,7 @@ Tor Browser is available for desktop and Android.
 
 Tor is a program you can run on your computer that helps keep you safe on the Internet. It protects you by bouncing your communications around a distributed network of relays run by volunteers all around the world: it prevents somebody watching your Internet connection from learning what sites you visit, and it prevents the sites you visit from learning your physical location. This set of volunteer relays is called the Tor network.</blockquote>
 
-Tor Browser uses resistfingeprinting (RFP) and letterboxing as well as other anti-fingerprinting features to mitigate browser fingerprinting and protect user privacy and achieve nearly identical fingerprint across its users. Refer to [Firefox Fingerprint](#firefox-fingerprint) for more information. Expect site-breakings when using it.
+Tor Browser uses resistfingeprinting (RFP) and letterboxing as well as other anti-fingerprinting features to mitigate browser fingerprinting and protect user privacy and achieve nearly identical fingerprint across its users. Refer to [Fingerprint](#fingerprint) for more information. Expect site-breakings when using it.
 
 Tor Browser includes NoScript Security Suite by default to help control JavaScript. It's strongly discouraged to install new add-ons or change configs in Tor Browser because they can compromise your privacy and security by making your fingerprint unique.
 
@@ -141,7 +141,7 @@ Mullvad Browser is available for desktop.
 
 <blockquote>By using a trustworthy VPN in combination with a privacy-focused browser, you can put up a better resistance against the mass surveillance of today. That's why Mullvad partnered with the Tor Project to develop Mullvad Browser – a browser designed to minimize tracking and fingerprints.</blockquote>
 
-Mullvad Browser is roughly the Tor Browser without the Tor Network, typically used with a trustworthy VPN. Mullvad Browser uses resistfingeprinting (RFP) and letterboxing as well as other anti-fingerprinting features to mitigate browser fingerprinting and protect user privacy and achieve nearly identical fingerprint across its users. Refer to [Firefox Fingerprint](#firefox-fingerprint) for more information. Expect site-breakings when using it.
+Mullvad Browser is roughly the Tor Browser without the Tor Network, typically used with a trustworthy VPN. Mullvad Browser uses resistfingeprinting (RFP) and letterboxing as well as other anti-fingerprinting features to mitigate browser fingerprinting and protect user privacy and achieve nearly identical fingerprint across its users. Refer to [Fingerprint](#fingerprint) for more information. Expect site-breakings when using it.
 
 <blockquote>
 Differences with Tor Browser:

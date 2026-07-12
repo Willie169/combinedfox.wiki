@@ -119,3 +119,4 @@
 - <https://xsinator.com/paper.pdf>
 - <https://xsinator.com/testing.html>
 - <https://xsleaks.dev>
+- <https://dopiaza.org/goodies/data-uri-generator>
