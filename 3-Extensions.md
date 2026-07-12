@@ -110,6 +110,4 @@ The Android app floccus bookmark sync is available on [F-Droid](https://f-droid.
 <tr><td>Web Archives</td><td><a href="https://github.com/dessant/web-archives">GitHub</a></td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/view-page-archive">Desktop</a></td><td><a href="https://addons.mozilla.org/en-US/android/addon/view-page-archive">Android</a></td><td></td><td>View archived and cached versions of web pages on various search engines, such as the Wayback Machine and Archive․is.</td></tr>
 </table>
 
-
-
-Next: [Search Engines](https://github.com/Willie169/combinedfox/wiki/Search-Engines)
+Next: [4. Search Engines](https://github.com/Willie169/combinedfox/wiki/4-Search-Engines)

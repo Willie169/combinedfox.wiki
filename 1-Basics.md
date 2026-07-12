@@ -51,4 +51,4 @@ For those differ accross Enhanced Tracking Protection (ETP) modes, Strict Mode i
 - On Linux, it's generally discouraged to install browsers from Snap or Flatpak since sandboxing uses unprivileged user namespaces when creating new processes for enforcing more security, which are not available when installed from Snap or Flatpak.
 - For people with higher threat models, note that Firefox-based browsers are less secure than Chromium-based browsers in terms of sandboxing on Linux and Android and exploit mitigations. Refer to [madaidans](https://madaidans-insecurities.github.io/firefox-chromium.html) and [GrapheneOS](https://grapheneos.org/usage#web-browsing) for more information. However, also note that Chromium-based browsers might lack enough privacy features for some people.
 
-Next: [Usage](https://github.com/Willie169/combinedfox/wiki/Usage)
+Next: [2. Usage](https://github.com/Willie169/combinedfox/wiki/2-Usage)

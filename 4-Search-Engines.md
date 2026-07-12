@@ -33,6 +33,4 @@ Search engines:
 - [Yahoo!](search-engines/Yahoo!.txt)
 - [YouTube](search-engines/YouTube.txt)
 
-
-
-Next: [Explanations](https://github.com/Willie169/combinedfox/wiki/Explanations)
+Next: [5. Android](https://github.com/Willie169/combinedfox/wiki/5-Android)

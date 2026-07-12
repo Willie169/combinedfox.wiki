@@ -148,4 +148,4 @@ For macOS and Linux, running the following one-liner in the profile folder will 
 ./prefsCleaner.sh -s && ./overrides-updater.sh -su && ./updater.sh -su
 ```
 
-Next: [Browsers](https://github.com/Willie169/combinedfox/wiki/Browsers)
+Next: [3. Extensions](https://github.com/Willie169/combinedfox/wiki/3-Extensions)

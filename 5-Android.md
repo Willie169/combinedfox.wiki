@@ -27,4 +27,4 @@ IronFox is only available on Android.
 
 Refer to [IronFox documentation](https://ironfoxoss.org/docs) and [repo](https://gitlab.com/ironfox-oss/IronFox) for more information.
 
-
+Next: [6. Explanations](https://github.com/Willie169/combinedfox/wiki/6-Explanations)
