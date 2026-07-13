@@ -122,4 +122,7 @@
 - <https://www.whatismybrowser.com>
 - <https://xsinator.com/paper.pdf>
 - <https://xsinator.com/testing.html>
+- <https://bugzilla.mozilla.org/show_bug.cgi?id=1475831>
 - <https://xsleaks.dev>
+- <https://bugzilla.mozilla.org/show_bug.cgi?id=1477696>
+- <https://bugzilla.mozilla.org/show_bug.cgi?id=1462989>

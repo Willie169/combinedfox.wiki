@@ -10,17 +10,18 @@ According to [arkenfox wiki 4.1 Extensions](https://github.com/arkenfox/user.js/
 
 > We recommend keeping extensions to a minimum: they have [privileged access](https://blog.mozilla.org/attack-and-defense/2020/06/10/understanding-web-security-checks-in-firefox-part-1/) within your browser, require you to trust the developer, can make you [stand out](https://en.wikipedia.org/wiki/Device_fingerprint#Browser_fingerprint), and [weaken](https://groups.google.com/a/chromium.org/g/chromium-extensions/c/0ei-UCHNm34/m/lDaXwQhzBAAJ) site isolation. For those interested, [here](https://palant.info/categories/extension-security-basics/) is an ongoing series on the basics of browser extension security by Wladimir Palant.
 
-The following extensions or functionalities of extensions should NOT be used:
+The following extensions or functionalities of extensions should not be used:
 
-- Those that set content-security-policy (CSP): They will affect the CSP of uBlock Origin due to [Bug 1462989](https://bugzilla.mozilla.org/show_bug.cgi?id=1462989).
-- Privacy Badger: It can be easily fingerprined, sends DNT (Do Not Track) HTTP header, and is redundant with Enhanced Tracking Protection (ETP) Strict mode and uBlock Origin.
-- Cookie or supercookie-related ones that don't work well with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI), State Partitioning, and/or Multi-Account Containers, such as Cookie AutoDelete. I recommend using Cookie Manager instead. Refer to [Cookie Manager](#cookie-manager) and [Cookies and Supercookies](#cookies-and-supercookies) section for more information.
+- Privacy Badger: It sends Do Not Track (DNT) HTTP header and is redundant with Enhanced Tracking Protection (ETP) Strict mode and uBlock Origin. Refer to [Do Not Track (DNT) and Global Privacy Control (GPC)](#do-not-track-dnt-and-global-privacy-control-gpc) section for more information.
+- Cookie or supercookie-related ones that don't work well with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI), State Partitioning, and/or Multi-Account Containers, such as Cookie AutoDelete: I recommend using Cookie Manager instead. Refer to [Cookie Manager](#cookie-manager) and [Cookies and Supercookies](#cookies-and-supercookies) section for more information.
 - uMatrix: It is no longer maintained and redundant with uBlock Origin and Header Editor. Refer to [uBlock Origin](#ublock-origin) and [Header Editor](#header-editor) for more information.
 - Ghostery – Privacy Ad Blocker, Disconnect, AdGuard AdBlocker, and other advertising, trackers, and/or pop-ups blockers: They are redundant with Enhanced Tracking Protection (ETP) Strict mode and uBlock Origin.
-- Fingerprint protection ones except described in [Fingerprint Protection Extensions](#fingerprint-protection-extensions): Refer to [Fingerprint Protection Extensions](#fingerprint-protection-extensions) for more information.
+- Fingerprint protection ones except CanvasBlocker: They may be fingerprinted and may break sites and functionalites, but most of them can't protect what they're trying to protect. Also, using more than one methods to protect one metric can cause significant performance issue. Refer to [Fingerprint Protection Extensions](#fingerprint-protection-extensions) for more information.
 - LocalCDN, Decentraleyes, and other CDN emulation ones: They may break some sites and may be fingerprinted [according to cypherpunks, a Tor Project developer](https://gitlab.torproject.org/tpo/applications/tor-browser/-/work_items/22089#note_2639594).
 
 Refer to [Extension-Security-Basics by Wladimir Palant](https://palant.info/categories/extension-security-basics) for more information.
+
+Regarding Content-Security-Policy (CSP) headers confliction among extensions that you may see from some sources, the bug has been resolved. Refer to [Bug 1462989](https://bugzilla.mozilla.org/show_bug.cgi?id=1462989), [Bug 1477696](https://bugzilla.mozilla.org/show_bug.cgi?id=1477696), and [CanvasBlocker issue 214](https://github.com/kkapsner/CanvasBlocker/issues/214) for more information.
 
 ### uBlock Origin
 
@@ -37,10 +38,10 @@ CanvasBlocker extension can be used to spoof more metrics than built-in Fingerpr
 
 <table>
 <tr><th>Name</th><th>Source Code</th><th>Desktop</th><th>Android</th><th>My Settings and Remarks</th><th>Self Description</th></tr>
-<tr><td>CanvasBlocker</td><td><a href="https://github.com/kkapsner/CanvasBlocker">GitHub</a></td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/canvasblocker">Desktop</a></td><td><a href="https://addons.mozilla.org/en-US/android/addon/canvasblocker">Android</a></td><td><a href="CanvasBlocker-settings.json">CanvasBlocker-settings.json</a> is my settings. To apply it, go to <a href="https://github.com/Willie169/combinedfox/raw/refs/heads/main/CanvasBlocker-settings.json">https://github.com/Willie169/combinedfox/raw/refs/heads/main/CanvasBlocker-settings.json</a> to download the file, go to options page by clicking the hyperlink in the welcome page or clicking Preferences of the extension, click Load in CanvasBlocker settings export, and select the file. Note that using it will slow down the performance.</td><td>Alters some JS APIs to prevent fingerprinting.</td></tr>
+<tr><td>CanvasBlocker</td><td><a href="https://github.com/kkapsner/CanvasBlocker">GitHub</a></td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/canvasblocker">Desktop</a></td><td><a href="https://addons.mozilla.org/en-US/android/addon/canvasblocker">Android</a></td><td><a href="CanvasBlocker-settings.json">CanvasBlocker-settings.json</a> is my settings. To apply it, go to <a href="https://github.com/Willie169/combinedfox/raw/refs/heads/main/CanvasBlocker-settings.json">https://github.com/Willie169/combinedfox/raw/refs/heads/main/CanvasBlocker-settings.json</a> to download the file, go to options page by clicking the hyperlink in the welcome page or clicking Preferences of the extension, click Load in CanvasBlocker settings export, and select the file.</td><td>Alters some JS APIs to prevent fingerprinting.</td></tr>
 </table>
 
-Reasons of using and not using each CanvasBlocker option:
+Reasons of using and not using each CanvasBlocker option in my settings:
 - Canvas API except WebGL (not used): It is already covered by CanvasRandomization and EfficientCanvasRandomization of fingerprintingProtection / Fingerprinting Protection (FPP).
 - WebGL in Canvas API (used):
   > webgl, like canvas, is the intersection of a lot of entropy (math, gpu, anything fonts, anything css eg colors, etc) along with other entropy such as your graphics card info, parameters and values.
@@ -52,7 +53,9 @@ Reasons of using and not using each CanvasBlocker option:
 - SVG API (not used): Spoofing it breaks some sites.
 - Navigator API (not used): It is already covered by NavigatorHWConcurrencyTiered of fingerprintingProtection / Fingerprinting Protection (FPP).
 - Screen API (not used): It is already covered by ScreenAvailToResolution of fingerprintingProtection / Fingerprinting Protection (FPP).
-- Block data URL pages (not used): It sets content-security-policy (CSP) and affects the CSP of uBlock Origin according to [CanvasBlocker issue 214](https://github.com/kkapsner/CanvasBlocker/issues/214).
+- Block data URL pages (not used): CanvasBlocker settings page claims that
+  > Data URL pages cannot be protected against fingerprinting (see https://bugzilla.mozilla.org/show_bug.cgi?id=1475831). Blocking them prevents the real fingerprint to reach any server.
+  but [Bug 1475831](https://bugzilla.mozilla.org/show_bug.cgi?id=1475831) has actually been resolved.
 
 The built-in fingerprintingProtection / Fingerprinting Protection (FPP) is more robust and performant, defeats naive scripts, and has a larger bucket, according to [arkenfox issue 1775](https://github.com/arkenfox/user.js/issues/1775), thus we don't need to use extensions to handle those covered in it. Refer to [Fingerprint](#fingerprint) section for more information.
 
@@ -103,7 +106,7 @@ The Android app floccus bookmark sync is available on [F-Droid](https://f-droid.
 <li>Google Search Disable AI: Disable AI Overviews in Google Search unless udm parameter is already set.</li>
 <li>YouTube User-Agent Spoof to Windows Chrome: Spoof User-Agent to Windows Chrome on YouTube.</li>
 </ul>
-</td><td>It can replace domain-based redirecting extensions and User-Agent changing extensions with more powerful features such as regular expression matching. Be careful to not set CSP or unwantedly alter passive fingerprints in it.</td><td>Manage browser's requests, include modify the request headers and response headers, redirect requests, cancel requests</td></tr>
+</td><td>It can replace domain-based redirecting extensions and User-Agent changing extensions with more powerful features such as regular expression matching. Be careful to not unwantedly alter your fingerprints.</td><td>Manage browser's requests, include modify the request headers and response headers, redirect requests, cancel requests</td></tr>
 <tr><td>MobiDevTools</td><td><a href="https://sourceforge.net/projects/mobidevtools">SourceForge</a></td><td>No need on desktop.</td><td><a href="https://addons.mozilla.org/en-US/android/addon/mobidevtools">Android</a></td><td></td><td>an extension that adds Eruda developer tools to Firefox Android. Lets you use the console, inspect elements, and network monitor on your phone</td></tr>
 <tr><td>NoScript Security Suite</td><td><a href="https://github.com/hackademix/noscript">GitHub</a></td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/noscript">Desktop</a></td><td><a href="https://addons.mozilla.org/en-US/android/addon/noscript">Android</a></td><td>Despite that its functionality is largely covered by uBlock Origin and preferences, when your intended behavior is simply block unless manually allowed, NoScript Security Suite may be easier to use. If that's not what you want, you probably should not use this extension and should use uBlock Origin instead.</td><td>The best security you can get in a web browser! Allow potentially malicious web content to run only from sites you trust. Protect yourself against XSS other web security exploits.</td>
 <tr><td>Plasma Integration</td><td><a href="https://invent.kde.org/plasma/plasma-browser-integration">KDE's GitLab</a></td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/plasma-integration">Desktop</a></td><td>No need on Android.</td><td>Use if you are use KDE Plasma desktop environment. No need otherwise.</td><td>Multitask efficiently by controlling browser functions from the Plasma desktop.</td></tr>
