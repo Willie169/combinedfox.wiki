@@ -48,11 +48,8 @@ Reasons of using and not using each CanvasBlocker option:
 - Audio API (not used): It's implied by your architecture and OS, which can't be spoofed with JavaScript enabled, and thus spoofing audio API may actually move you to a smaller bucket, according to [arkenfox issue 1701](https://github.com/arkenfox/user.js/issues/1701).
 - History API (not used): It doesn't help privacy, security, anonymity, etc. and is remove from arkenfox, according to [arkenfox issue 808](https://github.com/arkenfox/user.js/issues/808).
 - Window API (not used): `window.opener` is already protected by Firefox according to [About rel=noopener by Mathias Bynens](https://mathiasbynens.github.io/rel-noopener). `window.name` is already protected by Firefox according to [PrivacyTests.org](https://privacytests.org).
-- DOMRect API (used):
-  > getClientRects allows to get the exact pixel position and size of the box of a given DOM element. Depending on the resolution, font configuration and lots of other factors, the results of getClientRects are different, allowing for a very quick and easy fingerprinting vector, even better than the canvas fingerprinting that is fixed.
-  according to [Advanced Tor Browser Fingerprinting by Jose Carlos Norte](https://web.archive.org/web/20250713080246/https://jcarlosnorte.com/security/2016/03/06/advanced-tor-browser-fingerprinting.html).
+- DOMRect API and TextMetrics API (used): They fingerprintable according to [Advanced Tor Browser Fingerprinting by Jose Carlos Norte](https://web.archive.org/web/20250713080246/https://jcarlosnorte.com/security/2016/03/06/advanced-tor-browser-fingerprinting.html) and [ClientRects and text-metrics fingerprinting: sub-pixel rendering as identity by Daniel Mercer](https://blog.crawlex.net/blog/clientrects-text-metrics-fingerprint) respectively, and they must be enabled at the same time to be consistent, according to [CanvasBlocker issue 488](https://github.com/kkapsner/CanvasBlocker/issues/488) and [806](https://github.com/kkapsner/CanvasBlocker/issues/806).
 - SVG API (not used): Spoofing it breaks some sites.
-- TextMetrics API (used): It's fingerprintable according to [ClientRects and text-metrics fingerprinting: sub-pixel rendering as identity by Daniel Mercer](https://blog.crawlex.net/blog/clientrects-text-metrics-fingerprint).
 - Block data URL pages (not used): It sets content-security-policy (CSP) and affects the CSP of uBlock Origin according to [CanvasBlocker issue 214](https://github.com/kkapsner/CanvasBlocker/issues/214).
 
 ### Optional
