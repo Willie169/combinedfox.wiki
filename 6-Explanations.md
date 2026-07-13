@@ -142,7 +142,7 @@ The following preferences in Firefox control TRR/DoH behavior:
 - `network.captive-portal-service.enabled`: (default, combinedfox: true, arkenfox: false)
 When `captivedetect.canonicalURL` is set to http://detectportal.firefox.com/canonical.html and `network.captive-portal-service.enabled` is set to true, Firefox tests if the connection is a captive portal by regularly connecting to http://detectportal.firefox.com/canonical.html and make connections to this URL to check if your current network supports certain technologies such as IPv6. Note that the DNS request of detectportal.firefox.com is sent to native DNS resolver no matter what TRR preferences are.
 
-Some captive portal can't be connected or can't login when `network.trr.mode = 3`, with the cost of DNS leak, you can set Privacy and Security > DNS over HTTPS to Off or set <code>network.ttr.mode</code> preference to <code>5</code> in <a href="about:config">about:config</a> temporarily.
+Some captive portal can only be detected but can't be connected when `network.trr.mode = 3`, with the cost of DNS leak, you can set Privacy and Security > DNS over HTTPS to Off or set <code>network.ttr.mode</code> preference to <code>5</code> in <a href="about:config">about:config</a> temporarily.
 
 Others:
 - `network.trr.wait-for-portal`: According to [Mozilla Wiki](https://wiki.mozilla.org/Trusted_Recursive_Resolver),
