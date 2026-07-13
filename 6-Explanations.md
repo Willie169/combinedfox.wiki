@@ -322,5 +322,6 @@ Refer to [Mullvad](https://mullvad.net/en/browser) and [Tor Project](https://sup
 Refer to arkenfox wiki:
 - [Appendix A Test Sites](https://github.com/arkenfox/user.js/wiki/Appendix-A-Test-Sites)
 - [Appendix B Test Sites [Fingerprinting]](https://github.com/arkenfox/user.js/wiki/Appendix-B-Test-Sites-%5BFingerprinting%5D)
+- https://arkenfox.github.io/TZP/tzp.html
 
 Next: [7. References](https://github.com/Willie169/combinedfox/wiki/7-References)

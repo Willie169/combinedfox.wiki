@@ -46,10 +46,10 @@ Reasons of using and not using each CanvasBlocker option in my settings:
 - WebGL in Canvas API (used):
   > webgl, like canvas, is the intersection of a lot of entropy (math, gpu, anything fonts, anything css eg colors, etc) along with other entropy such as your graphics card info, parameters and values.
   according to [arkenfox issue 1657](https://github.com/arkenfox/user.js/issues/1657) and [1804](https://github.com/arkenfox/user.js/issues/1804) and WebGL is enabled by default and not disabled by default in arkenfox (pref 4520) and combinedfox.
-- Audio API (not used): It's implied by your architecture and OS, which can't be spoofed with JavaScript enabled, and thus spoofing audio API can actually move you to a smaller bucket, according to [arkenfox issue 1701](https://github.com/arkenfox/user.js/issues/1701).
+- Audio API (used): It is fingerprintable according to [Princeton Web Census](https://webtransparency.cs.princeton.edu/webcensus/#audio-fp). Do not use if you're using resistfingeprinting / Resist Fingerprinting (RFP) since <q>The Audio Context latency is fixed, and the number of maximum channels is reported as 2.</q> in it, which makes audio metrics equivalent to your machine architecture, which can't be spoofed with JavaScript enabled, and thus spoofing audio API can actually move you to a smaller bucket, according to [arkenfox issue 1701](https://github.com/arkenfox/user.js/issues/1701).
 - History API (not used): It doesn't help privacy, security, anonymity, etc. and is remove from arkenfox, according to [arkenfox issue 808](https://github.com/arkenfox/user.js/issues/808).
 - Window API (not used): `window.opener` is already protected by Firefox according to [About rel=noopener by Mathias Bynens](https://mathiasbynens.github.io/rel-noopener). `window.name` is already protected by Firefox according to [PrivacyTests.org](https://privacytests.org).
-- DOMRect API and TextMetrics API (used): They are already covered by FontVisibilityLangPack of fingerprintingProtection / Fingerprinting Protection (FPP).
+- DOMRect API and TextMetrics API (not used): They are already covered by FontVisibilityLangPack of fingerprintingProtection / Fingerprinting Protection (FPP).
 - SVG API (not used): Spoofing it breaks some sites.
 - Navigator API (not used): It is already covered by NavigatorHWConcurrencyTiered of fingerprintingProtection / Fingerprinting Protection (FPP).
 - Screen API (not used): It is already covered by ScreenAvailToResolution of fingerprintingProtection / Fingerprinting Protection (FPP).
@@ -57,7 +57,7 @@ Reasons of using and not using each CanvasBlocker option in my settings:
   > Data URL pages cannot be protected against fingerprinting (see https://bugzilla.mozilla.org/show_bug.cgi?id=1475831). Blocking them prevents the real fingerprint to reach any server.
   but [Bug 1475831](https://bugzilla.mozilla.org/show_bug.cgi?id=1475831) has actually been resolved.
 
-The built-in fingerprintingProtection / Fingerprinting Protection (FPP) is more robust and performant, defeats naive scripts, and has a larger bucket, according to [arkenfox issue 1775](https://github.com/arkenfox/user.js/issues/1775), thus we don't need to use extensions to handle those covered in it. Refer to [Fingerprint](#fingerprint) section for more information.
+The built-in fingerprintingProtection / Fingerprinting Protection (FPP) is more robust and performant and defeats naive scripts, according to [arkenfox issue 1775](https://github.com/arkenfox/user.js/issues/1775). resistfingeprinting / Resist Fingerprinting (RFP) is more powerful by standarding fingerprints of its users to fewer buckets with the cost of breaking some sites. Thus, we should not use extensions to handle those covered in them when using them. Refer to [Fingerprint](#fingerprint) section for more information.
 
 ### Optional
 

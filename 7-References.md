@@ -2,6 +2,9 @@
 - <https://addons.mozilla.org/en-US/firefox>
 - <https://api-dashboard.search.brave.com/app/documentation/news-search/query>
 - <https://arkenfox.github.io/thorin>
+- <https://arkenfox.github.io/TZP/index.html>
+- <https://webtransparency.cs.princeton.edu/webcensus>
+- <https://arkenfox.github.io/TZP/tzp.html>
 - <https://assets.ironfoxoss.org/ublock/assets.jsont>
 - <https://blog.crawlex.net/blog/clientrects-text-metrics-fingerprint>
 - <https://blog.mozilla.org/attack-and-defense/2020/06/10/understanding-web-security-checks-in-firefox-part-1>
@@ -10,6 +13,8 @@
 - <https://blog.mozilla.org/security/2021/03/22/firefox-87-trims-http-referrers-by-default-to-protect-user-privacy>
 - <https://bugzilla.mozilla.org/show_bug.cgi?id=1390089>
 - <https://bugzilla.mozilla.org/show_bug.cgi?id=1462989>
+- <https://bugzilla.mozilla.org/show_bug.cgi?id=1475831>
+- <https://bugzilla.mozilla.org/show_bug.cgi?id=1477696>
 - <https://bugzilla.mozilla.org/show_bug.cgi?id=1539075>
 - <https://bugzilla.mozilla.org/show_bug.cgi?id=1593873>
 - <https://bugzilla.mozilla.org/show_bug.cgi?id=1670058>
@@ -122,7 +127,6 @@
 - <https://www.whatismybrowser.com>
 - <https://xsinator.com/paper.pdf>
 - <https://xsinator.com/testing.html>
-- <https://bugzilla.mozilla.org/show_bug.cgi?id=1475831>
 - <https://xsleaks.dev>
-- <https://bugzilla.mozilla.org/show_bug.cgi?id=1477696>
-- <https://bugzilla.mozilla.org/show_bug.cgi?id=1462989>
+- <https://github.com/arkenfox/TZP>
+- <https://github.com/arkenfox/thorin>
