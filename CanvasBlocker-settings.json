@@ -60,7 +60,7 @@
 	"audioNoiseLevel": "minimal",
 	"useAudioCache": true,
 	"audioUseFixedIndices": true,
-	"audioFixedIndices": "",
+	"audioFixedIndices": "13",
 	"historyLengthThreshold": 2,
 	"protectWindow": false,
 	"allowWindowNameInFrames": false,
