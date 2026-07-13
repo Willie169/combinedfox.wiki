@@ -34,7 +34,7 @@
 - <https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters>
 - <https://github.com/AbdellahSlimani/copy-link-text>
 - <https://github.com/AdguardTeam/AdGuardExtra>
-- <https://github.com/Anarios/return-youtube-dislike>
+- <https://github.com/Anarios/return-eoutube-dislike>
 - <https://github.com/arkenfox/user.js>
 - <https://github.com/arkenfox/user.js/wiki>
 - <https://github.com/belaviyo/save-images>
@@ -96,7 +96,7 @@
 - <https://palant.info/2022/08/31/when-extension-pages-are-web-accessible>
 - <https://palant.info/categories/extension-security-basics>
 - <https://privacytests.org>
-- <https://regex101.com/r/cN7bT5/1>
+- <https://regex101.com/r/vHEc61/1>
 - <https://serpapi.com/blog/google-search-parameters>
 - <https://sourceforge.net/projects/mobidevtools>
 - <https://support.mozilla.org>

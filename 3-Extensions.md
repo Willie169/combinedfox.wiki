@@ -97,10 +97,10 @@ The Android app floccus bookmark sync is available on [F-Droid](https://f-droid.
 <tr><td>Force Copy</td><td><a href="https://github.com/WindrunnerMax/TKScript">GitHub</a></td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/force-copy">Desktop</a></td><td><a href="https://addons.mozilla.org/en-US/android/addon/force-copy">Android</a></td><td>Do not use Start since it may break some sites. It's recommended to use Once when you need.</td><td>Force Copy professionally circumvents limitations pertaining to Web Copying, Keyboard Usage, and Right-click Functionalities, facilitating an unhindered browsing experience. Open Source Project: https://github.com/WindrunnerMax/TKScript.</td></tr>
 <tr id="header-editor"><td>Header Editor</td><td><a href="https://github.com/FirefoxBar/HeaderEditor">GitHub</a><td><a href="https://addons.mozilla.org/en-US/firefox/addon/header-editor">Desktop</a></td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/header-editor">Android (Desktop)</a></td><td>My rules are in <a href"HE.json">HE.json</a>, which contains the following rules:
 <ul>
-<li>YouTube User-Agent Spoof to Windows Chrome: Spoof User-Agent to Windows Chrome on YouTube.</li>
 <li>Redirect X to XCancel: Redirect x.com and twitter.com to xcancel.com.</li>
 <li>Brave Search Disable AI: Disable AI summary in Brave Search unless summary parameter is already set.</li>
 <li>Google Search Disable AI: Disable AI Overviews in Google Search unless udm parameter is already set.</li>
+<li>YouTube User-Agent Spoof to Windows Chrome: Spoof User-Agent to Windows Chrome on YouTube.</li>
 </ul>
 </td><td>It can replace domain-based redirecting extensions and User-Agent changing extensions with more powerful features such as regular expression matching. Be careful to not set CSP or unwantedly alter passive fingerprints in it.</td><td>Manage browser's requests, include modify the request headers and response headers, redirect requests, cancel requests</td></tr>
 <tr><td>MobiDevTools</td><td><a href="https://sourceforge.net/projects/mobidevtools">SourceForge</a></td><td>No need on desktop.</td><td><a href="https://addons.mozilla.org/en-US/android/addon/mobidevtools">Android</a></td><td></td><td>an extension that adds Eruda developer tools to Firefox Android. Lets you use the console, inspect elements, and network monitor on your phone</td></tr>
