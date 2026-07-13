@@ -7,7 +7,7 @@
 - <https://blog.mozilla.org/attack-and-defense/2020/06/10/understanding-web-security-checks-in-firefox-part-1>
 - <https://blog.mozilla.org/security/2021/01/26/supercookie-protections>
 - <https://blog.mozilla.org/security/2021/02/23/total-cookie-protection>
-- <https://blog.mozilla.org/security/2021/03/22/firefox-87-trims-http-referrers-by-default-to-protect-user-privacy/>
+- <https://blog.mozilla.org/security/2021/03/22/firefox-87-trims-http-referrers-by-default-to-protect-user-privacy>
 - <https://bugzilla.mozilla.org/show_bug.cgi?id=1390089>
 - <https://bugzilla.mozilla.org/show_bug.cgi?id=1462989>
 - <https://bugzilla.mozilla.org/show_bug.cgi?id=1539075>
@@ -27,6 +27,7 @@
 - <https://dopiaza.org/goodies/data-uri-generator>
 - <https://duckduckgo.com/duckduckgo-help-pages>
 - <https://easylist.to>
+- <https://educatedguesswork.org/posts/traffic-relaying>
 - <https://en.wikipedia.org/wiki/Do_Not_Track>
 - <https://en.wikipedia.org/wiki/Global_Privacy_Control>
 - <https://firefox-source-docs.mozilla.org/index.html>
@@ -111,6 +112,7 @@
 - <https://wiki.mozilla.org/Trusted_Recursive_Resolver>
 - <https://www.dedoimedo.com/computers/bing-search-no-ai.html>
 - <https://www.firefox.com>
+- <https://www.ndss-symposium.org/ndss2017/ndss-2017-programme/cross-browser-fingerprinting-os-and-hardware-level-features>
 - <https://www.privacyguides.org>
 - <https://www.reddit.com/r/uBlockOrigin/comments/1dzrnq3>
 - <https://www.reddit.com/r/uBlockOrigin/comments/1umyx8i/bypass_for_twitterx_age_verification_prompt>
@@ -121,5 +123,3 @@
 - <https://xsinator.com/paper.pdf>
 - <https://xsinator.com/testing.html>
 - <https://xsleaks.dev>
-- <https://educatedguesswork.org/posts/traffic-relaying>
-- <https://www.ndss-symposium.org/ndss2017/ndss-2017-programme/cross-browser-fingerprinting-os-and-hardware-level-features>
