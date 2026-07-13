@@ -2,7 +2,7 @@
 
 It is highly recommended to read [combinedfox wiki](https://github.com/Willie169/combinedfox/wiki) and [arkenfox wiki](https://github.com/arkenfox/user.js/wiki) and recommended to read all files listed in [content of combinedfox user.js](#content-of-combinedfox-userjs) before using combinedfox `user.js`.
 
-To apply combinedfox `user.js`, you can either use a new profile, which can be created in New or Profiles entry of Firefox application menu at the top right, or an existing profile.
+To apply combinedfox `user.js`, you can either use a new profile, which can be created in the Profiles entry or the entry whose name is current profile name of Firefox application menu at the top right, or an existing profile.
 
 To go to the profile folder, go to <about:support> in Firefox, find the **Profile Directory** or **Profile Folder** item in the **Application Basics**, which is typically about 9th to 11th, and click **Open Directory** or **Open Folder** button.
 
