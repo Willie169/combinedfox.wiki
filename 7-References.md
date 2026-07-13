@@ -130,3 +130,6 @@
 - <https://xsleaks.dev>
 - <https://github.com/arkenfox/TZP>
 - <https://github.com/arkenfox/thorin>
+- <https://blog.mozilla.org/security/2010/03/31/plugging-the-css-history-leak>
+- <https://dbaron.org/mozilla/visited-privacy>
+- <https://github.com/garykac/dom-event-viewer>

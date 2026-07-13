@@ -1,6 +1,6 @@
 ### Introduction
 
-This page contains some explanations about some topics of recent enough versions of Firefox for desktop and Android.
+This page contains some explanations about some topics of recent enough versions of Firefox for desktop and Android. Many topics, covered or not, can be tested in links listed in [Tests](#tests).
 
 ### Cookies and Supercookies
 
@@ -224,6 +224,16 @@ combinedfox, however, changes `privacy.globalprivacycontrol.enabled` to true bec
 
 Refer to [Bug 1670058](https://bugzilla.mozilla.org/show_bug.cgi?id=1670058), [arkenfox issue 1542](https://github.com/arkenfox/user.js/issues/1542), and [2032](https://github.com/arkenfox/user.js/issues/2032) for more information.
 
+### CSS History Leak
+
+According to [Plugging the CSS History Leak](https://blog.mozilla.org/security/2010/03/31/plugging-the-css-history-leak),
+
+> Links can look different on web sites based on whether or not you’ve visited the page they reference. You’ve probably seen this before: in some cases, visited links are purple instead of blue. This is just one of the many features web designers use to make the web the best it can be, and for the most part that’s a good thing.
+>
+> The problem is that appearance can be detected by the page showing you links, cluing the page into which of the presented pages you’ve been to. The result: not only can you see where you’ve been, but so can the web site!
+
+Firefox has deployed ways to mitigate the attack, but this can't block attacks that involve user interaction. To block such attacks, combinedfox sets `layout.css.visited_links_enabled` to false with the cost of disabling the coloring of visited links. Refer to [Mozilla Security Blog Plugging the CSS History Leak](https://blog.mozilla.org/security/2010/03/31/plugging-the-css-history-leak) and [Preventing attacks on a user's history through CSS :visited selectors by David Baron](http://dbaron.org/mozilla/visited-privacy) for more information.
+
 ### Cross-Site Leaks (XS-Leaks)
 
 According to [XS-Leaks Wiki](https://xsleaks.dev),
@@ -319,9 +329,64 @@ Refer to [Mullvad](https://mullvad.net/en/browser) and [Tor Project](https://sup
 
 ### Tests
 
-Refer to arkenfox wiki:
-- [Appendix A Test Sites](https://github.com/arkenfox/user.js/wiki/Appendix-A-Test-Sites)
-- [Appendix B Test Sites [Fingerprinting]](https://github.com/arkenfox/user.js/wiki/Appendix-B-Test-Sites-%5BFingerprinting%5D)
-- https://arkenfox.github.io/TZP/tzp.html
+Some tests may be outdated or failing as expected for your case. Failing a test doesn't necessarily mean that you have something broken.
+
+According to [arkenfox wiki Appendix B Test Sites [Fingerprinting]](https://github.com/arkenfox/user.js/wiki/Appendix-B-Test-Sites-%5BFingerprinting%5D),
+
+> Any probabilities or entropy from test sites are [COMPLETE NONSENSE](https://arkenfox.github.io/thorin/items/01aboutfingerprinting.html?view=presenter#50)
+
+Security:
+- Mozilla Attack: <https://itisatrap.org/firefox/its-an-attack.html>
+- Mozilla Blocked: <https://itisatrap.org/firefox/blocked.html>
+- Mozilla Malware: <https://itisatrap.org/firefox/unwanted.html>
+- Mozilla Phishing: <https://itisatrap.org/firefox/its-a-trap.htm>
+- Mozilla Tracking: <https://itisatrap.org/firefox/its-a-tracker.html>
+- BadSSL: <https://badssl.com>
+- (Safe) Safe Browsing Testing Links: <https://testsafebrowsing.appspot.com>
+- Qualys SSL Labs SSL Client Test: <https://clienttest.ssllabs.com:8443/ssltest/viewMyClient.html>
+- How's My SSL: <https://www.howsmyssl.com>
+- CSS Exfil Vulnerability: <https://www.mike-gualtieri.com/css-exfil-vulnerability-tester>
+- Gibson Research Corporation DNS Nameserver Spoofability Test: <https://www.grc.com/dns/dns.htm>
+- Punycode: <https://www.xn--80ak6aa92e.com>
+- YouTube HTML5: <https://www.youtube.com/html5>
+- JIGSAW Redirect test page: <https://jigsaw.w3.org/HTTP/300/Overview.html>
+- Test Browser Referrer Headers: <https://www.darklaunch.com/tools/test-referer>
+- About rel=noopener: <https://mathiasbynens.github.io/rel-noopener>
+
+Leaks:
+- CSS History Leak: <https://earthlng.github.io/testpages/visited_links.html>
+- CSS History Leak: <https://frantzmiccoli.github.io/visited-captcha-history>
+- DNS leak test.com: <https://www.dnsleaktest.com>
+- TOP10VPN IP Leak Test: <https://www.top10vpn.com/tools/do-i-leak>
+- IPLEAK.NET: <https://ipleak.net>
+- IPv6 Leak Test: <https://ipv6leak.com>
+- XSinator XS-Leak Browser Test Suite: <https://xsinator.com/testing.html>
+- Tor: <https://check.torproject.org>
+- BrowserLeaks: <https://www.browserleaks.com>
+
+Permissions / events:
+- DOM Event Viewers: <https://domeventviewer.com>
+- Permissions: <https://permission.site>
+- Ping Spotter: <https://armin.dev/apps/ping-spotter>
+- Popup Killer: <https://www.kephyr.com/popupkillertest/index.html>
+
+Fingerprint all-in-one:
+- TorZillaPrint: <https://arkenfox.github.io/TZP/tzp.html>
+- IPduh Privacy Test: <https://ipduh.com/privacy-test>
+- Am I Unique?: <https://amiunique.org>
+- Cover Your Tracks: <https://coveryourtracks.eff.org>
+- CreepJS: <https://abrahamjuliot.github.io/creepjs/index.html>
+- Device Info: <https://www.deviceinfo.me>
+- FingerprintJS: <https://fingerprintjs.github.io/fingerprintjs>
+
+Fingerprint multiple pages:
+- TorZillaPrint: <https://arkenfox.github.io/TZP/index.html>
+- CreepJS (in the footer): <https://abrahamjuliot.github.io/creepjs/index.html>
+- BrowserLeaks: <https://www.browserleaks.com>
+- Test pages for CanvasBlocker: <https://canvasblocker.kkapsner.de/test>
+- Privacycheck: <https://privacycheck.sec.lrz.de/index.html>
+
+Fingerprint specific:
+- Media query fingerprint: <https://arthuredelstein.github.io/tordemos/media-query-fingerprint.html>
 
 Next: [7. References](https://github.com/Willie169/combinedfox/wiki/7-References)
