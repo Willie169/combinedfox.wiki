@@ -85,3 +85,11 @@ reddit.com##.overlay
 ! Reddit - Remove blur, backdrop...
 reddit.com##.blurred:style(filter: unset !important; background: unset !important; pointer-events: unset !important; display: unset !important;)
 reddit.com##.outer:style(height: unset !important;)
+
+
+
+! fix for 点击查看全文 can't be clicked
+! by Willie169
+! unblock the following cosmetic filter in AdGuard – Mobile App Banners
+! zhihu.com##.MobileModal-wrapper:style(display: none !important;)
+zhihu.com#@#.MobileModal-wrapper:style(display: none !important;)
