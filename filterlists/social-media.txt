@@ -88,8 +88,8 @@ reddit.com##.outer:style(height: unset !important;)
 
 
 
-! fix for 点击查看全文 can't be clicked
-! by Willie169
-! unblock the following cosmetic filter in AdGuard – Mobile App Banners
-! zhihu.com##.MobileModal-wrapper:style(display: none !important;)
+! fix 点击查看全文 can't be clicked due to cosmetic filter in AdGuard – Mobile App Banners but still block 是否在知乎 App 内阅读全文 and its overlay
+! by Willie Shen https://github.com/Willie169
 zhihu.com#@#.MobileModal-wrapper:style(display: none !important;)
+zhihu.com##.MobileModal-content--plain.MobileModal-content
+zhihu.com##.MobileModal-backdrop
