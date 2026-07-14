@@ -16,7 +16,7 @@ The following extensions or functionalities of extensions should not be used:
 - Cookie or supercookie-related ones that don't work well with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI), State Partitioning, and/or Multi-Account Containers, such as Cookie AutoDelete: I recommend using Cookie Manager instead. Refer to [Cookie Manager](#cookie-manager) and [Cookies and Supercookies](#cookies-and-supercookies) section for more information.
 - uMatrix: It is no longer maintained and redundant with uBlock Origin and Header Editor. Refer to [uBlock Origin](#ublock-origin) and [Header Editor](#header-editor) for more information.
 - Ghostery – Privacy Ad Blocker, Disconnect, AdGuard AdBlocker, and other advertising, trackers, and/or pop-ups blockers: They are redundant with Enhanced Tracking Protection (ETP) Strict mode and uBlock Origin.
-- Fingerprinting protection ones: Refer to [Fingerprint](#fingerprint) section for why.
+- Fingerprinting protection ones: Refer to [Fingerprint](https://github.com/Willie169/combinedfox/wiki/6-Explanations#fingerprint) section for why.
 - LocalCDN, Decentraleyes, and other Content Delivery Network (CDN) emulation ones: They may break some sites and may be fingerprinted [according to cypherpunks, a Tor Project developer](https://gitlab.torproject.org/tpo/applications/tor-browser/-/work_items/22089#note_2639594).
 - Ones with security vulnerability. Refer to [Extension-Security-Basics by Wladimir Palant](https://palant.info/categories/extension-security-basics) for more information.
 

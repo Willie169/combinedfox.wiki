@@ -20,7 +20,7 @@ The follwing terms are used accross this repo:
 
 The combinedfox `user.js` is designed specifically for recent enough versions of Firefox-based browsers for Desktop for daily browsing for privacy, security, and usability.
 
-We discourage connecting over Tor on browsers other than Tor Browser and discourage applying any `user.js` on Tor Browser or Mullvad Browser. Use Tor Browser or Mullvad Browser with a truthworthy VPN if your threat model calls for it or for accessing hidden services. Read [Fingerprint](#fingerprint), [Tor Browser](https://github.com/Willie169/combinedfox/wiki/6-Explanations#tor-browser), and [Mullvad Browser](https://github.com/Willie169/combinedfox/wiki/6-Explanations#mullvad-browser) sections for more information.
+We discourage connecting over Tor on browsers other than Tor Browser and discourage applying any `user.js` on Tor Browser or Mullvad Browser. Use Tor Browser or Mullvad Browser with a truthworthy VPN if your threat model calls for it or for accessing hidden services. Read [Fingerprint](https://github.com/Willie169/combinedfox/wiki/6-Explanations#fingerprint), [Tor Browser](https://github.com/Willie169/combinedfox/wiki/6-Explanations#tor-browser), and [Mullvad Browser](https://github.com/Willie169/combinedfox/wiki/6-Explanations#mullvad-browser) sections for more information.
 
 Enhanced Tracking Protection (ETP) is set to Strict mode with `user_pref("browser.contentblocking.category", "strict");` and overriding it is not supported.
 
