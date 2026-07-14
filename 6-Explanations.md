@@ -49,110 +49,64 @@ According to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/ar
 >
 > Only Tor Browser can confidently address advanced scripts: enough metrics covered and a large crowd. The best any other browser can confidently do is fool naive scripts - if you're not convinced, add the loose data points from your IP/VPN.
 
+Refer to [W3C Group Note Mitigating Browser Fingerprinting in Web Specifications](https://www.w3.org/TR/fingerprinting-guidance) and [thorin's stuff by  Thorin Oakenpants](https://arkenfox.github.io/thorin) for more information.
+
 Fingerprint protection in Firefox:
-- [fingerprintingProtection / Fingerprinting Protection (FPP)](https://support.mozilla.org/en-US/kb/firefox-protection-against-fingerprinting) (default ETP Standard, arkenfox and combinedfox ETP Strict): FPP is a built-in feature in Firefox that is enabled in Enhanced Tracking Protection (ETP). According to [Mozilla Support](https://support.mozilla.org/en-US/kb/firefox-protection-against-fingerprinting), [source code](https://searchfox.org/firefox-main/source/toolkit/components/resistfingerprinting), and [Mozilla Wiki](https://wiki.mozilla.org/Fingerprinting), there are the following protections:
-  - Known Fingerprinters protection (ETP Standard, Strict): The “Known Fingerprinters” protection feature works by blocking scripts listed in Disconnect’s fingerprinting list. This prevents companies specializing in fingerprinting from examining your device and obtaining details about their hardware, software or IP address. While this serves as an initial defense, it does not safeguard you against companies that are not included in the list. Additionally, we sometimes have to create exceptions for this list to ensure that websites continue to work as intended. 
-  - CanvasRandomization (ETP Strict) and EfficientCanvasRandomization (ETP Standard, Strict): Random data is introduced to images generated in canvas elements when the website reads back the image. If a website merely renders data to the canvas element, it will render without alteration. Although typically this does not happen, if the website reads the image data (and potentially displays it to you again), it will have subtle noise that may affect how the image is displayed. FPP subtly randomizes canvas per eTLD+1, per session, and per window.
-  - FontVisibilityLangPack (ETP Strict): Locally installed fonts (specifically, fonts that are not in the list of standard fonts shipped by your operating system) will not be used to render text on a page.
-  - JSMathFdlibm (ETP Strict)
-  - MaxTouchPointsCollapse (ETP Standard, Strict): The number of simultaneous touches your hardware supports is reported as either 0, 1, and for all other values, 5.
-  - NavigatorHWConcurrencyTiered (ETP Strict): The number of processor cores is reported as either 4 (if you have 4 or fewer cores) or 8 (if you have more than 4 cores).
-  - ScreenAvailToResolution (ETP Standard, Strict): The Available Screen Resolution (your Screen Resolution subtracting any dock or taskbar) is reported as your Screen Resolution.
-- [resistfingeprinting / Resist Fingerprinting (RFP)](https://support.mozilla.org/en-US/kb/resist-fingerprinting) (default `false`, arkenfox `false`, combinedfox `false`): RFP is a built-in solution in Firefox that blocks or randomizes many metrics without requiring a crowd like Tor Browser. However, expect site-breakings when using it, which is mostly due to canvas randomizing. Do not use CanvasBlocker, My Fingerprint, or any other fingerprint extensions when using resistfingerprinting (RFP). For people with higher threat model, consider enabling it. Refer to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/arkenfox/user.js/wiki/3.3-Overrides-%5BTo-RFP-or-Not%5D), [Mozilla Support](https://support.mozilla.org/en-US/kb/resist-fingerprinting) and [MozillaWiki Security/Fingerprinting](https://wiki.mozilla.org/Security/Fingerprinting) for more information. According to [Mozilla Support](https://support.mozilla.org/en-US/kb/resist-fingerprinting), it contains the following changes:
-  - When a website extracts an image from a canvas element, the returned value is random noise to prevent canvas fingerprinting. This can manifest as strange unexpected vertical lines appears as graphic artifacts.
-  - The timezone is reported as UTC or Icelandic.
-  - Math operations in JavaScript may report slightly different values than regular.
-  - The locale is reported as en-US.
-  - The only fonts available to be used by websites are those pre-installed in the Operating System. This also excludes fonts in language packs.
-  - Several properties of the navigator object are fixed, including the hardware concurrency value, application version and build ID. The User Agent version is reported to be the major version (for example, 119.0 instead of 119.1).
-  - Without granting any permission, only one camera and microphone are reported as media devices. Certain device errors may be reported as “not allowed” instead of “not found”. Device Change events are not reported.
-  - Video and Audio Streams Labels are fixed to “Internal Camera” or “Internal Microphone”.
-  - Media Capabilities are reported as being supported, smooth and not power efficient.
-  - The Video Facing mode is a fixed value.
-  - The preferred sample rate for Audio is reported as 44100, and the sample rate is reported as 48000.
-  - The Audio Context latency is fixed, and the number of maximum channels is reported as 2.
-  - No gamepads are ever reported as present.
-  - The Network Connection type is reported as “Unknown”.
-  - On macOS, the OS Font Smoothing preference is not respected.
-  - All Device Sensors are disabled.
-  - The frame rate is locked at 60fps.
-  - The precision of all reported timestamps, timers and clocks are reduced to 16.67ms (to match 60fps).
-  - The Outer Window dimensions are reported to be the same as the inner window dimensions.
-  - The window.screenX and screenY properties, as well as mozInnerScreenX and mozInnerScreenY, and event screen coordinates are always reported as 0,0.
-  - The screen top, left, width and height, and screen available top, left, width and height are all reported the same as the window inner dimensions.
-  - The Screen Pixel Depth is reported as 24.
-  - The device pixel ratio is reported as 2.0.
-  - The CSS Resolution is reported as the zoom level, instead of taking into account the true device pixel ratio.
-  - The screen orientation is set to Landscape, as the screen angle is set to 0. OrientationChanged events are suppressed.
-  - The Radius, Rotation and Force attributes of Touch Events are set to 0.
-  - The Max Touch Pointers for Pointer Events is set to 0.
-  - Several Pointer Event attributes, such as Tilt and Pressure, are set to constant values.
-  - All pointer events are set to come from a single primary pointing device.
-  - The pointer capabilities are reported to be Coarse (Android) or Fine & Hover (Desktop).
-  - The key codes for Keyboard Events are modified to avoid leaking the keyboard layout.
-  - The WebSpeech API does not report any available voices.
-  - CSS will report the preferred color scheme as Light.
-  - CSS will report preferred reduced motion as False.
-  - CSS will report preferred contrast as No Preference.
-- RFPTargets: You can use only a few targets in RFP by setting `privacy.resistFingerprinting` to false, use FPP, and setting `privacy.fingerprintingProtection.overrides` to the RFPTargets you want. The value is a comma-separated list that is either `+AllTargets` and then `-` targets you don't want or `-AllTarget` and then `+` targets you want. The list of all targets can be viewed at <https://searchfox.org/firefox-main/source/toolkit/components/resistfingerprinting/RFPTargets.inc>. The list of all targets in FPP can be viewed at <https://searchfox.org/firefox-main/source/toolkit/components/resistfingerprinting/RFPTargetsDefault.inc>. The list of all targets in bFPP can be viewed at <https://searchfox.org/firefox-main/source/toolkit/components/resistfingerprinting/RFPTargetsDefaultBaseline.inc>. All targets are the following as of the time writing this:
-  - TouchEvents
-  - PointerEvents
-  - KeyboardEvents
-  - ScreenOrientation
-  - SpeechSynthesis
-  - CSSPrefersColorScheme
-  - CSSPrefersReducedMotion
-  - CSSPrefersContrast
-  - CanvasRandomization
-  - CanvasImageExtractionPrompt
+- Known Fingerprinters: It is enabled by default for Enhanced Tracking Protection (ETP) Standard mode. The “Known Fingerprinters” protection feature works by blocking scripts listed in Disconnect’s fingerprinting list. This prevents companies specializing in fingerprinting from examining your device and obtaining details about their hardware, software or IP address. While this serves as an initial defense, it does not safeguard you against companies that are not included in the list. Additionally, we sometimes have to create exceptions for this list to ensure that websites continue to work as intended.
+- RFPTargets: The list of all targets can be viewed at [RFPTargets.inc](https://searchfox.org/firefox-main/source/toolkit/components/resistfingerprinting/RFPTargets.inc). They, as of the time writing this, are listed below, some with descriptions found in [Mozilla Support Firefox's protection against fingerprinting](https://support.mozilla.org/en-US/kb/firefox-protection-against-fingerprinting) and [Mozilla Support Resist Fingerprinting](https://support.mozilla.org/en-US/kb/resist-fingerprinting).
+  - TouchEvents: The Radius, Rotation and Force attributes of Touch Events are set to 0.
+  - PointerEvents: Several Pointer Event attributes, such as Tilt and Pressure, are set to constant values.
+  - KeyboardEvents: The key codes for Keyboard Events are modified to avoid leaking the keyboard layout.
+  - ScreenOrientation: The screen orientation is set to Landscape, as the screen angle is set to 0. OrientationChanged events are suppressed.
+  - SpeechSynthesis: The WebSpeech API does not report any available voices.
+  - CSSPrefersColorScheme: CSS will report the preferred color scheme as Light.
+  - CSSPrefersReducedMotion: CSS will report preferred reduced motion as False.
+  - CSSPrefersContrast: CSS will report preferred contrast as No Preference.
+  - CanvasRandomization, EfficientCanvasRandomization: Random data is introduced to images generated in canvas elements when the website reads back the image. If a website merely renders data to the canvas element, it will render without alteration. Although typically this does not happen, if the website reads the image data (and potentially displays it to you again), it will have subtle noise that may affect how the image is displayed.
+  - CanvasImageExtractionPrompt: When a website extracts an image from a canvas element, the returned value is random noise to prevent canvas fingerprinting. This can manifest as strange unexpected vertical lines appears as graphic artifacts.
   - CanvasExtractionFromThirdPartiesIsBlocked
   - CanvasExtractionBeforeUserInputIsBlocked
-  - JSLocale
-  - NavigatorAppVersion
-  - NavigatorBuildID
-  - NavigatorHWConcurrency
-  - NavigatorOscpu
-  - NavigatorPlatform
-  - NavigatorUserAgent
-  - PdfjsSpoof
-  - StreamVideoFacingMode
-  - JSDateTimeUTC
-  - JSMathFdlibm
-  - Gamepad
+  - JSLocale: The locale is reported as en-US.
+  - NavigatorAppVersion, NavigatorBuildID, NavigatorHWConcurrency, NavigatorOscpu, NavigatorPlatform, NavigatorUserAgent: Several properties of the navigator object are fixed, including the hardware concurrency value, application version and build ID. The User Agent version is reported to be the major version (for example, 119.0 instead of 119.1).
+  - PdfjsSpoof: If the user disables PDFJS via a pref, we do not expose that to the web.
+  - StreamVideoFacingMode: The Video Facing Mode is a fixed value.
+  - JSDateTimeUTC: The timezone is reported as UTC or Icelandic.
+  - JSMathFdlibm: Math operations in JavaScript may report slightly different values than regular.
+  - Gamepad: No gamepads are ever reported as present.
   - HttpUserAgent
-  - WindowOuterSize
-  - WindowScreenXY
+  - WindowOuterSize: The Outer Window dimensions are reported to be the same as the inner window dimensions.
+  - WindowScreenXY: The window.screenX and screenY properties, as well as mozInnerScreenX and mozInnerScreenY, and event screen coordinates are always reported as 0,0.
   - WindowInnerScreenXY
-  - ScreenPixelDepth
+  - ScreenPixelDepth: The Screen Pixel Depth is reported as 24.
   - ScreenRect
-  - ScreenAvailRect
+  - ScreenAvailRect: The screen top, left, width and height, and screen available top, left, width and height are all reported the same as the window inner dimensions.
   - VideoElementMozFrames
   - VideoElementMozFrameDelay
   - VideoElementPlaybackQuality
-  - ReduceTimerPrecision
+  - ReduceTimerPrecision: The precision of all reported timestamps, timers and clocks are reduced to 16.67ms (to match 60fps).
   - WidgetEvents
-  - MediaDevices
-  - MediaCapabilities
-  - AudioSampleRate
-  - NetworkConnection
-  - WindowDevicePixelRatio
+  - MediaDevices: Without granting any permission, only one camera and microphone are reported as media devices. Certain device errors may be reported as “not allowed” instead of “not found”. Device Change events are not reported. Video and Audio Streams Labels are fixed to “Internal Camera” or “Internal Microphone”.
+  - MediaCapabilities: Media Capabilities are reported as being supported, smooth and not power efficient.
+  - AudioSampleRate: The preferred sample rate for Audio is reported as 44100, and the sample rate is reported as 48000.
+  - NetworkConnection: The Network Connection type is reported as “Unknown”.
+  - WindowDevicePixelRatio: The device pixel ratio is reported as 2.0.
   - MouseEventScreenPoint
-  - FontVisibilityBaseSystem
-  - FontVisibilityLangPack
-  - DeviceSensors
-  - FrameRate
+  - FontVisibilityBaseSystem: The only fonts available to be used by websites are those pre-installed in the Operating System. This also excludes fonts in language packs.
+  - FontVisibilityLangPack: Locally installed fonts (specifically, fonts that are not in the list of standard fonts shipped by your operating system) will not be used to render text on a page.
+  - DeviceSensors: All Device Sensors are disabled.
+  - FrameRate: The frame rate is locked at 60fps.
   - RoundWindowSize
   - UseStandinsForNativeColors
-  - AudioContext
+  - AudioContext: The Audio Context latency is fixed, and the number of maximum channels is reported as 2.
   - MediaError
-  - DOMStyleOsxFontSmoothing
+  - DOMStyleOsxFontSmoothing: On macOS, the OS Font Smoothing preference is not respected.
   - CSSDeviceSize
   - CSSColorInfo
-  - CSSResolution
+  - CSSResolution: The CSS Resolution is reported as the zoom level, instead of taking into account the true device pixel ratio.
   - CSSPrefersReducedTransparency
   - CSSInvertedColors
   - CSSVideoDynamicRange
-  - CSSPointerCapabilities
+  - CSSPointerCapabilities: The pointer capabilities are reported to be Coarse (Android) or Fine & Hover (Desktop).
   - WebGLRenderCapability
   - WebGLRenderInfo
   - SiteSpecificZoom
@@ -162,25 +116,36 @@ Fingerprint protection in Firefox:
   - WebGPUIsFallbackAdapter
   - WebGPUSubgroupSizes
   - JSLocalePrompt
-  - ScreenAvailToResolution
+  - ScreenAvailToResolution: The Available Screen Resolution (your Screen Resolution subtracting any dock or taskbar) is reported as your Screen Resolution.
   - UseHardcodedFontSubstitutes
   - DiskStorageLimit
   - WebCodecs
-  - MaxTouchPoints
-  - MaxTouchPointsCollapse
-  - NavigatorHWConcurrencyTiered
+  - MaxTouchPoints: The Max Touch Pointers for Pointer Events is set to 0.
+  - MaxTouchPointsCollapse: The number of simultaneous touches your hardware supports is reported as either 0, 1, and for all other values, 5.
+  - NavigatorHWConcurrencyTiered: The number of processor cores is reported as either 4 (if you have 4 or fewer cores) or 8 (if you have more than 4 cores).
   - WebGLRandomization
-  - EfficientCanvasRandomization
   - WebGLVendorSanitize
   - WebGLVendorConstant
   - WebGLVendorRandomize
   - WebGLRendererConstant
   - IMEStyle
+- baselineFingerprintingProtection (bFPP) (`privacy.baselineFingerprintingProtection`): It is enabled by default for Enhanced Tracking Protection (ETP) Standard mode. The list of all targets in bFPP can be viewed at [RFPTargetsDefaultBaseline.inc](https://searchfox.org/firefox-main/source/toolkit/components/resistfingerprinting/RFPTargetsDefaultBaseline.inc). They, as of the time writing this, are listed below.
+  - EfficientCanvasRandomization
+  - ScreenAvailToResolution
+  - MaxTouchPointsCollapse
+- fingerprintingProtection (FPP) (`privacy.fingerprintingProtection`): It is enabled by default for Enhanced Tracking Protection (ETP) Strict mode. The list of all targets in FPP can be viewed at [RFPTargetsDefault.inc](https://searchfox.org/firefox-main/source/toolkit/components/resistfingerprinting/RFPTargetsDefault.inc). They, as of the time writing this, are listed below.
+  - CanvasRandomization
+  - EfficientCanvasRandomization
+  - FontVisibilityLangPack
+  - JSMathFdlibm
+  - ScreenAvailToResolution
+  - NavigatorHWConcurrencyTiered
+  - MaxTouchPointsCollapse
+- resistFingeprinting / Resist Fingerprinting (RFP) (`privacy.resistFingerprinting`): It is not enabled by default. It includes all RFPTargets. RFP is a built-in solution in Firefox that blocks or randomizes many metrics without requiring a crowd like Tor Browser. However, expect site-breakings when using it, which is mostly due to canvas randomizing. Refer to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/arkenfox/user.js/wiki/3.3-Overrides-%5BTo-RFP-or-Not%5D) and [MozillaWiki Security/Fingerprinting](https://wiki.mozilla.org/Security/Fingerprinting) for more information.
+- RFPTargets override: You can use only a few RFPTargets by setting `privacy.resistFingerprinting` to false and setting `privacy.fingerprintingProtection.overrides` (if you use FPP) or `privacy.baselineFingerprintingProtection.overrides` (if you use bFPP) to the RFPTargets you want. The value is a comma-separated list that is either `+AllTargets` and then `-` targets you don't want or `-AllTargets` and then `+` targets you want.
 - Request English versions of web pages for enhanced privacy (`privacy.spoof_english`) (default `false`, arkenfox `false`, combinedfox `true`): When `privacy.resistFingerprinting = true`, a new option becomes available in General > Choose your preferred language for displaying pages > Choose > Request English versions of web pages for enhanced privacy, which changes three config settings: `intl.accept_languages = en-US, en`, `javascript.use_us_english_locale = true`, ` privacy.spoof_english = 2`. When `privacy.resistFingerprinting = false`, `javascript.use_us_english_locale` and `privacy.spoof_english` are not available in UI but can be set in `user.js` or <about:config>.
 - Letterboxing (`privacy.resistFingerprinting.letterboxing`) (default `false`, arkenfox `false`, combinedfox `true`): Dynamically resizes the inner window by applying margins in stepped ranges when `privacy.resistFingerprinting.letterboxing = true`. This is independent of RFP.
 - Extensions: Refer to [Fingerprint Protection Extensions](#fingerprint-protection-extensions) section.
-
-Refer to [W3C Group Note Mitigating Browser Fingerprinting in Web Specifications](https://www.w3.org/TR/fingerprinting-guidance) and [thorin's stuff by  Thorin Oakenpants](https://arkenfox.github.io/thorin) for more information.
 
 ### Trusted Recursive Resolver (TRR) / DNS-over-HTTPS (DoH) and Captive Portal detection
 
