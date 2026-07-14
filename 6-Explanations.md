@@ -417,7 +417,7 @@ According to [arkenfox wiki Appendix B Test Sites [Fingerprinting]](https://gith
 
 > Any probabilities or entropy from test sites are [COMPLETE NONSENSE](https://arkenfox.github.io/thorin/items/01aboutfingerprinting.html?view=presenter#50)
 
-Security:
+Security / browser features:
 - Mozilla Attack: <https://itisatrap.org/firefox/its-an-attack.html>
 - Mozilla Blocked: <https://itisatrap.org/firefox/blocked.html>
 - Mozilla Malware: <https://itisatrap.org/firefox/unwanted.html>
@@ -434,6 +434,7 @@ Security:
 - JIGSAW Redirect test page: <https://jigsaw.w3.org/HTTP/300/Overview.html>
 - Test Browser Referrer Headers: <https://www.darklaunch.com/tools/test-referer>
 - About rel=noopener: <https://mathiasbynens.github.io/rel-noopener>
+- DRM Stream Test: <https://bitmovin.com/demos/drm>
 
 Leaks:
 - CSS History Leak: <https://earthlng.github.io/testpages/visited_links.html>
