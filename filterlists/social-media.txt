@@ -88,7 +88,7 @@ reddit.com##.overlay
 ! }
 
 ! Hide Reddit AI Review
-reddit.com##.relative.xs\:rounded-4.hover\:bg-neutral-background-hover.search-answers-preview-section
+! reddit.com##.relative.xs\:rounded-4.hover\:bg-neutral-background-hover.search-answers-preview-section
 
 ! fix 点击查看全文 can't be clicked due to cosmetic filter in AdGuard – Mobile App Banners but still block 是否在知乎 App 内阅读全文 and its overlay
 zhihu.com#@#.MobileModal-wrapper:style(display: none !important;)
