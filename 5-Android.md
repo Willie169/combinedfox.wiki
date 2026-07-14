@@ -1,23 +1,31 @@
-Note that Firefox for Android (Fenix) and its forks are not supported. However, you can apply the preferences manually in <about:config> and UI in forks that don't disable access to <about:config>, such as Fennec F-Droid and IronFox. Read [Fennec F-Droid](#fennec-fdroid) and [IronFox](#ironfox) sections for more information. Note that not all preferences can be changed in <about:config>. Read [IronFox Documentation Why are certain preferences locked?](https://ironfoxoss.org/docs/faq/#why-are-certain-preferences-locked) before using <about:config> on Android.
-- The following stores can be used to install and update browsers on Android:
-  - [FFUpdater](https://github.com/Tobi823/ffupdater) (`de.marmaro.krt.ffupdater`) from [F-Droid](https://f-droid.org/packages/de.marmaro.krt.ffupdater): Install and update browsers.
-  - [F-Droid](https://gitlab.com/fdroid/fdroidclient) from [F-Droid](https://f-droid.org/en/packages/org.fdroid.fdroid), [F-Droid Basic](https://gitlab.com/fdroid/fdroidclient) from [F-Droid](https://f-droid.org/en/packages/org.fdroid.basic), [Droid-fy](https://github.com/Droid-ify/client) (`com.looker.droidify`) from [F-Droid](https://f-droid.org/packages/com.looker.droidify): Install and update apps from F-Droid repositories.
-  - [Obtainium](https://github.com/ImranR98/Obtainium) (`dev.imranr.obtainium`): Install and update apps from multiple sources such as GitHub and GitLab releases.
-  - [Google Play Store](https://play.google.com): Requiring a Google account.
-  - [Aurora Store](https://gitlab.com/AuroraOSS/AuroraStore) (`com.aurora.store`) from [F-Droid](https://f-droid.org/packages/com.aurora.store): Unofficial, FOSS client to Google Play Store without requiring login to a Google account.
-- Since Firefox Multi-Account Containers (MAC) doesn't support Android due to <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1807456">Bug 1807456</a>, you can use multiple browsers to achieve similar functionality. Besides different apps, work profile (in contrast to Personal Profile) can provide a second instance for each app. I recommend using [Insular](https://gitlab.com/secure-system/Insular) (`com.oasisfeng.island.fdroid`) from [F-Droid](https://f-droid.org/packages/com.oasisfeng.island.fdroid) or [Shelter](https://gitea.angry.im/PeterCxy/Shelter) (`net.typeblog.shelter`) from [F-Droid](https://droidify.app/app/?id=net.typeblog.shelter&repo_address=https://fdroid.typeblog.net) to manage work profile.
+### about:config
+
+combinedfox `user.js` currently doesn't support Android. However, you can apply your preferences manually in <about:config> and UI in forks that don't disable access to <about:config>, such as Fennec F-Droid and IronFox. Note that not all preferences can be effectively changed in <about:config>. Read [IronFox Documentation Why are certain preferences locked?](https://ironfoxoss.org/docs/faq/#why-are-certain-preferences-locked) before using <about:config> on Android. Read [Fennec F-Droid](#fennec-fdroid) and [IronFox](#ironfox) sections for more information.
+
+### Debug Menu
+
+To enable Debug menu in Firefox for Android and its forks, go to Settings > About Firefox (or fork's name), and click Firefox's (or fork's) logo five times. Entries such as Install extension from file and Secret Settings will be shown in Settings.
+
+### App Store
+
+The following stores can be used to install and update browsers on Android:
+- [FFUpdater](https://github.com/Tobi823/ffupdater) (`de.marmaro.krt.ffupdater`) from [F-Droid](https://f-droid.org/packages/de.marmaro.krt.ffupdater): Install and update browsers.
+- [F-Droid](https://gitlab.com/fdroid/fdroidclient) from [F-Droid](https://f-droid.org/en/packages/org.fdroid.fdroid), [F-Droid Basic](https://gitlab.com/fdroid/fdroidclient) from [F-Droid](https://f-droid.org/en/packages/org.fdroid.basic), [Droid-fy](https://github.com/Droid-ify/client) (`com.looker.droidify`) from [F-Droid](https://f-droid.org/packages/com.looker.droidify): Install and update apps from F-Droid repositories.
+- [Obtainium](https://github.com/ImranR98/Obtainium) (`dev.imranr.obtainium`): Install and update apps from multiple sources such as GitHub and GitLab releases.
+- [Google Play Store](https://play.google.com): Requiring a Google account.
+- [Aurora Store](https://gitlab.com/AuroraOSS/AuroraStore) (`com.aurora.store`) from [F-Droid](https://f-droid.org/packages/com.aurora.store): Unofficial, FOSS client to Google Play Store without requiring login to a Google account.
+
+### Firefox Multi-Account Containers (MAC) Alternative
+
+Since Firefox Multi-Account Containers (MAC) doesn't support Android due to <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1807456">Bug 1807456</a>, you can use multiple browsers to achieve similar functionality. Besides different apps, work profile (in contrast to Personal Profile) can provide a second instance for each app. I recommend using [Insular](https://gitlab.com/secure-system/Insular) (`com.oasisfeng.island.fdroid`) from [F-Droid](https://f-droid.org/packages/com.oasisfeng.island.fdroid) or [Shelter](https://gitea.angry.im/PeterCxy/Shelter) (`net.typeblog.shelter`) from [F-Droid](https://droidify.app/app/?id=net.typeblog.shelter&repo_address=https://fdroid.typeblog.net) to manage work profile.
 
 ### Fennec F-Droid
-
-Fennec F-Droid is only available on Android.
 
 <blockquote>Fennec F-Droid browser is based on the latest Mozilla Firefox release. It has proprietary bits and telemetry removed, but still connects to various Mozilla services that can track users.</blockquote>
 
 Refer to [Fennec F-Droid on F-Droid](https://f-droid.org/packages/org.mozilla.fennec_fdroid), [its build metadata](https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/org.mozilla.fennec_fdroid.yml), and [repo of scripts and patches for the F-Droid flavor of Mozilla Fennec](https://gitlab.com/relan/fennecbuild) for more information.
 
 ### IronFox
-
-IronFox is only available on Android.
 
 > IronFox is a fork of [Divested Computing Group](https://divested.dev/)'s [Mull Browser](https://web.archive.org/web/20250113132510/https://divestos.org/pages/our_apps#mull), based on [Mozilla Firefox](https://www.firefox.com/). Our goal is to continue the legacy of Mull by providing a free and open source, privacy and security-oriented web browser for daily use.
 >
@@ -27,12 +35,4 @@ IronFox is only available on Android.
 
 Refer to [IronFox documentation](https://ironfoxoss.org/docs) and [repo](https://gitlab.com/ironfox-oss/IronFox) for more information.
 
-
-### Debug Menu
-
-To enable Debug menu in Firefox for Android and its forks, go to Settings > About Firefox (or fork's name), and click Firefox's (or fork's) logo five times. Entries such as Install extension from file and Secret Settings will be shown in Settings.
-
-
-
 Next: [6. Explanations](https://github.com/Willie169/combinedfox/wiki/6-Explanations)
-
