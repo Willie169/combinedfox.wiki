@@ -26,9 +26,9 @@ Enhanced Tracking Protection (ETP) is set to Strict mode with `user_pref("browse
 
 Android is not supported. Refer to [Android](https://github.com/Willie169/combinedfox/wiki/Android) for more information.
 
-### Content of combinedfox user.js
+### Contents of combinedfox user.js
 
-combinedfox contains the following content applied in the following order (the later overrides the former):
+combinedfox contains the following contents applied in the following order (the later overrides the former):
 - [arkenfox user.js](https://raw.githubusercontent.com/arkenfox/user.js/refs/heads/master/user.js)
 - [Betterfox Peskyfox.js](https://github.com/yokoffing/Betterfox/raw/refs/heads/main/Peskyfox.js)
 - [combinedfox overrides for arkenfox user.js arkenfox-overrides.js](https://github.com/Willie169/combinedfox/raw/refs/heads/main/arkenfox-overrides.js)
@@ -36,7 +36,7 @@ combinedfox contains the following content applied in the following order (the l
 - [combinedfox extra overrides extra-overrides.js](https://github.com/Willie169/combinedfox/raw/refs/heads/main/extra-overrides.js)
 - Your overrides.
 
-### Target of combinedfox instructions and extensions settings
+### Targets of combinedfox instructions and extensions settings
 
 The combinedfox instructions and extensions settings in this wiki cover recent enough versions of Firefox-based browsers for desktop and Android.
 
