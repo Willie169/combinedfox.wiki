@@ -4,7 +4,7 @@ It is highly recommended to read [combinedfox wiki](https://github.com/Willie169
 
 To apply combinedfox `user.js`, you can either use a new profile, which can be created in the Profiles entry or the entry whose name is current profile name of Firefox application menu at the top right, or an existing profile.
 
-To go to the profile folder, go to <about:support> in Firefox, find the **Profile Directory** or **Profile Folder** item in the **Application Basics**, which is typically about 9th to 11th, and click **Open Directory** or **Open Folder** button.
+To go to the profile folder, go to `about:support` in Firefox, find the **Profile Directory** or **Profile Folder** item in the **Application Basics**, which is typically about 9th to 11th, and click **Open Directory** or **Open Folder** button.
 
 If you are using an existing profile, [Backup](#backup) first.
 

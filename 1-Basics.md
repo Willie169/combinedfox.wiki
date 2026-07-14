@@ -1,6 +1,6 @@
 ### User.js
 
-A `user.js` file is a Javascript file in your profile folder used to set preferences for that profile when Firefox starts. You can update the user.js while Firefox is open, it is only read when Firefox starts. If a preference set in `user.js` is changed in [`about:config`](about:config), it will be overridden back to the value set in `user.js` when Firefox starts next time. Each preference must follow Mozilla's syntax, which is `user_pref("prefname", value);` (note that the semicolon is required), where `prefname` is a string, and there are three main types of values:
+A `user.js` file is a Javascript file in your profile folder used to set preferences for that profile when Firefox starts. You can update the user.js while Firefox is open, it is only read when Firefox starts. If a preference set in `user.js` is changed in `about:config`, it will be overridden back to the value set in `user.js` when Firefox starts next time. Each preference must follow Mozilla's syntax, which is `user_pref("prefname", value);` (note that the semicolon is required), where `prefname` is a string, and there are three main types of values:
 - Boolean: `true` or `false` without quotes.
 - Integer: a number without quotes, e.g., 6.
 - String: a string quoted with `""`, e.g., `"https://www.duckduckgo.com"`.

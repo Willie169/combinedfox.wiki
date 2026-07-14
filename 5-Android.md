@@ -1,6 +1,6 @@
-### [`about:config`](about:config)
+### `about:config`
 
-combinedfox `user.js` currently doesn't support Android. However, you can apply your preferences manually in [`about:config`](about:config) and UI in forks that don't disable access to <about:config>, such as Fennec F-Droid and IronFox. Note that not all preferences can be effectively changed in <about:config>. Read [IronFox Documentation Why are certain preferences locked?](https://ironfoxoss.org/docs/faq/#why-are-certain-preferences-locked) before using <about:config> on Android. Read [Fennec F-Droid](https://github.com/Willie169/combinedfox/wiki/5-Android#fennec-fdroid) and [IronFox](https://github.com/Willie169/combinedfox/wiki/5-Android#ironfox) sections for more information.
+combinedfox `user.js` currently doesn't support Android. However, you can apply your preferences manually in `about:config` and UI in forks that don't disable access to <about:config>, such as Fennec F-Droid and IronFox. Note that not all preferences can be effectively changed in <about:config>. Read [IronFox Documentation Why are certain preferences locked?](https://ironfoxoss.org/docs/faq/#why-are-certain-preferences-locked) before using <about:config> on Android. Read [Fennec F-Droid](https://github.com/Willie169/combinedfox/wiki/5-Android#fennec-fdroid) and [IronFox](https://github.com/Willie169/combinedfox/wiki/5-Android#ironfox) sections for more information.
 
 ### Debug Menu
 
