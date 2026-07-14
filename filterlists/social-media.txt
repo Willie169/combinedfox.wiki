@@ -1,6 +1,6 @@
 ! Title: combinedfox filters - social media
-! Version: 9July2026v1
-! Expires: 4 days
+! Version: 14July2026v1
+! Expires: 1 days
 ! Homepage: https://github.com/Willie169/combinedfox
 
 ! https://www.reddit.com/r/uBlockOrigin/wiki/solutions
