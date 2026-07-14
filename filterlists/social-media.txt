@@ -5,24 +5,6 @@
 
 ! https://www.reddit.com/r/uBlockOrigin/wiki/solutions
 ! {
-! Google
-! {
-! Consent dialog popup
-! https://www.reddit.com/r/uBlockOrigin/comments/ivqysi/comment/g5t4pwz
-! https://www.reddit.com/r/uBlockOrigin/comments/jx4ave/deleted_by_user
-! https://www.reddit.com/r/uBlockOrigin/comments/mkrckk/google_consent_new_solution_works_on_chrome_and
-! Google consent, "before you continue"
-www.google.*##^script:has-text(consentCookiePayload)
-www.google.*##+js(acis, document.cookie, YES+)
-google.*##+js(aeld, DOMContentLoaded, CONSENT)
-! ||consent.google.com^
-
-! Google login dialogs on various pages
-! https://www.reddit.com/r/uBlockOrigin/comments/iu7sn0/comment/g5jgpft/?screen_view_count=1
-||accounts.google.com/gsi/*$xhr,script,3p
-! https://www.reddit.com/r/uBlockOrigin/comments/1i3xopo/signin_with_google_popup_block
-! ||accounts.google.com/gsi/iframe/select?client_id=*.apps.googleusercontent.com
-! }
 ! Reddit
 ! Application spam on mobile
 ! https://www.reddit.com/r/uBlockOrigin/comments/yrtr3r/reddits_new_annoying_mobile_popup_has_to_go
@@ -57,19 +39,42 @@ www.reddit.com##body[style*="overflow"]:style(overflow:auto!important;)
 ! }
 ! }
 
+! https://www.reddit.com/r/uBlockOrigin/wiki/solutions/twitter
+! {
+! Login dialog
+! https://www.reddit.com/r/uBlockOrigin/comments/sew1rn/comment/hv99m7j
+twitter.com,x.com##div#layers div[data-testid="sheetDialog"]:upward(div[role="group"][tabindex="0"])
+twitter.com,x.com##html:style(overflow: auto !important;)
 
+! App suggestion overlay
+twitter.com,x.com###layers>div:last-of-type:has-text(Switch to the app)
+! }
 
+! https://www.reddit.com/r/uBlockOrigin/wiki/solutions/youtube
+! Consent dialog
+! {
+! YT consent
+youtube.com##+js(set, ytInitialData.topbar.desktopTopbarRenderer.interstitial.consentBumpRenderer.forceConsent, false)
+youtube.com##+js(json-prune, [].response.topbar.desktopTopbarRenderer.interstitial.consentBumpRenderer)
+youtube.com##+js(json-prune, topbar.desktopTopbarRenderer.interstitial.consentBumpRenderer)
 
+! 2021-12-01: When specific videos redirect persistently to consent page try this filter (discussion: https://redd.it/r3ec5x ):
+youtube.com##+js(set, ytInitialData.onResponseReceivedEndpoints, undefined)
 
+! 2021-12-14 YT consent v2 https://github.com/uBlockOrigin/uAssets/issues/7636#issuecomment-992858673
+youtube.com##+js(set, ytInitialData.topbar.desktopTopbarRenderer.interstitial.consentBumpV2Renderer, undefined)
+youtube.com##+js(json-prune, [].response.overlay.consentBumpV2Renderer topbar.desktopTopbarRenderer.interstitial.consentBumpV2Renderer overlay.consentBumpV2Renderer response.overlay.consentBumpV2Renderer)
 
+! 2022-10-16 when navigating directly to #shorts
+youtube.com##+js(set, ytInitialData.desktopTopbar.desktopTopbarRenderer.interstitial.consentBumpV2Renderer, undefined)
+! }
 
-
-
-
-
-! https://www.reddit.com/r/uBlockOrigin/comments/1dzrnq3
+! https://www.reddit.com/r/uBlockOrigin/comments/1dzrnq3/comment/lcjd4x1
 reddit.com##xpromo-nsfw-blocking-container:shadow(.prompt:has(> .viewInApp))
+! https://www.reddit.com/r/uBlockOrigin/comments/1dzrnq3/comment/lcoixds
 reddit.com##[bundlename="desktop_rpl_nsfw_blocking_modal"]:remove()
+! https://www.reddit.com/r/uBlockOrigin/comments/1dzrnq3/comment/ld4sie2
+! {
 ! Reddit - Block loader of nsfw modal
 ||www.redditstatic.com/shreddit/*/xpromo-nsfw-blocking-modal*.js$script,domain=reddit.com
 ! Reddit - Hide prompt in single post, backdrop overlay
@@ -79,8 +84,7 @@ reddit.com##.overlay
 ! Reddit - Remove blur, backdrop...
 reddit.com##.blurred:style(filter: unset !important; background: unset !important; pointer-events: unset !important; display: unset !important;)
 reddit.com##.outer:style(height: unset !important;)
-
-
+! }
 
 ! fix 点击查看全文 can't be clicked due to cosmetic filter in AdGuard – Mobile App Banners but still block 是否在知乎 App 内阅读全文 and its overlay
 ! by Willie Shen https://github.com/Willie169
