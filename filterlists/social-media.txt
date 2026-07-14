@@ -3,6 +3,10 @@
 ! Expires: 1 days
 ! Homepage: https://github.com/Willie169/combinedfox
 
+! Sources are in comments
+! No source provided means by Willie Shen https://github.com/Willie169
+! Some with sources are also modified by Willie Shen https://github.com/Willie169
+
 ! https://www.reddit.com/r/uBlockOrigin/wiki/solutions
 ! {
 ! Reddit
@@ -11,11 +15,11 @@
 ! https://www.reddit.com/r/uBlockOrigin/comments/16ex8ou/cant_scroll_up_or_down_on_reddit
 ! {
 ! Reddit app ad
-www.reddit.com##.XPromoPopupRpl
-www.reddit.com##xpromo-new-app-selector
-www.reddit.com##.bottom-bar, .XPromoBottomBar
-www.reddit.com##.useApp,.TopNav__promoButton
-www.reddit.com##body:style(pointer-events:auto!important;)
+reddit.com##.XPromoPopupRpl
+reddit.com##xpromo-new-app-selector
+reddit.com##.bottom-bar, .XPromoBottomBar
+reddit.com##.useApp,.TopNav__promoButton
+reddit.com##body:style(pointer-events:auto!important;)
 
 ! uBO Annoyances has also this:
 ! https://github.com/uBlockOrigin/uAssets/issues/6826
@@ -26,16 +30,16 @@ amp.reddit.com##.AppSelectorModal__body
 amp.reddit.com##.upsell_banner
 
 ! 2022-11-11 20:20:47 CET:
-www.reddit.com##xpromo-app-selector
-www.reddit.com##body.scroll-is-blocked:style(overflow: visible!important; position: static!important;)
-www.reddit.com##+js(aeld, touchmove)
+reddit.com##xpromo-app-selector
+reddit.com##body.scroll-is-blocked:style(overflow: visible!important; position: static!important;)
+reddit.com##+js(aeld, touchmove)
 
 ! 2022-11-12 10:11:02 CET
-www.reddit.com##.XPromoPopupRplNew
+reddit.com##.XPromoPopupRplNew
 
 ! 2023-09-10 14:07:31 CEST
 ! www.reddit.com##body[style*="pointer-events"]:style(pointer-events:auto!important;)
-www.reddit.com##body[style*="overflow"]:style(overflow:auto!important;)
+reddit.com##body[style*="overflow"]:style(overflow:auto!important;)
 ! }
 ! }
 
@@ -83,8 +87,10 @@ reddit.com##.bg-scrim
 reddit.com##.overlay
 ! }
 
+! Hide Reddit AI Review
+reddit.com##.relative.xs\:rounded-4.hover\:bg-neutral-background-hover.search-answers-preview-section
+
 ! fix 点击查看全文 can't be clicked due to cosmetic filter in AdGuard – Mobile App Banners but still block 是否在知乎 App 内阅读全文 and its overlay
-! by Willie Shen https://github.com/Willie169
 zhihu.com#@#.MobileModal-wrapper:style(display: none !important;)
 zhihu.com##.MobileModal-content--plain.MobileModal-content
 zhihu.com##.MobileModal-backdrop
