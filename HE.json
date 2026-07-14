@@ -51,9 +51,9 @@
 			"isFunction": false,
 			"code": "",
 			"forceRunner": "auto",
-			"name": "YouTube, TikTok, and Douyin User-Agent Spoof to Windows Chrome",
+			"name": "YouTube User-Agent Spoof to Windows Chrome",
 			"condition": {
-				"regex": "^(?:https?:\\/\\/)?(?:((www|m)\\.)?((youtube(-nocookie)?\\.com|youtu.be|tiktok\\.com))|(www\\.)?douyin\\.com)(\\/.*)?$"
+				"regex": "^(?:https?:\\/\\/)?((?:www|m)\\.)?((?:youtube(-nocookie)?\\.com|youtu.be))(\\/.*)?$"
 			},
 			"headers": {
 				"user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
