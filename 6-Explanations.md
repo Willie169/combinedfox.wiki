@@ -17,7 +17,7 @@ Disabling Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) w
 <ul>
 <li>Do not use cookier or supercookie-related extensions or functionalities of extensions that don't work well with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) and/or Multi-Account Containers, such as Cookie AutoDelete.</li>
 <li>Due to <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1767271">Bug 1767271</a>, adding a site to cookie-clearing exception will also disable it from Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI). Thus, do not add any cookie-clearing exception for untrusted sites. If you want some cookies to be preserved just disable cookie clearing. This will have little direct impact on your privacy when using Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI).</li>
-<li>You can view, delete, edit, import, and export cookies using an extension that is compatible with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) and Multi-Account Containers. I recommend Cookie Manager. Refer to <a href="https://github.com/Willie169/combinedfox/wiki/3-Extensions#cookie-manager">Cookie Manager</a> for more information.</li>
+<li>You can view, delete, edit, import, and export cookies using an extension that is compatible with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) and Multi-Account Containers. I recommend Cookie Manager. Refer to Cookie Manager in [Extensions - Optional](https://github.com/Willie169/combinedfox/wiki/3-Extensions#optional) section for more information.</li>
 </ul>
 
 ### Fingerprint
