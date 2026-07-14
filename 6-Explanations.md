@@ -51,7 +51,7 @@ According to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/ar
 
 Refer to [W3C Group Note Mitigating Browser Fingerprinting in Web Specifications](https://www.w3.org/TR/fingerprinting-guidance) and [thorin's stuff by  Thorin Oakenpants](https://arkenfox.github.io/thorin) for more information.
 
-Fingerprint protection in Firefox:
+Fingerprinting protection in Firefox:
 - Known Fingerprinters: It is enabled by default for Enhanced Tracking Protection (ETP) Standard mode. The “Known Fingerprinters” protection feature works by blocking scripts listed in Disconnect’s fingerprinting list. This prevents companies specializing in fingerprinting from examining your device and obtaining details about their hardware, software or IP address. While this serves as an initial defense, it does not safeguard you against companies that are not included in the list. Additionally, we sometimes have to create exceptions for this list to ensure that websites continue to work as intended.
 - RFPTargets: The list of all targets can be viewed at [RFPTargets.inc](https://searchfox.org/firefox-main/source/toolkit/components/resistfingerprinting/RFPTargets.inc). They, as of the time writing this, are listed below, some with descriptions found in [Mozilla Support Firefox's protection against fingerprinting](https://support.mozilla.org/en-US/kb/firefox-protection-against-fingerprinting), [Mozilla Support Resist Fingerprinting](https://support.mozilla.org/en-US/kb/resist-fingerprinting), [arkenfox user.js](https://github.com/arkenfox/user.js/blob/master/user.js), and [Bugzilla](https://bugzilla.mozilla.org).
   - TouchEvents: The Radius, Rotation and Force attributes of Touch Events are set to 0.
@@ -141,7 +141,27 @@ Fingerprint protection in Firefox:
 - Site-specific RFPTarget overrides: You can use only a few RFPTargets for specific sites by setting `privacy.resistFingerprinting` to false and setting `privacy.fingerprintingProtection.granularOverrides` (if you use FPP) or `privacy.baselineFingerprintingProtection.granularOverrides` (if you use bFPP) to the sites and their site-specific RFPTargets you want. The value is a JSON list of objects where sites are `firstPartyDomain` entry and overrides are in `overrides` entry, e.g. `[ { "firstPartyDomain": "jeffersonscher.com" , "overrides": "+WindowOuterSize" },  { "firstPartyDomain": "reddit.com" , "overrides": "+JSDateTimeUTC" } ]`, according to [Mozilla Support Correct syntax for privacy.fingerprintingProtection.granularOverrides?](https://support.mozilla.org/en-US/questions/1446429).
 - Request English versions of web pages for enhanced privacy (`privacy.spoof_english`) (default `false`, arkenfox `false`, combinedfox `true`): When `privacy.resistFingerprinting = true`, a new option becomes available in General > Choose your preferred language for displaying pages > Choose > Request English versions of web pages for enhanced privacy, which changes three config settings: `intl.accept_languages = en-US, en`, `javascript.use_us_english_locale = true`, ` privacy.spoof_english = 2`. When `privacy.resistFingerprinting = false`, `javascript.use_us_english_locale` and `privacy.spoof_english` are not available in UI but can be set in `user.js` or <about:config>.
 - Letterboxing (`privacy.resistFingerprinting.letterboxing`) (default `false`, arkenfox `false`, combinedfox `true`): Dynamically resizes the inner window by applying margins in stepped ranges when `privacy.resistFingerprinting.letterboxing = true`. This is independent of RFP.
-- Extensions: Refer to [Fingerprint Protection Extensions](#fingerprint-protection-extensions) section.
+- Fingerprinting protection extensions: The built-in RFPTargets are more robust and performant, defeats naive scripts, and defeats some advanced scripts by standarding fingerprints of users to fewer buckets, according to [arkenfox issue 1775](https://github.com/arkenfox/user.js/issues/1775). Thus, use FPP, RFP, FPP+RFPTargets overrdies instead of extensions for this job. According to [arkenfox wiki 4.1 Extensions](https://github.com/arkenfox/user.js/wiki/4.1-Extensions),
+  > - Redundant with either
+  >   - RFP (resistfingeprinting) - see [this](https://github.com/arkenfox/user.js/wiki/3.3-Overrides-%5BTo-RFP-or-Not%5D#-summary)
+  >   - FPP (fingerprintingProtection) - enabled with ETP Strict (FF119) and subtly randomizes canvas (FF120)
+  > - Most extensions cannot protect what they claim:
+  >   - It's impossible (engine, OS, version)
+  >   - It's not a lie (the sites expect and use a valid value)
+  >   - It's dumb (randomizing is not very usable, and/or successfully spoofing is the same as setting that)
+  >   - It's equivalency
+  >   - It has too many methods (fonts: at least a dozen methods and counting)
+  >   - ... and more
+  > - Web Extensions lack APIs to properly protect metrics (without breaking basic functionality)
+  > - Web Extensions are detectable, and often uniquely fingerprintable, when they touch the DOM (and sometimes when they don't)
+  As a memorial, [CanvasBlocker](https://github.com/kkapsner/CanvasBlocker) extension was the best solution for fingerprinting protection without Tor Browser or Mullvad Browser before RFPTargets growed to cover enough metrics. Reasons of not using each CanvasBlocker option now are
+  - Canvas API, Audio API, DOMRect API, TextMetrics API, Navigator API, and Screen API: They are already covered by RFPTargets.
+  - History API: It doesn't help privacy, security, anonymity, etc., according to [arkenfox issue 808](https://github.com/arkenfox/user.js/issues/808).
+  - Window API: `window.opener` is already protected by Firefox according to [About rel=noopener by Mathias Bynens](https://mathiasbynens.github.io/rel-noopener). `window.name` is already protected by Firefox according to [PrivacyTests.org](https://privacytests.org).
+  - SVG API: Spoofing it breaks some sites and doesn't worth it.
+  - Block data URL pages (not used): CanvasBlocker settings page claims that
+    > Data URL pages cannot be protected against fingerprinting (see https://bugzilla.mozilla.org/show_bug.cgi?id=1475831). Blocking them prevents the real fingerprint to reach any server.
+    but [Bug 1475831](https://bugzilla.mozilla.org/show_bug.cgi?id=1475831) has actually been resolved.
 
 ### Trusted Recursive Resolver (TRR) / DNS-over-HTTPS (DoH) and Captive Portal detection
 

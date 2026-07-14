@@ -16,7 +16,7 @@ The following extensions or functionalities of extensions should not be used:
 - Cookie or supercookie-related ones that don't work well with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI), State Partitioning, and/or Multi-Account Containers, such as Cookie AutoDelete: I recommend using Cookie Manager instead. Refer to [Cookie Manager](#cookie-manager) and [Cookies and Supercookies](#cookies-and-supercookies) section for more information.
 - uMatrix: It is no longer maintained and redundant with uBlock Origin and Header Editor. Refer to [uBlock Origin](#ublock-origin) and [Header Editor](#header-editor) for more information.
 - Ghostery – Privacy Ad Blocker, Disconnect, AdGuard AdBlocker, and other advertising, trackers, and/or pop-ups blockers: They are redundant with Enhanced Tracking Protection (ETP) Strict mode and uBlock Origin.
-- Fingerprint protection ones except CanvasBlocker: They may be fingerprinted and may break sites and functionalites, but most of them can't protect what they're trying to protect. Also, using more than one methods to protect one metric can cause significant performance issue. Refer to [Fingerprint Protection Extensions](#fingerprint-protection-extensions) for more information.
+- Fingerprinting protection ones: Refer to [Fingerprint](#fingerprint) section for why.
 - LocalCDN, Decentraleyes, and other Content Delivery Network (CDN) emulation ones: They may break some sites and may be fingerprinted [according to cypherpunks, a Tor Project developer](https://gitlab.torproject.org/tpo/applications/tor-browser/-/work_items/22089#note_2639594).
 
 Refer to [Extension-Security-Basics by Wladimir Palant](https://palant.info/categories/extension-security-basics) for more information.
@@ -31,39 +31,6 @@ uBlock Origin is a must.
 <tr><th>Name</th><th>Source Code</th><th>Desktop</th><th>Android</th><th>My Settings and Remarks</th><th>Self Description</th></tr>
 <tr><td>uBlock Origin</td><td><a href="https://github.com/gorhill/uBlock">GitHub</a></td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin">Desktop</a></td><td><a href="https://addons.mozilla.org/en-US/android/addon/ublock-origin">Android</a></td><td>My settings is <a href="my-ublock-backup.txt">my-ublock-backup.txt</a>, which uses <a href="https://github.com/gorhill/uBlock/wiki/Dynamic-filtering:-Benefits-of-blocking-3rd-party-iframe-tags">dynamic filtering of third-party iframe tags</a> enhanced easy mode to avoid site breaking, <a href="https://gitlab.com/celenityy/BadBlock/-/raw/pages/hardened/block-page-visibility.txt">Block Page Visibility</a> to allow background audio/vedio playback, [combinedfox filters - social media](https://raw.githubusercontent.com/wiki/Willie169/combinedfox/filterlists/social-media.txt), and more. A lot of lists including some large and complex lists are used in it, which may slow down site loading for devices with limited resources. Try to disable some lists if you encounter performance issue. For people with higher threat model, consider [higher blocking mode of uBlock Origin](https://github.com/gorhill/uBlock/wiki/Blocking-mode) but expect some site breakings. Refer to <a href="https://github.com/gorhill/uBlock/wiki">uBlock Origin wiki</a> for more information.</td><td>Finally, an efficient wide-spectrum content blocker. Easy on CPU and memory.</td></tr>
 </table>
-
-### Fingerprint Protection Extensions
-
-CanvasBlocker extension can be used to spoof more metrics than built-in Fingerprinting Protection (FPP).
-
-<table>
-<tr><th>Name</th><th>Source Code</th><th>Desktop</th><th>Android</th><th>My Settings and Remarks</th><th>Self Description</th></tr>
-<tr><td>CanvasBlocker</td><td><a href="https://github.com/kkapsner/CanvasBlocker">GitHub</a></td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/canvasblocker">Desktop</a></td><td><a href="https://addons.mozilla.org/en-US/android/addon/canvasblocker">Android</a></td><td><a href="CanvasBlocker-settings.json">CanvasBlocker-settings.json</a> is my settings. To apply it, go to <a href="https://github.com/Willie169/combinedfox/raw/refs/heads/main/CanvasBlocker-settings.json">https://github.com/Willie169/combinedfox/raw/refs/heads/main/CanvasBlocker-settings.json</a> to download the file, go to options page by clicking the hyperlink in the welcome page or clicking Preferences of the extension, click Load in CanvasBlocker settings export, and select the file.</td><td>Alters some JS APIs to prevent fingerprinting.</td></tr>
-</table>
-
-Reasons of using and not using each CanvasBlocker option in my settings:
-- Canvas API except WebGL (not used): It is already covered by CanvasRandomization and EfficientCanvasRandomization of fingerprintingProtection (FPP).
-- WebGL in Canvas API (used):
-  > webgl, like canvas, is the intersection of a lot of entropy (math, gpu, anything fonts, anything css eg colors, etc) along with other entropy such as your graphics card info, parameters and values.
-  according to [arkenfox issue 1657](https://github.com/arkenfox/user.js/issues/1657) and [1804](https://github.com/arkenfox/user.js/issues/1804), and that WebGL is enabled by default and not disabled by default in arkenfox (pref 4520) and combinedfox.
-- Audio API (used): It is fingerprintable according to [Princeton Web Census](https://webtransparency.cs.princeton.edu/webcensus/#audio-fp). Do not use if you're using resistfingeprinting (RFP) since <q>The Audio Context latency is fixed, and the number of maximum channels is reported as 2.</q> in it, which makes audio metrics equivalent to your machine architecture, which can't be spoofed with JavaScript enabled, and thus spoofing audio API can actually move you to a smaller bucket, according to [arkenfox issue 1701](https://github.com/arkenfox/user.js/issues/1701).
-- History API (not used): It doesn't help privacy, security, anonymity, etc. and is remove from arkenfox, according to [arkenfox issue 808](https://github.com/arkenfox/user.js/issues/808).
-- Window API (not used): `window.opener` is already protected by Firefox according to [About rel=noopener by Mathias Bynens](https://mathiasbynens.github.io/rel-noopener). `window.name` is already protected by Firefox according to [PrivacyTests.org](https://privacytests.org).
-- DOMRect API and TextMetrics API (not used): They are already covered by FontVisibilityLangPack of fingerprintingProtectiong (FPP).
-- SVG API (not used): Spoofing it breaks some sites.
-- Navigator API (not used): It is already covered by NavigatorHWConcurrencyTiered of fingerprintingProtectiong (FPP).
-- Screen API (not used): It is already covered by ScreenAvailToResolution of fingerprintingProtectiong (FPP).
-- Block data URL pages (not used): CanvasBlocker settings page claims that
-  > Data URL pages cannot be protected against fingerprinting (see https://bugzilla.mozilla.org/show_bug.cgi?id=1475831). Blocking them prevents the real fingerprint to reach any server.
-  but [Bug 1475831](https://bugzilla.mozilla.org/show_bug.cgi?id=1475831) has actually been resolved.
-
-The built-in fingerprintingProtectiong (FPP) is more robust and performant and defeats naive scripts, according to [arkenfox issue 1775](https://github.com/arkenfox/user.js/issues/1775). resistfingeprinting (RFP) is more powerful by standarding fingerprints of its users to fewer buckets with the cost of breaking some sites. Thus, we should not use extensions to handle those covered in them when using them. Refer to [Fingerprint](#fingerprint) section for more information.
-
-This is also consistent with arkenfox's recommendation before FPP is used, at which it recommends using CanvasBlocker and
-
-> Randomize canvas and audio, maybe webgl if you use that: the rest is not needed
-
-according to [arkenfox wiki 4.1 Extensions at commit a13507d59fcdda5494684b601c333a2467403417](https://github.com/arkenfox/user.js/wiki/4.1-Extensions/a13507d59fcdda5494684b601c333a2467403417).
 
 ### Optional
 
