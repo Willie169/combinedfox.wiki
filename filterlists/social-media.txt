@@ -81,9 +81,6 @@ reddit.com##[bundlename="desktop_rpl_nsfw_blocking_modal"]:remove()
 reddit.com##.prompt
 reddit.com##.bg-scrim
 reddit.com##.overlay
-! Reddit - Remove blur, backdrop...
-reddit.com##.blurred:style(filter: unset !important; background: unset !important; pointer-events: unset !important; display: unset !important;)
-reddit.com##.outer:style(height: unset !important;)
 ! }
 
 ! fix 点击查看全文 can't be clicked due to cosmetic filter in AdGuard – Mobile App Banners but still block 是否在知乎 App 内阅读全文 and its overlay
