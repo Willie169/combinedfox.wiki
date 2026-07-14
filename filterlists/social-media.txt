@@ -59,9 +59,3 @@ reddit.com##.overlay
 reddit.com##.blurred:style(filter: unset !important; background: unset !important; pointer-events: unset !important; display: unset !important;)
 reddit.com##.outer:style(height: unset !important;)
 ! }
-
-! fix 点击查看全文 can't be clicked due to cosmetic filter in AdGuard – Mobile App Banners but still block 是否在知乎 App 内阅读全文 and its overlay
-! Recommend using https://greasyfork.org/en/scripts/374752-zhihu-mobile
-zhihu.com#@#.MobileModal-wrapper:style(display: none !important;)
-zhihu.com##.MobileModal-content--plain.MobileModal-content
-zhihu.com##.MobileModal-backdrop
