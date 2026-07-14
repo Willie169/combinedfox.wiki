@@ -107,7 +107,7 @@
 - <https://palant.info/categories/extension-security-basics>
 - <https://privacytests.org>
 - <https://regex101.com/r/vHEc61/1>
-- <https://searchfox.org/firefox-main/source/toolkit/components/resistfingerprinting/RFPTargets.inc>
+- <https://searchfox.org/firefox-main/source/toolkit/components/resistfingerprinting>
 - <https://serpapi.com/blog/google-search-parameters>
 - <https://sourceforge.net/projects/mobidevtools>
 - <https://support.mozilla.org/en-US/kb/captive-portal>
