@@ -17,7 +17,7 @@ The following extensions or functionalities of extensions should not be used:
 - uMatrix: It is no longer maintained and redundant with uBlock Origin and Header Editor. Refer to [uBlock Origin](#ublock-origin) and [Header Editor](#header-editor) for more information.
 - Ghostery – Privacy Ad Blocker, Disconnect, AdGuard AdBlocker, and other advertising, trackers, and/or pop-ups blockers: They are redundant with Enhanced Tracking Protection (ETP) Strict mode and uBlock Origin.
 - Fingerprint protection ones except CanvasBlocker: They may be fingerprinted and may break sites and functionalites, but most of them can't protect what they're trying to protect. Also, using more than one methods to protect one metric can cause significant performance issue. Refer to [Fingerprint Protection Extensions](#fingerprint-protection-extensions) for more information.
-- LocalCDN, Decentraleyes, and other CDN emulation ones: They may break some sites and may be fingerprinted [according to cypherpunks, a Tor Project developer](https://gitlab.torproject.org/tpo/applications/tor-browser/-/work_items/22089#note_2639594).
+- LocalCDN, Decentraleyes, and other Content Delivery Network (CDN) emulation ones: They may break some sites and may be fingerprinted [according to cypherpunks, a Tor Project developer](https://gitlab.torproject.org/tpo/applications/tor-browser/-/work_items/22089#note_2639594).
 
 Refer to [Extension-Security-Basics by Wladimir Palant](https://palant.info/categories/extension-security-basics) for more information.
 
