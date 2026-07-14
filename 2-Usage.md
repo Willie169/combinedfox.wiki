@@ -1,6 +1,6 @@
 ### Introduction
 
-It is highly recommended to read [combinedfox wiki](https://github.com/Willie169/combinedfox/wiki) and [arkenfox wiki](https://github.com/arkenfox/user.js/wiki) and recommended to read all files listed in [content of combinedfox user.js](#content-of-combinedfox-userjs) before using combinedfox `user.js`.
+It is highly recommended to read [combinedfox wiki](https://github.com/Willie169/combinedfox/wiki) and [arkenfox wiki](https://github.com/arkenfox/user.js/wiki) and recommended to read all files listed in [contents of combinedfox user.js](https://github.com/Willie169/combinedfox/wiki/1-Basics#contents-of-combinedfox-userjs) before using combinedfox `user.js`.
 
 To apply combinedfox `user.js`, you can either use a new profile, which can be created in the Profiles entry or the entry whose name is current profile name of Firefox application menu at the top right, or an existing profile.
 
@@ -74,7 +74,7 @@ Currently there is no automation script equivalent to `overrides-updater.sh`, so
 
 #### What to Override
 
-It is recommended to read the files listed in [Content of combinedfox user.js](#content-of-combinedfox-userjs) and reverse changes you don't want in your overrides file and read
+It is recommended to read the files listed in [contents of combinedfox user.js](https://github.com/Willie169/combinedfox/wiki/1-Basics#contents-of-combinedfox-userjs) and reverse changes you don't want in your overrides file and read
 - [Explanations](https://github.com/Willie169/combinedfox/wiki/Explanations)
 - [arkenfox wiki 3.2 Overrides [Common]](https://github.com/arkenfox/user.js/wiki/3.2-Overrides-%5BCommon%5D)
 - [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/arkenfox/user.js/wiki/3.3-Overrides-%5BTo-RFP-or-Not%5D)
