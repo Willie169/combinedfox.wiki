@@ -18,8 +18,7 @@ The following extensions or functionalities of extensions should not be used:
 - Ghostery – Privacy Ad Blocker, Disconnect, AdGuard AdBlocker, and other advertising, trackers, and/or pop-ups blockers: They are redundant with Enhanced Tracking Protection (ETP) Strict mode and uBlock Origin.
 - Fingerprinting protection ones: Refer to [Fingerprint](#fingerprint) section for why.
 - LocalCDN, Decentraleyes, and other Content Delivery Network (CDN) emulation ones: They may break some sites and may be fingerprinted [according to cypherpunks, a Tor Project developer](https://gitlab.torproject.org/tpo/applications/tor-browser/-/work_items/22089#note_2639594).
-
-Refer to [Extension-Security-Basics by Wladimir Palant](https://palant.info/categories/extension-security-basics) for more information.
+- Ones with security risk. Refer to [Extension-Security-Basics by Wladimir Palant](https://palant.info/categories/extension-security-basics) for more information.
 
 Regarding Content-Security-Policy (CSP) headers confliction among extensions that you may see from some sources, the bug has been resolved. Refer to [Bug 1462989](https://bugzilla.mozilla.org/show_bug.cgi?id=1462989), [Bug 1477696](https://bugzilla.mozilla.org/show_bug.cgi?id=1477696), and [CanvasBlocker issue 214](https://github.com/kkapsner/CanvasBlocker/issues/214) for more information.
 
