@@ -53,11 +53,11 @@ Refer to [W3C Group Note Mitigating Browser Fingerprinting in Web Specifications
 
 Fingerprint protection in Firefox:
 - Known Fingerprinters: It is enabled by default for Enhanced Tracking Protection (ETP) Standard mode. The “Known Fingerprinters” protection feature works by blocking scripts listed in Disconnect’s fingerprinting list. This prevents companies specializing in fingerprinting from examining your device and obtaining details about their hardware, software or IP address. While this serves as an initial defense, it does not safeguard you against companies that are not included in the list. Additionally, we sometimes have to create exceptions for this list to ensure that websites continue to work as intended.
-- RFPTargets: The list of all targets can be viewed at [RFPTargets.inc](https://searchfox.org/firefox-main/source/toolkit/components/resistfingerprinting/RFPTargets.inc). They, as of the time writing this, are listed below, some with descriptions found in [Mozilla Support Firefox's protection against fingerprinting](https://support.mozilla.org/en-US/kb/firefox-protection-against-fingerprinting) and [Mozilla Support Resist Fingerprinting](https://support.mozilla.org/en-US/kb/resist-fingerprinting).
+- RFPTargets: The list of all targets can be viewed at [RFPTargets.inc](https://searchfox.org/firefox-main/source/toolkit/components/resistfingerprinting/RFPTargets.inc). They, as of the time writing this, are listed below, some with descriptions found in [Mozilla Support Firefox's protection against fingerprinting](https://support.mozilla.org/en-US/kb/firefox-protection-against-fingerprinting), [Mozilla Support Resist Fingerprinting](https://support.mozilla.org/en-US/kb/resist-fingerprinting), [arkenfox user.js](https://github.com/arkenfox/user.js/blob/master/user.js), and [Bugzilla](https://bugzilla.mozilla.org).
   - TouchEvents: The Radius, Rotation and Force attributes of Touch Events are set to 0.
   - PointerEvents: Several Pointer Event attributes, such as Tilt and Pressure, are set to constant values.
-  - KeyboardEvents: The key codes for Keyboard Events are modified to avoid leaking the keyboard layout.
-  - ScreenOrientation: The screen orientation is set to Landscape, as the screen angle is set to 0. OrientationChanged events are suppressed.
+  - KeyboardEvents: The key codes for Keyboard Events are modified to avoid leaking the keyboard layout. Spoofing mimics the content language of the document. Currently it only supports en-US. Modifier events suppressed are SHIFT and both ALT keys. Chrome is not affected.
+  - ScreenOrientation: Spoof screen orientation based on spoofed screen size and platform.
   - SpeechSynthesis: The WebSpeech API does not report any available voices.
   - CSSPrefersColorScheme: CSS will report the preferred color scheme as Light.
   - CSSPrefersReducedMotion: CSS will report preferred reduced motion as False.
@@ -70,19 +70,18 @@ Fingerprint protection in Firefox:
   - NavigatorAppVersion, NavigatorBuildID, NavigatorHWConcurrency, NavigatorOscpu, NavigatorPlatform, NavigatorUserAgent: Several properties of the navigator object are fixed, including the hardware concurrency value, application version and build ID. The User Agent version is reported to be the major version (for example, 119.0 instead of 119.1).
   - PdfjsSpoof: If the user disables PDFJS via a pref, we do not expose that to the web.
   - StreamVideoFacingMode: The Video Facing Mode is a fixed value.
-  - JSDateTimeUTC: The timezone is reported as UTC or Icelandic.
-  - JSMathFdlibm: Math operations in JavaScript may report slightly different values than regular.
+  - JSDateTimeUTC: The timezone is reported as Atlantic/Reykjavik.
+  - JSMathFdlibm: Use Fdlibm's sin, cos and tan in JSMath.
   - Gamepad: No gamepads are ever reported as present.
-  - HttpUserAgent
+  - HttpUserAgent: Spoof HTTP User-Agent Header as Windows 10 or Android 10 until FF136 then matches JS spoof.
   - WindowOuterSize: The Outer Window dimensions are reported to be the same as the inner window dimensions.
   - WindowScreenXY: The window.screenX and screenY properties, as well as mozInnerScreenX and mozInnerScreenY, and event screen coordinates are always reported as 0,0.
   - WindowInnerScreenXY
   - ScreenPixelDepth: The Screen Pixel Depth is reported as 24.
-  - ScreenRect
-  - ScreenAvailRect: The screen top, left, width and height, and screen available top, left, width and height are all reported the same as the window inner dimensions.
+  - ScreenRect, ScreenAvailRect: The screen top, left, width and height, and screen available top, left, width and height are all reported the same as the window inner dimensions.
   - VideoElementMozFrames
   - VideoElementMozFrameDelay
-  - VideoElementPlaybackQuality
+  - VideoElementPlaybackQuality: Spoof media statistics.
   - ReduceTimerPrecision: The precision of all reported timestamps, timers and clocks are reduced to 16.67ms (to match 60fps).
   - WidgetEvents
   - MediaDevices: Without granting any permission, only one camera and microphone are reported as media devices. Certain device errors may be reported as “not allowed” instead of “not found”. Device Change events are not reported. Video and Audio Streams Labels are fixed to “Internal Camera” or “Internal Microphone”.
@@ -90,7 +89,7 @@ Fingerprint protection in Firefox:
   - AudioSampleRate: The preferred sample rate for Audio is reported as 44100, and the sample rate is reported as 48000.
   - NetworkConnection: The Network Connection type is reported as “Unknown”.
   - WindowDevicePixelRatio: The device pixel ratio is reported as 2.0.
-  - MouseEventScreenPoint
+  - MouseEventScreenPoint: Reduce screen co-ordinate fingerprinting in Touch API.
   - FontVisibilityBaseSystem: The only fonts available to be used by websites are those pre-installed in the Operating System. This also excludes fonts in language packs.
   - FontVisibilityLangPack: Locally installed fonts (specifically, fonts that are not in the list of standard fonts shipped by your operating system) will not be used to render text on a page.
   - DeviceSensors: All Device Sensors are disabled.
@@ -98,36 +97,32 @@ Fingerprint protection in Firefox:
   - RoundWindowSize
   - UseStandinsForNativeColors
   - AudioContext: The Audio Context latency is fixed, and the number of maximum channels is reported as 2.
-  - MediaError
+  - MediaError: Limit MediaError.message to a whitelist.
   - DOMStyleOsxFontSmoothing: On macOS, the OS Font Smoothing preference is not respected.
   - CSSDeviceSize
-  - CSSColorInfo
-  - CSSResolution: The CSS Resolution is reported as the zoom level, instead of taking into account the true device pixel ratio.
+  - CSSColorInfo: Return "srgb" with color-gamut.
+  - CSSResolution: Make spoofed devicePixelRatio and CSS media queries match.
   - CSSPrefersReducedTransparency
-  - CSSInvertedColors
+  - CSSInvertedColors: Return "none" with inverted-colors.
   - CSSVideoDynamicRange
   - CSSPointerCapabilities: The pointer capabilities are reported to be Coarse (Android) or Fine & Hover (Desktop).
   - WebGLRenderCapability
-  - WebGLRenderInfo
-  - SiteSpecificZoom
+  - WebGLRenderInfo: Spoof WebGL debug renderer info.
+  - SiteSpecificZoom: Disable site specific zoom.
   - FontVisibilityRestrictGenerics
-  - WebVTT
+  - WebVTT: Load all subtitles in WebVTT (Video Text Tracks).
   - WebGPULimits
   - WebGPUIsFallbackAdapter
-  - WebGPUSubgroupSizes
-  - JSLocalePrompt
+  - WebGPUSubgroupSizes: Return 128 for WebGPU subgroupMaxSize.
+  - JSLocalePrompt: Warn when language prefs are not set to "en*".
   - ScreenAvailToResolution: The Available Screen Resolution (your Screen Resolution subtracting any dock or taskbar) is reported as your Screen Resolution.
   - UseHardcodedFontSubstitutes
-  - DiskStorageLimit
-  - WebCodecs
+  - DiskStorageLimit: Return 10GiB for storage estimate until persistent-storage granted.
+  - WebCodecs: Disable WebCodecs API.
   - MaxTouchPoints: The Max Touch Pointers for Pointer Events is set to 0.
   - MaxTouchPointsCollapse: The number of simultaneous touches your hardware supports is reported as either 0, 1, and for all other values, 5.
   - NavigatorHWConcurrencyTiered: The number of processor cores is reported as either 4 (if you have 4 or fewer cores) or 8 (if you have more than 4 cores).
-  - WebGLRandomization
-  - WebGLVendorSanitize
-  - WebGLVendorConstant
-  - WebGLVendorRandomize
-  - WebGLRendererConstant
+  - WebGLRandomization, WebGLVendorSanitize, WebGLVendorConstant, WebGLVendorRandomize, WebGLRendererConstant: Enable some fingerprinting resistance for WebGL.
   - IMEStyle
 - baselineFingerprintingProtection (bFPP) (`privacy.baselineFingerprintingProtection`): It is enabled by default for Enhanced Tracking Protection (ETP) Standard mode. The list of all targets in bFPP can be viewed at [RFPTargetsDefaultBaseline.inc](https://searchfox.org/firefox-main/source/toolkit/components/resistfingerprinting/RFPTargetsDefaultBaseline.inc). They, as of the time writing this, are listed below.
   - EfficientCanvasRandomization
@@ -400,6 +395,8 @@ Security / browser features:
 - Test Browser Referrer Headers: <https://www.darklaunch.com/tools/test-referer>
 - About rel=noopener: <https://mathiasbynens.github.io/rel-noopener>
 - DRM Stream Test: <https://bitmovin.com/demos/drm>
+- Ping Spotter: <https://armin.dev/apps/ping-spotter>
+- Popup Killer: <https://www.kephyr.com/popupkillertest/index.html>
 
 Leaks:
 - CSS History Leak: <https://earthlng.github.io/testpages/visited_links.html>
@@ -411,12 +408,6 @@ Leaks:
 - XSinator XS-Leak Browser Test Suite: <https://xsinator.com/testing.html>
 - Tor: <https://check.torproject.org>
 - BrowserLeaks: <https://www.browserleaks.com>
-
-Permissions / events:
-- DOM Event Viewers: <https://domeventviewer.com>
-- Permissions: <https://permission.site>
-- Ping Spotter: <https://armin.dev/apps/ping-spotter>
-- Popup Killer: <https://www.kephyr.com/popupkillertest/index.html>
 
 Fingerprint all-in-one:
 - TorZillaPrint: <https://arkenfox.github.io/TZP/tzp.html>
@@ -436,5 +427,7 @@ Fingerprint multiple pages:
 
 Fingerprint specific:
 - Media query fingerprint: <https://arthuredelstein.github.io/tordemos/media-query-fingerprint.html>
+- DOM Event Viewers: <https://domeventviewer.com>
+- Permissions: <https://permission.site>
 
 Next: [7. References](https://github.com/Willie169/combinedfox/wiki/7-References)
