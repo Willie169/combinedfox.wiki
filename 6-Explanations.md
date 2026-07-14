@@ -154,12 +154,12 @@ Fingerprinting protection in Firefox:
   >   - ... and more
   > - Web Extensions lack APIs to properly protect metrics (without breaking basic functionality)
   > - Web Extensions are detectable, and often uniquely fingerprintable, when they touch the DOM (and sometimes when they don't)
-  As a memorial, [CanvasBlocker](https://github.com/kkapsner/CanvasBlocker) extension was the best solution for fingerprinting protection without Tor Browser or Mullvad Browser before RFPTargets growed to cover enough metrics. Reasons of not using each CanvasBlocker option now are
-  - Canvas API, Audio API, DOMRect API, TextMetrics API, Navigator API, and Screen API: They are already covered by RFPTargets.
+  As a memorial, [CanvasBlocker](https://github.com/kkapsner/CanvasBlocker) extension was the best solution for fingerprinting protection without Tor Browser or Mullvad Browser before RFPTargets growed to cover enough metrics. Reasons of not using each CanvasBlocker option now are listed below. Some are according to arkenfox user.js wiki before CanvasBlocker is removed from its recommendation, e.g. [arkenfox wiki 4.1 Extensions at commit a13507d59fcdda5494684b601c333a2467403417](https://github.com/arkenfox/user.js/wiki/4.1-Extensions/a13507d59fcdda5494684b601c333a2467403417).
+  - Canvas API, Audio API, DOMRect API, TextMetrics API, Navigator API, and Screen API: They are covered by RFPTargets or not worth it.
   - History API: It doesn't help privacy, security, anonymity, etc., according to [arkenfox issue 808](https://github.com/arkenfox/user.js/issues/808).
   - Window API: `window.opener` is already protected by Firefox according to [About rel=noopener by Mathias Bynens](https://mathiasbynens.github.io/rel-noopener). `window.name` is already protected by Firefox according to [PrivacyTests.org](https://privacytests.org).
   - SVG API: Spoofing it breaks some sites and doesn't worth it.
-  - Block data URL pages (not used): CanvasBlocker settings page claims that
+  - Block data URL pages: CanvasBlocker settings page claims that
     > Data URL pages cannot be protected against fingerprinting (see https://bugzilla.mozilla.org/show_bug.cgi?id=1475831). Blocking them prevents the real fingerprint to reach any server.
     but [Bug 1475831](https://bugzilla.mozilla.org/show_bug.cgi?id=1475831) has actually been resolved.
 
