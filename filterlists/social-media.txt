@@ -19,7 +19,7 @@ reddit.com##.XPromoPopupRpl
 reddit.com##xpromo-new-app-selector
 reddit.com##.bottom-bar, .XPromoBottomBar
 reddit.com##.useApp,.TopNav__promoButton
-reddit.com##body:style(pointer-events:auto!important;)
+! reddit.com##body:style(pointer-events:auto!important;)
 
 ! uBO Annoyances has also this:
 ! https://github.com/uBlockOrigin/uAssets/issues/6826
@@ -38,39 +38,9 @@ reddit.com##+js(aeld, touchmove)
 reddit.com##.XPromoPopupRplNew
 
 ! 2023-09-10 14:07:31 CEST
-! www.reddit.com##body[style*="pointer-events"]:style(pointer-events:auto!important;)
+reddit.com##body[style*="pointer-events"]:style(pointer-events:auto!important;)
 reddit.com##body[style*="overflow"]:style(overflow:auto!important;)
 ! }
-! }
-
-! https://www.reddit.com/r/uBlockOrigin/wiki/solutions/twitter
-! {
-! Login dialog
-! https://www.reddit.com/r/uBlockOrigin/comments/sew1rn/comment/hv99m7j
-twitter.com,x.com##div#layers div[data-testid="sheetDialog"]:upward(div[role="group"][tabindex="0"])
-twitter.com,x.com##html:style(overflow: auto !important;)
-
-! App suggestion overlay
-twitter.com,x.com###layers>div:last-of-type:has-text(Switch to the app)
-! }
-
-! https://www.reddit.com/r/uBlockOrigin/wiki/solutions/youtube
-! Consent dialog
-! {
-! YT consent
-youtube.com##+js(set, ytInitialData.topbar.desktopTopbarRenderer.interstitial.consentBumpRenderer.forceConsent, false)
-youtube.com##+js(json-prune, [].response.topbar.desktopTopbarRenderer.interstitial.consentBumpRenderer)
-youtube.com##+js(json-prune, topbar.desktopTopbarRenderer.interstitial.consentBumpRenderer)
-
-! 2021-12-01: When specific videos redirect persistently to consent page try this filter (discussion: https://redd.it/r3ec5x ):
-youtube.com##+js(set, ytInitialData.onResponseReceivedEndpoints, undefined)
-
-! 2021-12-14 YT consent v2 https://github.com/uBlockOrigin/uAssets/issues/7636#issuecomment-992858673
-youtube.com##+js(set, ytInitialData.topbar.desktopTopbarRenderer.interstitial.consentBumpV2Renderer, undefined)
-youtube.com##+js(json-prune, [].response.overlay.consentBumpV2Renderer topbar.desktopTopbarRenderer.interstitial.consentBumpV2Renderer overlay.consentBumpV2Renderer response.overlay.consentBumpV2Renderer)
-
-! 2022-10-16 when navigating directly to #shorts
-youtube.com##+js(set, ytInitialData.desktopTopbar.desktopTopbarRenderer.interstitial.consentBumpV2Renderer, undefined)
 ! }
 
 ! https://www.reddit.com/r/uBlockOrigin/comments/1dzrnq3/comment/lcjd4x1
@@ -85,10 +55,10 @@ reddit.com##[bundlename="desktop_rpl_nsfw_blocking_modal"]:remove()
 reddit.com##.prompt
 reddit.com##.bg-scrim
 reddit.com##.overlay
+! Reddit - Remove blur, backdrop...
+reddit.com##.blurred:style(filter: unset !important; background: unset !important; pointer-events: unset !important; display: unset !important;)
+reddit.com##.outer:style(height: unset !important;)
 ! }
-
-! Hide Reddit AI Review
-! reddit.com##.relative.xs\:rounded-4.hover\:bg-neutral-background-hover.search-answers-preview-section
 
 ! fix 点击查看全文 can't be clicked due to cosmetic filter in AdGuard – Mobile App Banners but still block 是否在知乎 App 内阅读全文 and its overlay
 zhihu.com#@#.MobileModal-wrapper:style(display: none !important;)
