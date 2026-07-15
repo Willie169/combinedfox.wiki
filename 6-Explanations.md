@@ -17,7 +17,7 @@ Disabling Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) w
 <ul>
 <li>Do not use cookier or supercookie-related extensions or functionalities of extensions that don't work well with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) and/or Multi-Account Containers, such as Cookie AutoDelete.</li>
 <li>Due to <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1767271">Bug 1767271</a>, adding a site to cookie-clearing exception will also disable it from Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI). Thus, do not add any cookie-clearing exception for untrusted sites. If you want some cookies to be preserved just disable cookie clearing. This will have little direct impact on your privacy when using Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI).</li>
-<li>You can view, delete, edit, import, and export cookies using an extension that is compatible with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) and Multi-Account Containers. I recommend Cookie Manager. Refer to Cookie Manager in [Extensions - Optional](https://github.com/Willie169/combinedfox/wiki/3-Extensions#optional) section for more information.</li>
+<li>You can view, delete, edit, import, and export cookies using an extension that is compatible with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) and Multi-Account Containers. I recommend Cookie Manager. Refer to Cookie Manager in <a href="https://github.com/Willie169/combinedfox/wiki/3-Extensions#optional">Extensions - Optional</a> section for more information.</li>
 </ul>
 
 ### Fingerprint
@@ -142,6 +142,7 @@ Fingerprinting protection in Firefox:
 - Request English versions of web pages for enhanced privacy (`privacy.spoof_english`) (default `false`, arkenfox `false`, combinedfox `true`): When `privacy.resistFingerprinting = true`, a new option becomes available in General > Choose your preferred language for displaying pages > Choose > Request English versions of web pages for enhanced privacy, which changes three config settings: `intl.accept_languages = en-US, en`, `javascript.use_us_english_locale = true`, ` privacy.spoof_english = 2`. When `privacy.resistFingerprinting = false`, `javascript.use_us_english_locale` and `privacy.spoof_english` are not available in UI but can be set in `user.js` or `about:config`.
 - Letterboxing (`privacy.resistFingerprinting.letterboxing`) (default `false`, arkenfox `false`, combinedfox `true`): Dynamically resizes the inner window by applying margins in stepped ranges when `privacy.resistFingerprinting.letterboxing = true`. This is independent of RFP.
 - Fingerprinting protection extensions: The built-in RFPTargets are more robust and performant, defeats naive scripts, and defeats some advanced scripts by standarding fingerprints of users to fewer buckets, according to [arkenfox issue 1775](https://github.com/arkenfox/user.js/issues/1775). Thus, use FPP, RFP, FPP+RFPTargets overrdies instead of extensions for this job. According to [arkenfox wiki 4.1 Extensions](https://github.com/arkenfox/user.js/wiki/4.1-Extensions),
+
   > - Redundant with either
   >   - RFP (resistfingeprinting) - see [this](https://github.com/arkenfox/user.js/wiki/3.3-Overrides-%5BTo-RFP-or-Not%5D#-summary)
   >   - FPP (fingerprintingProtection) - enabled with ETP Strict (FF119) and subtly randomizes canvas (FF120)
@@ -154,6 +155,7 @@ Fingerprinting protection in Firefox:
   >   - ... and more
   > - Web Extensions lack APIs to properly protect metrics (without breaking basic functionality)
   > - Web Extensions are detectable, and often uniquely fingerprintable, when they touch the DOM (and sometimes when they don't)
+
   As a memorial, [CanvasBlocker](https://github.com/kkapsner/CanvasBlocker) extension was the best solution for fingerprinting protection without Tor Browser or Mullvad Browser before RFPTargets growed to cover enough metrics. Reasons of not using each CanvasBlocker option now are listed below. Some are according to arkenfox user.js wiki before CanvasBlocker is removed from its recommendation, e.g. [arkenfox wiki 4.1 Extensions at commit a13507d59fcdda5494684b601c333a2467403417](https://github.com/arkenfox/user.js/wiki/4.1-Extensions/a13507d59fcdda5494684b601c333a2467403417).
   - Canvas API, Audio API, DOMRect API, TextMetrics API, Navigator API, and Screen API: They are covered by RFPTargets or not worth it.
   - History API: It doesn't help privacy, security, anonymity, etc., according to [arkenfox issue 808](https://github.com/arkenfox/user.js/issues/808).
