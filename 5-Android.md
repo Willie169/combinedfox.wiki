@@ -21,7 +21,7 @@ Since Firefox Multi-Account Containers (MAC) doesn't support Android due to <a h
 
 ### Fennec F-Droid
 
-<blockquote>Fennec F-Droid browser is based on the latest Mozilla Firefox release. It has proprietary bits and telemetry removed, but still connects to various Mozilla services that can track users.</blockquote>
+> Fennec F-Droid browser is based on the latest Mozilla Firefox release. It has proprietary bits and telemetry removed, but still connects to various Mozilla services that can track users.
 
 Refer to [Fennec F-Droid on F-Droid](https://f-droid.org/packages/org.mozilla.fennec_fdroid), [its build metadata](https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/org.mozilla.fennec_fdroid.yml), and [repo of scripts and patches for the F-Droid flavor of Mozilla Fennec](https://gitlab.com/relan/fennecbuild) for more information.
 

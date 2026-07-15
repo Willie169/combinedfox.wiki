@@ -156,13 +156,15 @@ Fingerprinting protection in Firefox:
   > - Web Extensions lack APIs to properly protect metrics (without breaking basic functionality)
   > - Web Extensions are detectable, and often uniquely fingerprintable, when they touch the DOM (and sometimes when they don't)
 
-  As a memorial, [CanvasBlocker](https://github.com/kkapsner/CanvasBlocker) extension was the best solution for fingerprinting protection without Tor Browser or Mullvad Browser before RFPTargets growed to cover enough metrics. Reasons of not using each CanvasBlocker option now are listed below. Some are according to arkenfox user.js wiki before CanvasBlocker is removed from its recommendation, e.g. [arkenfox wiki 4.1 Extensions at commit a13507d59fcdda5494684b601c333a2467403417](https://github.com/arkenfox/user.js/wiki/4.1-Extensions/a13507d59fcdda5494684b601c333a2467403417).
+  As a memorial, [CanvasBlocker](https://github.com/kkapsner/CanvasBlocker) extension was the best solution for fingerprinting protection without Tor Browser or Mullvad Browser before RFPTargets growed to cover enough metrics. Reasons of not using each CanvasBlocker option now are listed below. Some are according to arkenfox user.js wiki before CanvasBlocker is removed from its recommendation, e.g., [arkenfox wiki 4.1 Extensions at commit a13507d59fcdda5494684b601c333a2467403417](https://github.com/arkenfox/user.js/wiki/4.1-Extensions/a13507d59fcdda5494684b601c333a2467403417).
   - Canvas API, Audio API, DOMRect API, TextMetrics API, Navigator API, and Screen API: They are covered by RFPTargets or not worth it.
   - History API: It doesn't help privacy, security, anonymity, etc., according to [arkenfox issue 808](https://github.com/arkenfox/user.js/issues/808).
   - Window API: `window.opener` is already protected by Firefox according to [About rel=noopener by Mathias Bynens](https://mathiasbynens.github.io/rel-noopener). `window.name` is already protected by Firefox according to [PrivacyTests.org](https://privacytests.org).
   - SVG API: Spoofing it breaks some sites and doesn't worth it.
   - Block data URL pages: CanvasBlocker settings page claims that
+
     > Data URL pages cannot be protected against fingerprinting (see https://bugzilla.mozilla.org/show_bug.cgi?id=1475831). Blocking them prevents the real fingerprint to reach any server.
+ 
     but [Bug 1475831](https://bugzilla.mozilla.org/show_bug.cgi?id=1475831) has actually been resolved.
 
 ### Trusted Recursive Resolver (TRR) / DNS-over-HTTPS (DoH) and Captive Portal detection
@@ -211,12 +213,18 @@ Some captive portal can only be detected but can't be connected when `network.tr
 
 Others:
 - `network.trr.wait-for-portal`: According to [Mozilla Wiki](https://wiki.mozilla.org/Trusted_Recursive_Resolver),
+
   > (default: false) set this boolean to **true** to tell Firefox to wait for the captive portal detection before TRR is used. (on Android, this will default to **false** since the captive portal handling is done outside of Firefox, by the OS itself.)
+
   However, I can't find it in `about:config` or codebase, and adding it with value false while `network.trr.mode = 3`, `captivedetect.canonicalURL = "http://detectportal.firefox.com/canonical.html"`, and `network.captive-portal-service.enabled = true` doesn't eliminate native DNS requests of `detectportal.firefox.com` on my machine, so I'll assume that it has been removed.
 - [Bug 1593873](https://bugzilla.mozilla.org/show_bug.cgi?id=1593873): When `network.trr.mode = 3`,
+
   > While quitting, it also resolves incoming.telemetry.mozilla.org with the native resolver.
+
   which is also cited by [Mozilla Wiki](https://wiki.mozilla.org/Trusted_Recursive_Resolver),
+
   > The native resolver will still be used for portal detection and telemetry (Bug 1593873)
+
   However, I can't reproduce such connection and the bug is labeled RESOLVED INVALID, so I'll assmue that it doesn't exist now. Note that the behavior about detectportal.firefox.com is expected and can be disabled with `network.captive-portal-service.enabled = false`.
 
 ### Referrer Policy
@@ -274,7 +282,9 @@ According to [Wikipedia](https://en.wikipedia.org/wiki/Global_Privacy_Control),
 - GPC in non-private browsing mode is controlled by `privacy.globalprivacycontrol.enabled` preference (default: false, combinedfox: true)
 - GPC in non-private browsing mode is controlled by `privacy.globalprivacycontrol.pbmode.enabled` preference (default: true)
 - Since [Firefox 135](https://www.firefox.com/en-US/firefox/135.0/releasenotes),
+
   > The “Do Not Track” checkbox has been removed from preferences. If you wish to ask websites to respect your privacy, you can use the “Tell websites not to sell or share my data” setting instead. This option is built on top of the Global Privacy Control (GPC).
+
 - Since Firefox 141, DNT is no longer sent with Enhanced Tracking Protection Strict mode, according to [Bug 1951781](https://bugzilla.mozilla.org/show_bug.cgi?id=1951781).
 
 Avoid changing your fingerprint out of the big buckets is the most important part since gain in tracking protection by sending them is little, if not none, with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) enabled.
@@ -303,7 +313,7 @@ Firefox has deployed ways to mitigate the attack, but this can't block attacks t
 
 According to [XS-Leaks Wiki](https://xsleaks.dev),
 
-<blockquote>Cross-site leaks (aka XS-Leaks, XSLeaks) are a class of vulnerabilities derived from side-channels built into the web platform. They take advantage of the web’s core principle of composability, which allows websites to interact with each other, and abuse legitimate mechanisms to infer information about the user.</blockquote>
+> Cross-site leaks (aka XS-Leaks, XSLeaks) are a class of vulnerabilities derived from side-channels built into the web platform. They take advantage of the web’s core principle of composability, which allows websites to interact with each other, and abuse legitimate mechanisms to infer information about the user.
 
 Virtually all browsers, including Tor Browser, are subjected to it. You can test it on [XSinator XS-Leak Browser Test Suite](https://xsinator.com/testing.html). Note that many tests may have different results on multiple runs on the same setup and may be influenced by features such as fingerprint spoofing.
 
