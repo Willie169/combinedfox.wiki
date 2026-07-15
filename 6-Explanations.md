@@ -2,6 +2,10 @@
 
 This page contains some explanations about some topics of recent enough versions of Firefox for desktop and Android. Many topics, covered or not, can be tested in links listed in [Tests](#tests).
 
+Informations about arkenfox and combinedfox `user.js` are as of the time writing this. Check the files listed in [contents of combinedfox user.js](https://github.com/Willie169/combinedfox/wiki/1-Basics#contents-of-combinedfox-userjs) for latest state.
+
+arkenfox and combinedfox both set Enhanced Tracking Protection (ETP) Strict mode with `user_pref("browser.contentblocking.category", "strict");` and overriding it is not supported.
+
 ### Cookies and Supercookies
 
 - [Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI)](https://blog.mozilla.org/security/2021/02/23/total-cookie-protection): It is included in Enhanced Tracking Protection (ETP) Strict mode. Work by maintaining a separate cookie jar for each website you visit. Any time a website, or third-party content embedded in a website, deposits a cookie in your browser, that cookie is confined to the cookie jar assigned to that website, such that it is not allowed to be shared with any other website.
@@ -137,11 +141,11 @@ Fingerprinting protection in Firefox:
   - NavigatorHWConcurrencyTiered
   - MaxTouchPointsCollapse
 - resistFingeprinting / Resist Fingerprinting (RFP) (`privacy.resistFingerprinting`): It is not enabled by default. It includes all RFPTargets. RFP is a built-in solution in Firefox that blocks or randomizes many metrics without requiring a crowd like Tor Browser. However, expect site-breakings when using it, which is mostly due to canvas randomizing. Refer to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/arkenfox/user.js/wiki/3.3-Overrides-%5BTo-RFP-or-Not%5D) and [MozillaWiki Security/Fingerprinting](https://wiki.mozilla.org/Security/Fingerprinting) for more information.
-- Global RFPTarget overrides: You can use only a few RFPTargets globally by setting `privacy.resistFingerprinting` to false and setting `privacy.fingerprintingProtection.overrides` (if you use FPP) or `privacy.baselineFingerprintingProtection.overrides` (if you use bFPP) to the RFPTargets you want. The value is a comma-separated list that is either `+AllTargets` and then `-` targets you don't want or `-AllTargets` and then `+` targets you want. As of the time writing this, arkenfox uses FPP, while combinedfox adds `user_pref("privacy.fingerprintingProtection.overrides", "+AllTargets,-CSSPrefersColorScheme,-CanvasImageExtractionPrompt,-CanvasExtractionBeforeUserInputIsBlocked,-CanvasExtractionFromThirdPartiesIsBlocked,-JSDateTimeUTC,-FrameRate");`. Check the files listed in [contents of combinedfox user.js](https://github.com/Willie169/combinedfox/wiki/1-Basics#contents-of-combinedfox-userjs) for latest state.
+- Global RFPTarget overrides: You can use only a few RFPTargets globally by setting `privacy.resistFingerprinting` to false and setting `privacy.fingerprintingProtection.overrides` (if you use FPP) or `privacy.baselineFingerprintingProtection.overrides` (if you use bFPP) to the RFPTargets you want. The value is a comma-separated list that is either `+AllTargets` and then `-` targets you don't want or `-AllTargets` and then `+` targets you want. arkenfox uses FPP, while combinedfox adds `user_pref("privacy.fingerprintingProtection.overrides", "+AllTargets,-CSSPrefersColorScheme,-CanvasImageExtractionPrompt,-CanvasExtractionBeforeUserInputIsBlocked,-CanvasExtractionFromThirdPartiesIsBlocked,-JSDateTimeUTC,-FrameRate");`.
 - Site-specific RFPTarget overrides: You can use only a few RFPTargets for specific sites by setting `privacy.resistFingerprinting` to false and setting `privacy.fingerprintingProtection.granularOverrides` (if you use FPP) or `privacy.baselineFingerprintingProtection.granularOverrides` (if you use bFPP) to the sites and their site-specific RFPTargets you want. The value is a JSON list of objects where sites are `firstPartyDomain` entry and overrides are in `overrides` entry, e.g. `[ { "firstPartyDomain": "jeffersonscher.com" , "overrides": "+WindowOuterSize" },  { "firstPartyDomain": "reddit.com" , "overrides": "+JSDateTimeUTC" } ]`, according to [Mozilla Support Correct syntax for privacy.fingerprintingProtection.granularOverrides?](https://support.mozilla.org/en-US/questions/1446429).
-- Request English versions of web pages for enhanced privacy (`privacy.spoof_english`) (default `false`, arkenfox `false`, combinedfox `true`): When `privacy.resistFingerprinting = true`, a new option becomes available in General > Choose your preferred language for displaying pages > Choose > Request English versions of web pages for enhanced privacy, which changes three config settings: `intl.accept_languages = en-US, en`, `javascript.use_us_english_locale = true`, ` privacy.spoof_english = 2`. When `privacy.resistFingerprinting = false`, `javascript.use_us_english_locale` and `privacy.spoof_english` are not available in UI but can be set in `user.js` or `about:config`.
-- Letterboxing (`privacy.resistFingerprinting.letterboxing`) (default `false`, arkenfox `false`, combinedfox `true`): Dynamically resizes the inner window by applying margins in stepped ranges when `privacy.resistFingerprinting.letterboxing = true`. This is independent of RFP.
-- Fingerprinting protection extensions: The built-in RFPTargets are more robust and performant, defeats naive scripts, and defeats some advanced scripts by standarding fingerprints of users to fewer buckets, according to [arkenfox issue 1775](https://github.com/arkenfox/user.js/issues/1775). Thus, use FPP, RFP, FPP+RFPTargets overrdies instead of extensions for this job. According to [arkenfox wiki 4.1 Extensions](https://github.com/arkenfox/user.js/wiki/4.1-Extensions),
+- Request English versions of web pages for enhanced privacy (`privacy.spoof_english`) (default: `false`, combinedfox: `true`): When `privacy.resistFingerprinting = true`, a new option becomes available in General > Choose your preferred language for displaying pages > Choose > Request English versions of web pages for enhanced privacy, which changes three config settings: `intl.accept_languages = en-US, en`, `javascript.use_us_english_locale = true`, ` privacy.spoof_english = 2`. When `privacy.resistFingerprinting = false`, `javascript.use_us_english_locale` and `privacy.spoof_english` are not available in UI but can be set in `user.js` or `about:config`.
+- Letterboxing (`privacy.resistFingerprinting.letterboxing`) (default: `false`, combinedfox: `true`): Dynamically resizes the inner window by applying margins in stepped ranges when `privacy.resistFingerprinting.letterboxing = true`. This is independent of RFP.
+- Fingerprinting protection extensions: Use FPP, RFP, or FPP+RFPTargets overrdies instead of extensions for fingerprinting protection. The built-in RFPTargets are more robust and performant, defeats naive scripts, and defeats some advanced scripts by standarding fingerprints of users to fewer buckets, according to [arkenfox issue 1775](https://github.com/arkenfox/user.js/issues/1775). According to [arkenfox wiki 4.1 Extensions](https://github.com/arkenfox/user.js/wiki/4.1-Extensions),
 
   > - Redundant with either
   >   - RFP (resistfingeprinting) - see [this](https://github.com/arkenfox/user.js/wiki/3.3-Overrides-%5BTo-RFP-or-Not%5D#-summary)
@@ -176,7 +180,7 @@ The following preferences in Firefox control TRR/DoH behavior: (Only those found
   - 0 - Off (default). use standard native resolving only (don't use TRR at all).
   - 1 - Reserved (used to be Race mode)
   - 2 - First. Use TRR first, and only if the name resolve fails use the native resolver as a fallback.
-  - 3 - Only (set in combinedfox). Only use TRR, never use the native resolver except that the native resolver will still be used for portal detection if `network.captive-portal-service.enabled = true`.
+  - 3 - Only (combinedfox). Only use TRR, never use the native resolver except that the native resolver will still be used for portal detection if `network.captive-portal-service.enabled = true`.
   - 4 - Reserved (used to be Shadow mode)
   - 5 - Off by choice. This is the same as 0 but marks it as done by choice and not done by default.
 - `network.trr.uri`: (default: none, combinedfox: https://mozilla.cloudflare-dns.com/dns-query) set the URI for your DoH server. That's the URL Firefox will issue its HTTP request to. It must be a HTTPS URL. If "useGET" is enabled, Firefox will append "?dns=...." to the URI when it makes its HTTP requests. For the default POST requests, they will be issued to exactly the specified URI.
@@ -238,33 +242,33 @@ The HTTP `Referer` request header contains the absolute or partial address from 
 - `strict-origin-when-cross-origin`: Send the full `Referrer` header on same-origin requests and only the URL without the path on cross-origin requests.
 
 The following preferences in Firefox control `Referrer`-Policy:
-- `network.http.referer.defaultPolicy`: set the default referrer policy (default 2)
+- `network.http.referer.defaultPolicy`: set the default referrer policy (default: 2)
   - 0 - `no-referrer`
   - 1 - `same-origin`
   - 2 - `strict-origin-when-cross-origin`
-- `network.http.referer.defaultPolicy.pbmode`: same as `network.http.referer.defaultPolicy` but only for Private Browsing (default 2)
-- `network.http.referer.defaultPolicy.trackers`: same as `network.http.referer.defaultPolicy` but only for trackers (default 2)
-- `network.http.referer.defaultPolicy.trackers.pbmode`: same as `network.http.referer.defaultPolicy.trackers` but only for Private Browsing (default 2)
-- `network.http.sendRefererHeader`: controls whether or not to send a referrer regardless of origin (default 2)
+- `network.http.referer.defaultPolicy.pbmode`: same as `network.http.referer.defaultPolicy` but only for Private Browsing (default: 2)
+- `network.http.referer.defaultPolicy.trackers`: same as `network.http.referer.defaultPolicy` but only for trackers (default: 2)
+- `network.http.referer.defaultPolicy.trackers.pbmode`: same as `network.http.referer.defaultPolicy.trackers` but only for Private Browsing (default: 2)
+- `network.http.sendRefererHeader`: controls whether or not to send a referrer regardless of origin (default: 2)
   - 0 - never send the header
   - 1 - send the header only when clicking on links and similar elements
   - 2 - send on all requests (e.g. images, links, etc.)
-- `network.http.referer.trimmingPolicy`: controls how much referrer to send regardless of origin (default 0). There's no need to set it other than 0. Only cross-origin requests matter.
+- `network.http.referer.trimmingPolicy`: controls how much referrer to send regardless of origin (default: 0). There's no need to set it other than 0. Only cross-origin requests matter.
   - 0 - send the full URL
   - 1 - send the URL without its query string
   - 2 - only send the origin
-- `network.http.referer.XOriginTrimmingPolicy`: same as `network.http.referer.trimmingPolicy` but only for referrers across origins (default 0, 2 recommended by me and used in arkenfox).
-- `network.http.referer.XOriginPolicy`: controls whether or not to send a referrer across origins (default 0)
+- `network.http.referer.XOriginTrimmingPolicy`: same as `network.http.referer.trimmingPolicy` but only for referrers across origins (default: 0, arkenfox, combinedfox: 2).
+- `network.http.referer.XOriginPolicy`: controls whether or not to send a referrer across origins (default: 0)
   - 0 - (default) send the referrer in all cases
   - 1 - send a referrer only when the base domains are the same
   - 2 - send a referrer only on same-origin
-- `network.http.referer.spoofSource`: (default false). False is recommended since spoofing can affect Cross-Site Request Forgery (CSRF) protection according to [arkenfox](https://github.com/arkenfox/user.js/blob/master/user.js).
+- `network.http.referer.spoofSource`: (default: false). False is recommended since spoofing can affect Cross-Site Request Forgery (CSRF) protection according to [arkenfox](https://github.com/arkenfox/user.js/blob/master/user.js).
   - false - use real referrer
   - true - spoof with URI of the current request
-- `network.http.referer.disallowCrossSiteRelaxingDefault`: controls whether or not a referrer across origins can relax default `Referrer`-Policy, true means not (default true)
-- `network.http.referer.disallowCrossSiteRelaxingDefault.pbmode`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for Private Browsing (default true)
-- `network.http.referer.disallowCrossSiteRelaxingDefault.top_navigation`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for top navigations (default false due to [Bug 1734328](https://bugzilla.mozilla.org/show_bug.cgi?id=1734328), ETP Strict mode set to true).
-- `network.http.referer.disallowCrossSiteRelaxingDefault.pbmode.top_navigation`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for Private Browsing (default true)
+- `network.http.referer.disallowCrossSiteRelaxingDefault`: controls whether or not a referrer across origins can relax default `Referrer`-Policy, true means not (default: true)
+- `network.http.referer.disallowCrossSiteRelaxingDefault.pbmode`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for Private Browsing (default: true)
+- `network.http.referer.disallowCrossSiteRelaxingDefault.top_navigation`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for top navigations (default: false due to [Bug 1734328](https://bugzilla.mozilla.org/show_bug.cgi?id=1734328), ETP Strict mode set to true).
+- `network.http.referer.disallowCrossSiteRelaxingDefault.pbmode.top_navigation`: same as `network.http.referer.disallowCrossSiteRelaxingDefault` but only for Private Browsing (default: true)
 
 ### Do Not Track (DNT) and Global Privacy Control (GPC)
 
@@ -358,15 +362,15 @@ To enable WebGPU in Firefox, go to `about:config`, and set `dom.webgpu.enabled` 
 
 Refer to links above, [arkenfox issue 1660](https://github.com/arkenfox/user.js/issues/1660), and [1942](https://github.com/arkenfox/user.js/issues/1942) for more information.
 
-Crash Reports are disabled in arkenfox and remain disabled in combinedfox because arkenfox/combinedfox modifies a lot of preferences, which makes the crash reports not productive to be sent to Mozilla, according to [arkenfox issue 1625](https://github.com/arkenfox/user.js/issues/1625). The recommended way is to reproduce it in a new profile then send your crash report.
+Crash Reports are disabled in arkenfox and remain disabled in combinedfox because arkenfox/combinedfox modify a lot of preferences, which makes the crash reports not productive to be sent to Mozilla, and the recommended way is to reproduce it in a new profile then send your crash report, according to [arkenfox issue 1625](https://github.com/arkenfox/user.js/issues/1625).
 
 ### Tor Browser
 
 Tor Browser is available for desktop and Android.
 
-<blockquote>Tor Browser is a privacy-focused web browser that routes your traffic through the Tor network, hiding your real IP address, preventing tracking, and protecting you against surveillance and censorship. Tor Browser uses the Tor network to protect your privacy and anonymity.
-
-Tor is a program you can run on your computer that helps keep you safe on the Internet. It protects you by bouncing your communications around a distributed network of relays run by volunteers all around the world: it prevents somebody watching your Internet connection from learning what sites you visit, and it prevents the sites you visit from learning your physical location. This set of volunteer relays is called the Tor network.</blockquote>
+> Tor Browser is a privacy-focused web browser that routes your traffic through the Tor network, hiding your real IP address, preventing tracking, and protecting you against surveillance and censorship. Tor Browser uses the Tor network to protect your privacy and anonymity.
+>
+> Tor is a program you can run on your computer that helps keep you safe on the Internet. It protects you by bouncing your communications around a distributed network of relays run by volunteers all around the world: it prevents somebody watching your Internet connection from learning what sites you visit, and it prevents the sites you visit from learning your physical location. This set of volunteer relays is called the Tor network.
 
 Tor Browser uses resistfingeprinting (RFP) and letterboxing as well as other anti-fingerprinting features to mitigate browser fingerprinting and protect user privacy and achieve nearly identical fingerprint across its users. Refer to [Fingerprint](https://github.com/Willie169/combinedfox/wiki/6-Explanations#fingerprint) for more information. Expect site-breakings when using it.
 
@@ -378,27 +382,24 @@ Refer to [Tor Project](www.torproject.org) for more information.
 
 Mullvad Browser is available for desktop.
 
-<blockquote>By using a trustworthy VPN in combination with a privacy-focused browser, you can put up a better resistance against the mass surveillance of today. That's why Mullvad partnered with the Tor Project to develop Mullvad Browser – a browser designed to minimize tracking and fingerprints.</blockquote>
+> By using a trustworthy VPN in combination with a privacy-focused browser, you can put up a better resistance against the mass surveillance of today. That's why Mullvad partnered with the Tor Project to develop Mullvad Browser – a browser designed to minimize tracking and fingerprints.
 
 Mullvad Browser is roughly the Tor Browser without the Tor Network, typically used with a trustworthy VPN. Mullvad Browser uses resistfingeprinting (RFP) and letterboxing as well as other anti-fingerprinting features to mitigate browser fingerprinting and protect user privacy and achieve nearly identical fingerprint across its users. Refer to [Fingerprint](https://github.com/Willie169/combinedfox/wiki/6-Explanations#fingerprint) for more information. Expect site-breakings when using it.
 
-<blockquote>
-Differences with Tor Browser:
-<ul>
-<li>No Tor Network patches</li>
-<li>No multilanguage support</li>
-<li>No onboarding patches</li>
-<li>Different branding/installer metadata</li>
-<li>WebRTC is enabled</li>
-<li>Web Audio API is enabled (needed for WebRTC)</li>
-<li>uBlock Origin / Mullvad Browser Extension</li>
-<li>NoScript Cross-tab Identity Leak Protection is disabled by default</li>
-<li>Mullvad DoH</li>
-<li>A Tor Browser specific cryptocurrency targeted protection is removed</li>
-<li>No drag and drop protections (it's a specific proxy-bypass measure)</li>
-<li>No download warning popup (the one that says that you should use Tails to open downloads)</li>
-</ul>
-</blockquote>
+> Differences with Tor Browser:
+>
+> - No Tor Network patches
+> - No multilanguage support
+> - No onboarding patches
+> - Different branding/installer metadata
+> - WebRTC is enabled
+> - Web Audio API is enabled (needed for WebRTC)
+> - uBlock Origin / Mullvad Browser Extension
+> - NoScript Cross-tab Identity Leak Protection is disabled by default
+> - Mullvad DoH
+> - A Tor Browser specific cryptocurrency targeted protection is removed
+> - No drag and drop protections (it's a specific proxy-bypass measure)
+> - No download warning popup (the one that says that you should use Tails to open downloads)
 
 Refer to [Mullvad](https://mullvad.net/en/browser) and [Tor Project](https://support.torproject.org/mullvad-browser/faqs) for more information.
 
