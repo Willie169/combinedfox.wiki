@@ -1,36 +1,10 @@
-### 
+### My Search Engines
 
-The engines contain my settings profiles in URL parameters when applicable, which includes disabling AI features, disabling safe search, and more.
+Search engines are stored in `search.json.mozlz4` in profile folder, which is a JSON file compressed to mozlz4 format and can be viewed and editted with extension [mozlz4-edit](https://addons.mozilla.org/en-US/firefox/addon/mozlz4-edit) or command-line tool <a href="https://github.com/jusw85/mozlz4">mozlz4</a>. Refer to mozlz4-edit in <a href="https://github.com/Willie169/combinedfox/wiki/3-Extensions#optional">Extensions - Optional</a> section for more information.
 
-Format:
-```
-Search string URL with %s in place of search term
-Search suggestion URL with %s in place of search term (optional)
-```
+My `search.json.mozlz4` is [search.json.mozlz4](search.json.mozlz4), and its decompressed `search.json` is [search.json](search.json.mozlz4). Refer to the files for the contents.
 
-Search engines:
-- [Bing](search-engines/Bing.txt)
-- [Brave](search-engines/Brave.txt): Recommended.
-- [Cambridge Dictionary](search-engines/Cambridge%20Dictionary.txt)
-- [DuckDuckGo](search-engines/DuckDuckGo.txt):  Recommended.
-- [DuckDuckGo HTML](search-engines/DuckDuckGo%20HTML.txt)
-- [DuckDuckGo Lite](search-engines/DuckDuckGo%20Lite.txt)
-- [DuckDuckGo NoAI](search-engines/DuckDuckGo%20NoAI.txt)
-- [Ecosia](search-engines/Ecosia.txt)
-- [GitHub](search-engines/GitHub.txt)
-- [Google Scholar](search-engines/Google%20Scholar.txt)
-- [Google Translate](search-engines/Google%20Translate.txt)
-- [Google](search-engines/Google.txt)
-- [Mojeek](search-engines/Mojeek.txt)
-- [No search](search-engines/No%20search.txt): No search engine. Enter sites directly.
-- [Perplexity](search-engines/Perplexity.txt)
-- [Qwant Lite](search-engines/Qwant%20Lite.txt)
-- [Qwant](search-engines/Qwant.txt)
-- [Reddit](search-engines/Reddit.txt)
+I recommend [DuckDuckGo](https://duckduckgo.com) and [Brave](https://search.brave.com) search engines
 - SearXNG: Find a trusted instance near you from [SearXNG instances](https://searx.space) or self-host one. Search string URL with %s in place of search term is the instance URL with `?q=%s` appended, such as `https://search.anoni.net/?q=%s`. Recommended.
-- [Startpage](search-engines/Startpage.txt): Recommended.
-- [Wikipedia (en)](search-engines/Wikipedia%20(en).txt)
-- [Yahoo!](search-engines/Yahoo!.txt)
-- [YouTube](search-engines/YouTube.txt)
 
 Next: [5. Android](https://github.com/Willie169/combinedfox/wiki/5-Android)
