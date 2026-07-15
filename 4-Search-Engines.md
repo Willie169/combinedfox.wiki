@@ -4,7 +4,6 @@ Search engines are stored in `search.json.mozlz4` in profile folder, which is a 
 
 My `search.json.mozlz4` is [search.json.mozlz4](search.json.mozlz4), and its decompressed `search.json` is [search.json](search.json.mozlz4). Refer to the files for the contents.
 
-I recommend [DuckDuckGo](https://duckduckgo.com) and [Brave](https://search.brave.com) search engines
-- SearXNG: Find a trusted instance near you from [SearXNG instances](https://searx.space) or self-host one. Search string URL with %s in place of search term is the instance URL with `?q=%s` appended, such as `https://search.anoni.net/?q=%s`. Recommended.
+I recommend [DuckDuckGo](https://duckduckgo.com) and [Brave](https://search.brave.com) search engines if you care about your privacy.
 
 Next: [5. Android](https://github.com/Willie169/combinedfox/wiki/5-Android)
