@@ -81,7 +81,7 @@ It is recommended to read the files listed in [contents of combinedfox user.js](
 - [Betterfox wiki Common Overrides](https://github.com/yokoffing/Betterfox/wiki/Common-Overrides)
 for more overrides.
 
-Overriding `user_pref("browser.contentblocking.category", "strict");` is not supported.
+arkenfox and combinedfox both set Enhanced Tracking Protection (ETP) Strict mode with `user_pref("browser.contentblocking.category", "strict");` and overriding it is not supported.
 
 ### Cleanup
 

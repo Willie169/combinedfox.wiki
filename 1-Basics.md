@@ -42,8 +42,6 @@ The combinedfox instructions and extensions settings in this wiki cover recent e
 
 For iOS, most of them don't apply.
 
-For those differ accross Enhanced Tracking Protection (ETP) modes, Strict mode is assumed if not otherwise specified.
-
 ### Browsers
 
 - Always update browser as soon as possible and always use browsers that update frequently enough. Do not wait on arkenfox, Betterfox, or combinedfox. Avoid small forks since they may result in delayed updates and what they accomplish can generally be accomplished through other means such as configs, `user.js`, and extensions. Remember that your browser is one of the most security-sensitive components in your digital life. The most notable secure forks are Tor Browser and Mullvad Browser. Read [Tor Browser](https://github.com/Willie169/combinedfox/wiki/6-Explanations#tor-browser) and [Mullvad Browser](https://github.com/Willie169/combinedfox/wiki/6-Explanations#mullvad-browser) sections for more information. Another exception is Android. The risks still apply, but due to the limitations of what can be configured on Firefox for Android, forks such as such as Fennec F-Droid and IronFox can provide benefits that may offset these risks. Refer to [Android](https://github.com/Willie169/combinedfox/wiki/5-Android) for more information.
