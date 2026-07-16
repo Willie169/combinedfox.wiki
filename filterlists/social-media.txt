@@ -59,3 +59,6 @@ reddit.com##.overlay
 reddit.com##.blurred:style(filter: unset !important; background: unset !important; pointer-events: unset !important; display: unset !important;)
 reddit.com##.outer:style(height: unset !important;)
 ! }
+
+! fix 点击查看全文 can't be clicked due to cosmetic filter in AdGuard – Mobile App Banners
+zhihu.com#@#.MobileModal-wrapper:style(display: none !important;)
