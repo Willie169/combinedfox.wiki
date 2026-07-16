@@ -29,6 +29,7 @@
       "https://raw.githubusercontent.com/yokoffing/filterlists/main/click2load.txt"
     ],
     "popupPanelSections": 63,
+    "userFiltersTrusted": true,
     "webrtcIPAddressHidden": true
   },
   "selectedFilterLists": [
