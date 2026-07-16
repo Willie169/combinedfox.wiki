@@ -33,6 +33,8 @@ Refer to [Fennec F-Droid on F-Droid](https://f-droid.org/packages/org.mozilla.fe
 >
 > IronFox uses configs from [Phoenix](https://phoenix.celenity.dev/) as well as IronFox-specific changes to harden and configure Gecko’s preferences. For more information on Phoenix’s features, please see [the documentation here](https://codeberg.org/celenity/Phoenix/wiki/Features).
 
+If adding extension redirects to download, go to IronFox settings, turn off Allow installation of add-ons and turn on again.
+
 Refer to [IronFox documentation](https://ironfoxoss.org/docs) and [repo](https://gitlab.com/ironfox-oss/IronFox) for more information.
 
 Next: [6. Explanations](https://github.com/Willie169/combinedfox/wiki/6-Explanations)
