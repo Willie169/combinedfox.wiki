@@ -16,12 +16,10 @@ arkenfox and combinedfox both set Enhanced Tracking Protection (ETP) Strict mode
 - First Party Isolation (FPI): It has been replaced by Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI), and using it is discouraged.
 - [Firefox Multi-Account Containers (MAC)](https://addons.mozilla.org/en-US/firefox/addon/multi-account-containers): Use if you want to keep different set of cookies such as login info for a site. If you have no such need, not using it will have little direct impact on your privacy when using Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI).
 
-Disabling Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) will expose you to cross-site cookies, which weaken your privacy. Therefore:
 
-<ul>
-<li>Do not use cookie or supercookie-related extensions or functionalities of extensions that don't work well with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) and/or Multi-Account Containers, such as Cookie AutoDelete. You can view, delete, edit, import, and export cookies using an extension that is compatible with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) and Multi-Account Containers. I recommend Cookie Manager. Refer to Cookie Manager in <a href="https://github.com/Willie169/combinedfox/wiki/3-Extensions#optional">Extensions - Optional</a> section for more information.</li>
-<li>If you are using Firefox version less than 154, due to <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1767271">Bug 1767271</a>, adding a site to cookie-clearing exception will also disable it from Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI). Thus, do not add any cookie-clearing exception for untrusted sites.</li>
-</ul>
+Do not use cookie or supercookie-related extensions or functionalities of extensions that don't work well with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) and/or Multi-Account Containers, such as Cookie AutoDelete. You can view, delete, edit, import, and export cookies using an extension that is compatible with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) and Multi-Account Containers. I recommend Cookie Manager. Refer to Cookie Manager in <a href="https://github.com/Willie169/combinedfox/wiki/3-Extensions#optional">Extensions - Optional</a> section for more information.
+
+"Cookies" and "Site Data" are set to clear on shutdown in arkenfox. You can add site exceptions by Ctrl + I > Permissions > Cookies > Allow when on the site you want to add an exception. For cross-site cookies, add exceptions for both sites. If you are using Firefox version less than 154, due to <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1767271">Bug 1767271</a>, adding a site to cookie-clearing exception will also disable it from Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) and thus expose you to cross-site cookies.
 
 ### Fingerprint
 
