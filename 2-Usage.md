@@ -51,6 +51,24 @@ chmod +x prefsCleaner.sh
 chmod +x overrides-updater.sh
 chmod +x updater.sh
 ```
+Or execute the following in the profile folder (wget required):
+```
+wget https://github.com/arkenfox/user.js/raw/refs/heads/master/prefsCleaner.sh
+wget https://github.com/Willie169/combinedfox/raw/refs/heads/main/overrides-updater.sh
+wget https://github.com/arkenfox/user.js/raw/refs/heads/master/updater.sh
+chmod +x prefsCleaner.sh
+chmod +x overrides-updater.sh
+chmod +x updater.sh
+```
+Or execute the following in the profile folder (curl required):
+```
+curl -O https://github.com/arkenfox/user.js/raw/refs/heads/master/prefsCleaner.sh
+curl -O https://github.com/Willie169/combinedfox/raw/refs/heads/main/overrides-updater.sh
+curl -O https://github.com/arkenfox/user.js/raw/refs/heads/master/updater.sh
+chmod +x prefsCleaner.sh
+chmod +x overrides-updater.sh
+chmod +x updater.sh
+```
 
 #### For Windows
 
