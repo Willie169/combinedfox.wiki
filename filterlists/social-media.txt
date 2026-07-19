@@ -62,3 +62,6 @@ reddit.com##.outer:style(height: unset !important;)
 
 ! fix 点击查看全文 can't be clicked due to cosmetic filter in AdGuard – Mobile App Banners
 zhihu.com#@#.MobileModal-wrapper:style(display: none !important;)
+
+! remove Google login popup
+###credential_picker_container
