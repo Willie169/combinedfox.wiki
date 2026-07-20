@@ -65,3 +65,6 @@ zhihu.com#@#.MobileModal-wrapper:style(display: none !important;)
 
 ! remove Google login popup
 ###credential_picker_container
+
+! remove 巴哈姆特 開啟 APP popups
+gamer.com.tw##.open-app
