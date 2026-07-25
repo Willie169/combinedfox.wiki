@@ -77,7 +77,6 @@ The Android app floccus bookmark sync is available on <a href="https://f-droid.o
 <li>Redirect X to XCancel: Redirect x.com and twitter.com to xcancel.com.</li>
 <li>Brave Search Disable AI: Disable AI summary in Brave Search unless summary parameter is already set.</li>
 <li>Google Search Disable AI: Disable AI Overviews in Google Search unless udm parameter is already set.</li>
-<li>YouTube User-Agent Spoof to Windows Chrome: Spoof User-Agent to Windows Chrome on YouTube.</li>
 <li>Zhihu User-Agent Spoof to Android Firefox: Spoof User-Agent to Android Firefox on Zhihu.</li>
 </ul>
 </td><td>It can replace domain-based redirecting extensions and User-Agent changing extensions with more powerful features such as regular expression matching. Be careful to not unwantedly alter your fingerprints.</td><td>Manage browser's requests, include modify the request headers and response headers, redirect requests, cancel requests</td></tr>

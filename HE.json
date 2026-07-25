@@ -51,25 +51,6 @@
 			"isFunction": false,
 			"code": "",
 			"forceRunner": "auto",
-			"name": "YouTube User-Agent Spoof to Windows Chrome",
-			"condition": {
-				"domain": [
-					"youtube.com",
-					"youtu.be"
-				]
-			},
-			"headers": {
-				"user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
-			},
-			"encoding": "utf-8"
-		},
-		{
-			"enable": true,
-			"group": "Ungrouped",
-			"ruleType": "modifySendHeader",
-			"isFunction": false,
-			"code": "",
-			"forceRunner": "auto",
 			"name": "Zhihu User-Agent Spoof to Android Firefox",
 			"condition": {
 				"domain": [
