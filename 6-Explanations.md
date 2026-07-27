@@ -426,6 +426,7 @@ Security / browser features:
 - DRM Stream Test: <https://bitmovin.com/demos/drm>
 - Ping Spotter: <https://armin.dev/apps/ping-spotter>
 - Popup Killer: <https://www.kephyr.com/popupkillertest/index.html>
+- JPEG XL Test Page: <https://jpegxl.info/resources/jpeg-xl-test-page.html>
 
 Leaks:
 - CSS History Leak: <https://earthlng.github.io/testpages/visited_links.html>

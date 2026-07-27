@@ -110,6 +110,7 @@
 - <https://itisatrap.org/firefox/its-a-trap.htm>
 - <https://itisatrap.org/firefox/unwanted.html>
 - <https://jigsaw.w3.org/HTTP/300/Overview.html>
+- <https://jpegxl.info/resources/jpeg-xl-test-page.html>
 - <https://kb.mozillazine.org>
 - <https://librewolf.net>
 - <https://lifehacker.com/preload-entire-youtube-videos-by-disabling-dash-playbac-1186454034>
