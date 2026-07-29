@@ -7,11 +7,11 @@
 			"isFunction": false,
 			"code": "",
 			"forceRunner": "auto",
-			"name": "Redirect X to XCancel",
+			"name": "Redirect X to nitter.net",
 			"condition": {
 				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:twitter|x)\\.com(\\/.*)?$"
 			},
-			"to": "https://xcancel.com$1",
+			"to": "https://nitter.net$1",
 			"encoding": "utf-8"
 		},
 		{

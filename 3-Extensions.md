@@ -74,7 +74,7 @@ The Android app floccus bookmark sync is available on <a href="https://f-droid.o
 <tr><td>Force Copy</td><td><a href="https://github.com/WindrunnerMax/TKScript">GitHub</a></td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/force-copy">Desktop</a></td><td><a href="https://addons.mozilla.org/en-US/android/addon/force-copy">Android</a></td><td>Do not use Start since it may break some sites. It's recommended to use Once when you need.</td><td>Force Copy professionally circumvents limitations pertaining to Web Copying, Keyboard Usage, and Right-click Functionalities, facilitating an unhindered browsing experience. Open Source Project: https://github.com/WindrunnerMax/TKScript.</td></tr>
 <tr><td>Header Editor</td><td><a href="https://github.com/FirefoxBar/HeaderEditor">GitHub</a><td><a href="https://addons.mozilla.org/en-US/firefox/addon/header-editor">Desktop</a></td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/header-editor">Android (Desktop)</a></td><td>My rules are in <a href="HE.json">HE.json</a>, which contains the following rules:
 <ul>
-<li>Redirect X to XCancel: Redirect x.com and twitter.com to xcancel.com.</li>
+<li>Redirect X to nitter.net: Redirect x.com and twitter.com to nitter.net.</li>
 <li>Brave Search Disable AI: Disable AI summary in Brave Search unless summary parameter is already set.</li>
 <li>Google Search Disable AI: Disable AI Overviews in Google Search unless udm parameter is already set.</li>
 <li>Zhihu User-Agent Spoof to Android Firefox: Spoof User-Agent to Android Firefox on Zhihu.</li>
