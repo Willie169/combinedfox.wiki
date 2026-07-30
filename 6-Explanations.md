@@ -210,7 +210,7 @@ When `captivedetect.canonicalURL` is set to http://detectportal.firefox.com/cano
 
 Some captive portal can only be detected but can't be connected when `network.trr.mode = 3`, with the cost of DNS leak, you can set Privacy and Security > DNS over HTTPS to Off or set <code>network.ttr.mode</code> preference to <code>5</code> in <a href="about:config">about:config</a> temporarily.
 
-On network with outdates TLS configurations, you may need to disable Trusted Recursive Resolver (TRR) / DNS-over-HTTPS (DoH) in your browser. For Firefox, that is, setting Privacy and Security > DNS over HTTPS to Off or setting <code>network.ttr.mode</code> preference to <code>5</code> in <a href="about:config">about:config</a>. To avoid DNS leak in this condition, configure your system DNS to use custom servers with tools such as `dnscrypt-proxy`. Refer to my [WPA-PEAP-TLS-network-Linux](https://github.com/Willie169/WPA-PEAP-TLS-network-Linux) repo for how to connect to a such network on Linux.
+On network with outdates TLS configurations, you may need to disable Trusted Recursive Resolver (TRR) / DNS-over-HTTPS (DoH) in your browser. For Firefox, that is, setting Privacy and Security > DNS over HTTPS to Off or setting <code>network.ttr.mode</code> preference to <code>5</code> in <a href="about:config">about:config</a>. To avoid DNS leak in this condition, configure your system DNS to use custom servers with tools such as [dnscrypt-proxy](https://github.com/DNSCrypt/dnscrypt-proxy). Refer to my [WPA-PEAP-TLS-network-Linux](https://github.com/Willie169/WPA-PEAP-TLS-network-Linux) repo for how to connect to a such network on Linux.
 
 Others:
 - `network.trr.wait-for-portal`: According to [Mozilla Wiki](https://wiki.mozilla.org/Trusted_Recursive_Resolver),
