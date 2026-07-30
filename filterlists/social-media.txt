@@ -68,3 +68,7 @@ zhihu.com#@#.MobileModal-wrapper:style(display: none !important;)
 
 ! remove 巴哈姆特 開啟 APP popups
 gamer.com.tw##.open-app
+
+! allow cloudflare-dns.com
+@@||cloudflare-dns.com^
+@@||one.one.one.one^
