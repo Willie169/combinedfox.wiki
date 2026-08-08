@@ -1,0 +1,10 @@
+! Title: combinedfox filters - quick fixes
+! Expires: 1 days
+! Homepage: https://github.com/Willie169/combinedfox
+
+! fix 点击查看全文 can't be clicked due to cosmetic filter in AdGuard – Mobile App Banners
+zhihu.com#@#.MobileModal-wrapper:style(display: none !important;)
+
+! hagezi
+! https://github.com/hagezi/dns-blocklists/issues/11120
+reo.dev
