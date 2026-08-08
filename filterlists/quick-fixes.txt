@@ -7,4 +7,4 @@ zhihu.com#@#.MobileModal-wrapper:style(display: none !important;)
 
 ! hagezi
 ! https://github.com/hagezi/dns-blocklists/issues/11120
-reo.dev
+@@||reo.dev^
