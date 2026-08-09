@@ -41,6 +41,20 @@
 			},
 			"to": "https://www.google.com/search?udm=14&$1",
 			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "redirect",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "auto",
+			"name": "Redirect Reddit to redlib.catsarch.com",
+			"condition": {
+				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:old\\.)?(?:reddit\\.com|redd\\.it)(\\/.*)?$"
+			},
+			"to": "https://redlib.catsarch.com$1",
+			"encoding": "utf-8"
 		}
 	],
 	"sendHeader": [
