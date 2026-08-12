@@ -64,3 +64,7 @@ reddit.com##.outer:style(height: unset !important;)
 
 ! remove 巴哈姆特 開啟 APP popups
 gamer.com.tw##.open-app
+
+! fix that old.reddit.com needs login
+! https://lemmy.world/post/50546583
+||reddit.com^$header=referer:
