@@ -48,10 +48,10 @@
 			"ruleType": "redirect",
 			"isFunction": false,
 			"code": "",
-			"forceRunner": "auto",
-			"name": "Redirect Reddit to redlib.catsarch.com",
+			"forceRunner": "web_request",
+			"name": "Redirect Reddit to redlib.catsarch.com except RSS",
 			"condition": {
-				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:old\\.)?(?:reddit\\.com|redd\\.it)(\\/.*)?$"
+				"regex": "^(?!.*\\.rss$)(?:https?:\\/\\/)?(?:www\\.)?(?:old\\.)?(?:reddit\\.com|redd\\.it)(\\/.*)?$"
 			},
 			"to": "https://redlib.catsarch.com$1",
 			"encoding": "utf-8"
