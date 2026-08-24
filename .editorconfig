@@ -5,4 +5,4 @@ switch_case_indent = true
 
 [*.json]
 indent_style = space
-indent_size = 2
+indent_size = 4
