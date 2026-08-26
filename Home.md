@@ -10,11 +10,11 @@
 
 ## Assets
 
-- [HE.json](HE.json)
-- [my-ublock-backup.txt](my-ublock-backup.txt)
-- [quick-fixes.txt](filterlists/quick-fixes.txt)
-- [social-media.txt](filterlists/social-media.txt)
-- [search.json](search.json)
-- [search.json.mozlz4](search.json.mozlz4)
-- [violentmonkey.zip](violentmonkey.zip)
+- [`HE.json`](HE.json): See [Extensions](https://github.com/Willie169/combinedfox/wiki/3-Extensions).
+- [`my-ublock-backup.txt`](my-ublock-backup.txt): See [Extensions](https://github.com/Willie169/combinedfox/wiki/3-Extensions).
+- [`quick-fixes.txt`](filterlists/quick-fixes.txt): See [Extensions](https://github.com/Willie169/combinedfox/wiki/3-Extensions).
+- [`social-media.txt`](filterlists/social-media.txt): See [Extensions](https://github.com/Willie169/combinedfox/wiki/3-Extensions).
+- [`search.json`](search.json): See [Search Engines](https://github.com/Willie169/combinedfox/wiki/4-Search-Engines).
+- [`search.json.mozlz4`](search.json.mozlz4): See [Search Engines](https://github.com/Willie169/combinedfox/wiki/4-Search-Engines).
+- [`violentmonkey.zip`](violentmonkey.zip): See [Extensions](https://github.com/Willie169/combinedfox/wiki/3-Extensions).
 
