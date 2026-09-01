@@ -287,6 +287,7 @@ According to [Wikipedia](https://en.wikipedia.org/wiki/Global_Privacy_Control),
   > The “Do Not Track” checkbox has been removed from preferences. If you wish to ask websites to respect your privacy, you can use the “Tell websites not to sell or share my data” setting instead. This option is built on top of the Global Privacy Control (GPC).
 
 - Since Firefox 141, DNT is no longer sent with Enhanced Tracking Protection Strict mode, according to [Bug 1951781](https://bugzilla.mozilla.org/show_bug.cgi?id=1951781).
+- If your browser still sends DNT, you can use Remove DNT (DoNotTrack) Header from Requests extension to remove it. Refer to [Extensions](https://github.com/Willie169/combinedfox/wiki/3-Extensions).
 
 Avoid changing your fingerprint out of the big buckets is the most important part since gain in tracking protection by sending them is little, if not none, with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) enabled.
 
