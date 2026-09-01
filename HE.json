@@ -1,13 +1,13 @@
 {
 	"request": [
 		{
-			"enable": true,
+			"enable": false,
 			"group": "Ungrouped",
 			"ruleType": "redirect",
 			"isFunction": false,
 			"code": "",
 			"forceRunner": "auto",
-			"name": "Redirect X to nitter.net",
+			"name": "Redirect X to nitter.net (disabled due to cease and desist of Nitter)",
 			"condition": {
 				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:twitter|x)\\.com(\\/.*)?$"
 			},
@@ -20,8 +20,8 @@
 			"ruleType": "redirect",
 			"isFunction": false,
 			"code": "",
-			"forceRunner": "auto",
-			"name": "Brave Search Disable AI",
+			"forceRunner": "web_request",
+			"name": "Brave Search disable AI",
 			"condition": {
 				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:search\\.brave\\.com\\/search\\?)(?!summary=)(?!.*&summary=)(.*)$"
 			},
@@ -34,8 +34,8 @@
 			"ruleType": "redirect",
 			"isFunction": false,
 			"code": "",
-			"forceRunner": "auto",
-			"name": "Google Search Disable AI",
+			"forceRunner": "web_request",
+			"name": "Google Search disable AI",
 			"condition": {
 				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:google\\.com\\/search\\?)(?!udm=)(?!.*&udm=)(.*)$$"
 			},
@@ -65,16 +65,50 @@
 			"isFunction": false,
 			"code": "",
 			"forceRunner": "auto",
-			"name": "Zhihu User-Agent Spoof to Android Firefox",
+			"name": "Zhihu User-Agent spoof to Android Firefox",
 			"condition": {
 				"domain": [
 					"zhihu.com"
 				]
 			},
 			"headers": {
-				"user-agent": "Mozilla/5.0 (Android 17; Mobile; rv:68.0) Gecko/68.0 Firefox/152.0"
+				"user-agent": "Mozilla/5.0 (Android 17; Mobile; rv:155.0) Gecko/154.0 Firefox/154.0"
 			},
 			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "modifySendHeader",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "auto",
+			"name": "BiliBili User-Agent spoof to Linux Firefox (Android needs to enable Desktop site)",
+			"condition": {
+				"domain": [
+					"bilibili.com"
+				]
+			},
+			"headers": {
+				"user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:154.0) Gecko/20100101 Firefox/154.0"
+			},
+			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "modifySendHeader",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "auto",
+			"name": "Send Global Privacy Control (GPC) Header",
+			"headers": {
+				"sec-gpc": "1"
+			},
+			"condition": {
+				"all": true
+			},
+			"encoding": "UTF-8"
 		}
 	],
 	"receiveHeader": [],
