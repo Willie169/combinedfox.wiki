@@ -295,7 +295,6 @@ The following preferences in Firefox control `Referrer`-Policy:
   > The “Do Not Track” checkbox has been removed from preferences. If you wish to ask websites to respect your privacy, you can use the “Tell websites not to sell or share my data” setting instead. This option is built on top of the Global Privacy Control (GPC).
 
 - Since Firefox 141, DNT is no longer sent with Enhanced Tracking Protection Strict mode, according to [Bug 1951781](https://bugzilla.mozilla.org/show_bug.cgi?id=1951781).
-- You can check whether they are sent using [BrowserLeaks HTTP/2 Fingerprinting](https://browserleaks.com/http2).
 
 Avoid changing your fingerprint out of the big buckets is the most important part since gain in tracking protection by sending them is little, if not none, with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) enabled.
 
@@ -307,7 +306,9 @@ combinedfox, however, changes `privacy.globalprivacycontrol.enabled` to true bec
   - there are more people enabling the “Tell websites not to sell or share my data” setting now, and
 - GPC is now honored by a lot of highly ranked sites and enforced in many regions.
 
-Note that they have both HTTP header and navigator object and changing preferences in `about:config` changing both. If you only changes one (such as using an extension that only removes or adds HTTP header) and makes the two inconsistent, it will be an even more unique fingerprint.
+They have both HTTP header and navigator object and changing preferences in `about:config` changing both. If you only changes one (such as using an extension that only removes or adds HTTP header) and makes the two inconsistent, it will be an even more unique fingerprint.
+
+You can check whether the HTTP headers are sent using [BrowserLeaks HTTP/2 Fingerprinting](https://browserleaks.com/http2) and whether the navigator objects are sent using [BrowserLeaks JavaScript Browser Information](https://browserleaks.com/javascript).
 
 Refer to [Bug 1670058](https://bugzilla.mozilla.org/show_bug.cgi?id=1670058), [arkenfox issue 1542](https://github.com/arkenfox/user.js/issues/1542), and [2032](https://github.com/arkenfox/user.js/issues/2032) for more information.
 
