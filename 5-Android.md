@@ -35,7 +35,7 @@ Refer to [Fennec F-Droid on F-Droid](https://f-droid.org/packages/org.mozilla.fe
 
 If adding extension redirects to download, go to IronFox settings, turn off Allow installation of add-ons and turn on again.
 
-It may still send DNT header, and it is recommended to go to `about:config` and toggle `privacy.donottrackheader.enabled` to false to remove it. Refer to [Do Not Track (DN) and Global Privacy Control (GPC)](https://github.com/Willie169/combinedfox/wiki/6-Explanations#do-not-track-dnt-and-global-privacy-control-gpc) section for more information.
+It may still send DNT header, and it is recommended to go to `about:config` and toggle `privacy.donottrackheader.enabled` to false to remove it. Refer to [Do Not Track (DNT) and Global Privacy Control (GPC)](https://github.com/Willie169/combinedfox/wiki/6-Explanations#do-not-track-dnt-and-global-privacy-control-gpc) section for more information.
 
 Refer to [IronFox documentation](https://ironfoxoss.org/docs) and [repo](https://gitlab.com/ironfox-oss/IronFox) for more information.
 
