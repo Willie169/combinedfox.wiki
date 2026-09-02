@@ -269,15 +269,23 @@ The following preferences in Firefox control `Referrer`-Policy:
 
 ### Do Not Track (DNT) and Global Privacy Control (GPC)
 
-According to [Wikipedia](https://en.wikipedia.org/wiki/Do_Not_Track),
+- Do Not Track (DNT): DNT header and navigator object. Can be not sent or
+    - 0: The user prefers to allow tracking on the target site.
+    - 1: The user prefers not to be tracked on the target site.
+    - null: The user has not specified a preference about tracking.
 
-> Do Not Track (DNT) is a deprecated non-standard HTTP header field designed to allow internet users to opt out of tracking by websites, which includes the collection of data regarding a user's activity across multiple distinct contexts, and the retention, use, or sharing of data derived from that activity outside the context in which it occurred.
->
-> However, the header failed to find widespread respect among publishers, due to the lack of legislation requiring companies to support the DNT header and confusion about the header's meaning. The DNT header was abandoned by standards bodies such as the W3C.
+    According to [Wikipedia](https://en.wikipedia.org/wiki/Do_Not_Track),
 
-According to [Wikipedia](https://en.wikipedia.org/wiki/Global_Privacy_Control),
+    > Do Not Track (DNT) is a deprecated non-standard HTTP header field designed to allow internet users to opt out of tracking by websites, which includes the collection of data regarding a user's activity across multiple distinct contexts, and the retention, use, or sharing of data derived from that activity outside the context in which it occurred.
+    >
+    > However, the header failed to find widespread respect among publishers, due to the lack of legislation requiring companies to support the DNT header and confusion about the header's meaning. The DNT header was abandoned by standards bodies such as the W3C.
 
-> Global Privacy Control (GPC) is a set of web technologies that can be used to inform websites of the user's wish to have their information not be sold or used by ad trackers. Unlike the now-deprecated Do Not Track header, which was unsuccessful as it was ignored by third parties, GPC is intended to have legal force under privacy laws.
+- Global Privacy Control (GPC): Sec-GPC header and navigator object. Can be not sent or:
+    - 1: The user has indicated that they prefer their information not be shared with, or sold to, third parties. Otherwise, the header is not sent, which indicates that either the user has not made a decision or the user is okay with their information being shared with or sold to third parties.
+
+    According to [Wikipedia](https://en.wikipedia.org/wiki/Global_Privacy_Control),
+
+    > Global Privacy Control (GPC) is a set of web technologies that can be used to inform websites of the user's wish to have their information not be sold or used by ad trackers. Unlike the now-deprecated Do Not Track header, which was unsuccessful as it was ignored by third parties, GPC is intended to have legal force under privacy laws.
 
 - DNT is controlled by `privacy.donottrackheader.enabled` preference. (default, combined: false)
 - GPC in non-private browsing mode is controlled by `privacy.globalprivacycontrol.enabled` preference (default: false, combinedfox: true)
@@ -287,7 +295,7 @@ According to [Wikipedia](https://en.wikipedia.org/wiki/Global_Privacy_Control),
   > The “Do Not Track” checkbox has been removed from preferences. If you wish to ask websites to respect your privacy, you can use the “Tell websites not to sell or share my data” setting instead. This option is built on top of the Global Privacy Control (GPC).
 
 - Since Firefox 141, DNT is no longer sent with Enhanced Tracking Protection Strict mode, according to [Bug 1951781](https://bugzilla.mozilla.org/show_bug.cgi?id=1951781).
-- If your browser still sends DNT, you can use Remove DNT (DoNotTrack) Header from Requests extension to remove it. Refer to [Extensions](https://github.com/Willie169/combinedfox/wiki/3-Extensions).
+- You can check whether they are sent using [BrowserLeaks HTTP/2 Fingerprinting](https://browserleaks.com/http2).
 
 Avoid changing your fingerprint out of the big buckets is the most important part since gain in tracking protection by sending them is little, if not none, with Total Cookie Protection (TCP) / dynamic First Party Isolation (dFPI) enabled.
 
@@ -298,6 +306,8 @@ combinedfox, however, changes `privacy.globalprivacycontrol.enabled` to true bec
   - `privacy.globalprivacycontrol.pbmode.enabled` is true by default and
   - there are more people enabling the “Tell websites not to sell or share my data” setting now, and
 - GPC is now honored by a lot of highly ranked sites and enforced in many regions.
+
+Note that they have both HTTP header and navigator object and changing preferences in `about:config` changing both. If you only changes one (such as using an extension that only removes or adds HTTP header) and makes the two inconsistent, it will be an even more unique fingerprint.
 
 Refer to [Bug 1670058](https://bugzilla.mozilla.org/show_bug.cgi?id=1670058), [arkenfox issue 1542](https://github.com/arkenfox/user.js/issues/1542), and [2032](https://github.com/arkenfox/user.js/issues/2032) for more information.
 
