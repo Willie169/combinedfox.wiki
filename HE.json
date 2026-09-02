@@ -93,22 +93,6 @@
 				"user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:154.0) Gecko/20100101 Firefox/154.0"
 			},
 			"encoding": "utf-8"
-		},
-		{
-			"enable": true,
-			"group": "Ungrouped",
-			"ruleType": "modifySendHeader",
-			"isFunction": false,
-			"code": "",
-			"forceRunner": "auto",
-			"name": "Send Global Privacy Control (GPC) Header",
-			"headers": {
-				"sec-gpc": "1"
-			},
-			"condition": {
-				"all": true
-			},
-			"encoding": "UTF-8"
 		}
 	],
 	"receiveHeader": [],
