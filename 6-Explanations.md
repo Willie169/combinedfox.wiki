@@ -166,7 +166,7 @@ Fingerprinting protection in Firefox:
  
     but [Bug 1475831](https://bugzilla.mozilla.org/show_bug.cgi?id=1475831) has actually been resolved.
 
-### Trusted Recursive Resolver (TRR) / DNS-over-HTTPS (DoH) and Captive Portal detection
+### Trusted Recursive Resolver (TRR) / DNS-over-HTTPS (DoH)
 
 DNS-over-HTTPS (DoH) allows DNS to be resolved with enhanced privacy, secure transfers and comparable performance.
 
@@ -200,19 +200,6 @@ The following preferences in Firefox control TRR/DoH behavior: (Only those found
   - Trigger a "RetryTRR" Confirmation which will start a fresh connection for TRR, and then retry the lookup with TRR.
   - If the second attempt failed, fallback to native if `network.trr.strict_native_fallback` is false.
 - `network.trr.strict_native_fallback`: (default false) Described in `network.trr.retry_on_recoverable_errors`.
-
-When you connect to public Wi-Fi, like an airport, coffee shop, or a corporate guest network, you often see a web page asking you to sign in, accept terms, or enter a password before you can use the internet. This page is called a captive portal. Most captive portals ask you to agree to an Acceptable Use Policy (AUP).
-
-The following preferences in Firefox control TRR/DoH behavior:
-- `captivedetect.canonicalURL`: (default, combinedfox: http://detectportal.firefox.com/canonical.html, arkenfox: <code></code>)
-- `network.captive-portal-service.enabled`: (default, combinedfox: true, arkenfox: false)
-When `captivedetect.canonicalURL` is set to http://detectportal.firefox.com/canonical.html and `network.captive-portal-service.enabled` is set to true, Firefox tests if the connection is a captive portal by regularly connecting to http://detectportal.firefox.com/canonical.html and make connections to this URL to check if your current network supports certain technologies such as IPv6. Note that the DNS request of detectportal.firefox.com is sent to native DNS resolver no matter what TRR preferences are.
-
-Some captive portal can only be detected but can't be connected when `network.trr.mode = 3`, with the cost of DNS leak, you can set Privacy and Security > DNS over HTTPS to Off or set <code>network.ttr.mode</code> preference to <code>5</code> in <a href="about:config">about:config</a> temporarily.
-
-On network with outdates TLS configurations, you may need to disable Trusted Recursive Resolver (TRR) / DNS-over-HTTPS (DoH) in your browser. For Firefox, that is, setting Privacy and Security > DNS over HTTPS to Off or setting <code>network.ttr.mode</code> preference to <code>5</code> in <a href="about:config">about:config</a>. To avoid DNS leak in this condition, configure your system DNS to use custom servers with tools such as [dnscrypt-proxy](https://github.com/DNSCrypt/dnscrypt-proxy). Refer to my [WPA-PEAP-TLS-network-Linux](https://github.com/Willie169/WPA-PEAP-TLS-network-Linux) repo for how to connect to a such network on Linux.
-
-Others:
 - `network.trr.wait-for-portal`: According to [Mozilla Wiki](https://wiki.mozilla.org/Trusted_Recursive_Resolver),
 
   > (default: false) set this boolean to **true** to tell Firefox to wait for the captive portal detection before TRR is used. (on Android, this will default to **false** since the captive portal handling is done outside of Firefox, by the OS itself.)
@@ -226,7 +213,20 @@ Others:
 
   > The native resolver will still be used for portal detection and telemetry (Bug 1593873)
 
-  However, I can't reproduce such connection and the bug is labeled RESOLVED INVALID, so I'll assmue that it doesn't exist now. Note that the behavior about detectportal.firefox.com is expected and can be disabled with `network.captive-portal-service.enabled = false`.
+  However, I can't reproduce such connection and the bug is labeled RESOLVED INVALID, so I'll assume that it doesn't exist now. The behavior about detectportal.firefox.com is expected and can be disabled with `network.captive-portal-service.enabled = false`. Refer to [Captive Portal Detection](#captive-portal-detection) section for more information.
+
+### Captive Portal Detection
+
+When you connect to public Wi-Fi, like an airport, coffee shop, or a corporate guest network, you often see a web page asking you to sign in, accept terms, or enter a password before you can use the internet. This page is called a captive portal. Most captive portals ask you to agree to an Acceptable Use Policy (AUP).
+
+The following preferences in Firefox control TRR/DoH behavior:
+- `captivedetect.canonicalURL`: (default: http://detectportal.firefox.com/canonical.html, arkenfox, combinedfox: <code></code>)
+- `network.captive-portal-service.enabled`: (default: true, arkenfox, combinedfox: false)
+When `captivedetect.canonicalURL` is set to http://detectportal.firefox.com/canonical.html and `network.captive-portal-service.enabled` is set to true, Firefox tests if the connection is a captive portal by regularly connecting to <http://detectportal.firefox.com/canonical.html> and make connections to this URL to check if your current network supports certain technologies such as IPv6. Any DNS request of detectportal.firefox.com in Firefox is sent to native DNS resolver no matter what TRR preferences are when `network.captive-portal-service.enabled` is true.
+
+Some captive portal can only be detected but can't be connected when `network.trr.mode = 3`, with the cost of DNS leak, you can set Privacy and Security > DNS over HTTPS to Off or set <code>network.ttr.mode</code> preference to <code>5</code> in <a href="about:config">about:config</a> temporarily.
+
+On network with outdated TLS configurations, you may need to disable Trusted Recursive Resolver (TRR) / DNS-over-HTTPS (DoH) in your browser. For Firefox, that is, setting Privacy and Security > DNS over HTTPS to Off or setting <code>network.ttr.mode</code> preference to <code>5</code> in <a href="about:config">about:config</a>. To avoid DNS leak in this condition, configure your system DNS to use custom servers with tools such as [dnscrypt-proxy](https://github.com/DNSCrypt/dnscrypt-proxy). Refer to my [WPA-PEAP-TLS-network-Linux](https://github.com/Willie169/WPA-PEAP-TLS-network-Linux) repo for how to connect to a such network on Linux.
 
 ### Referrer Policy
 
