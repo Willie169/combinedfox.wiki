@@ -7,7 +7,7 @@
 			"isFunction": false,
 			"code": "",
 			"forceRunner": "auto",
-			"name": "Redirect X to nitter.net (disabled due to cease and desist of Nitter)",
+			"name": "Redirect X to nitter.net (will be re-enabled after Nitter is back)",
 			"condition": {
 				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:twitter|x)\\.com(\\/.*)?$"
 			},
@@ -54,6 +54,20 @@
 				"regex": "^(?!.*\\.rss$)(?:https?:\\/\\/)?(?:www\\.)?(?:old\\.)?(?:reddit\\.com|redd\\.it)(\\/.*)?$"
 			},
 			"to": "https://redlib.catsarch.com$1",
+			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "redirect",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "web_request",
+			"name": "Redirect Instagram to kittygram.irelephant.net",
+			"condition": {
+				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:instagram\\.com|ig\\.me)(\\/.*)?$"
+			},
+			"to": "https://kittygram.irelephant.net$1",
 			"encoding": "utf-8"
 		}
 	],
