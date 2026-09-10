@@ -79,7 +79,7 @@
 			"isFunction": false,
 			"code": "",
 			"forceRunner": "auto",
-			"name": "Zhihu User-Agent spoof to Android Firefox",
+			"name": "Zhihu User-Agent spoof to Android Firefox to skip login on desktop",
 			"condition": {
 				"domain": [
 					"zhihu.com"
@@ -97,10 +97,28 @@
 			"isFunction": false,
 			"code": "",
 			"forceRunner": "auto",
-			"name": "BiliBili User-Agent spoof to Linux Firefox (Android needs to enable Desktop site)",
+			"name": "BiliBili User-Agent spoof to Linux Firefox to play videos on Android (Android needs to enable Desktop site)",
 			"condition": {
 				"domain": [
 					"bilibili.com"
+				]
+			},
+			"headers": {
+				"user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:154.0) Gecko/20100101 Firefox/154.0"
+			},
+			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "modifySendHeader",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "auto",
+			"name": "Discord User-Agent spoof to Linux Firefox for inviting links to not redirect to app on Android (Android needs to enable Desktop site)",
+			"condition": {
+				"domain": [
+					"discord.com"
 				]
 			},
 			"headers": {
