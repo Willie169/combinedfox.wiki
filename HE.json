@@ -125,6 +125,24 @@
 				"user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:154.0) Gecko/20100101 Firefox/154.0"
 			},
 			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "modifySendHeader",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "auto",
+			"name": "Google Chat User-Agent spoof to Linux Firefox to use on Android (Android needs to enable Desktop site)",
+			"condition": {
+				"domain": [
+					"chat.google.com"
+				]
+			},
+			"headers": {
+				"user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:154.0) Gecko/20100101 Firefox/154.0"
+			},
+			"encoding": "utf-8"
 		}
 	],
 	"receiveHeader": [],
