@@ -10,12 +10,6 @@ To go to the profile folder, go to `about:support` in Firefox, find the **Profil
 
 If you are using an existing profile, [Backup](#backup) first.
 
-To steps to apply or update combinedfox `user.js` for a profile is as follows:
-1. [Prepare Scripts](#prepare-scripts)
-2. [Cleanup](#cleanup)
-3. Write your [Overrides](#overrides)
-5. [Compose `user.js`](#compose-userjs)
-
 Upon each change of arkenfox, Betterfox, or combinedfox, or your overrides,
 1. Check for the [changelogs and diffs of arkenfox](https://github.com/arkenfox/user.js/issues?q=is%3Aissue%20label%3Achangelog%20OR%20label%3Adiffs)
 2. Check for the [release notes of Betterfox](https://github.com/yokoffing/Betterfox/releases)
@@ -34,11 +28,11 @@ It is recommended to backup before any big change to a profile, such as applying
 
 Be aware that this is your entire profile, so keep it secret. Rolling back will also rollback cookies, saved passwords, bookmarks, extensions, etc.
 
-### Prepare Scripts
+### macOS and Linux
+
+#### Prepare Scripts
 
 This is needed for the first application. When updating, the existing scripts will update themselves. Thus there is no need to re-download them during updates unless they are missing.
-
-#### For macOS and Linux
 
 Download the following files to the profile folder:
 - [`prefsCleaner.sh`](https://github.com/arkenfox/user.js/raw/refs/heads/master/prefsCleaner.sh)
