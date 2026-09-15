@@ -344,27 +344,32 @@ To enable WebGPU in Firefox, go to `about:config`, and set `dom.webgpu.enabled` 
 
 [combinedfox overrides for arkenfox user.js arkenfox-overrides.js](https://github.com/Willie169/combinedfox/raw/refs/heads/main/arkenfox-overrides.js) re-enables the disabled telemetry in TELEMETRY section in arkenfox, while Firefox Home Activity Stream telemetry, Studies, nimbus rollouts, and Normandy/Shield remain disabled.
 
+Firefox telemetry includes:
+- Prio-based Distributed Aggregation Protocol (DAP): Refer to
+    * <https://crypto.stanford.edu/prio>
+    * <https://hacks.mozilla.org/2018/10/testing-privacy-preserving-telemetry-with-prio>
+    * <https://blog.mozilla.org/security/2019/06/06/next-steps-in-privacy-preserving-telemetry-with-prio>
+    * <https://datatracker.ietf.org/doc/draft-ietf-ppm-dap>
+    * <https://blog.mozilla.org/en/firefox/partnership-ohttp-prio>
+- Glean: Refer to
+    * <https://firefox-source-docs.mozilla.org/toolkit/components/glean/index.html>
+    * <https://github.com/mozilla/glean>
+- Oblivious HTTP (OHTTP): Refer to
+    * <https://firefox-source-docs.mozilla.org/toolkit/components/glean/user/ohttp.html>
+    * <https://datatracker.ietf.org/doc/html/draft-ietf-ohai-ohttp-10>
+    * <https://blog.mozilla.org/en/firefox/partnership-ohttp-prio>
+
 Arkenfox and combinedfox do not consider Firefox telemetry to be a privacy or security concern.
-- Telemetry is essential for maintainence of a browser engine, which is very large, complex, and
-- Opt-in telemetry does not work and results in data that is unrepresentative and may be misleading
-   Choice
-   - Every new profile on first use provides data collection/use policy and the abillty to opt-out
-   - It can be disabled at any time (Settings>Permissions and data>Firefox data collection and use)
-   Data
-   - no PII (Personally Identifiable Information)
-   - can be viewed in about:telemetry
-   - uses Prio [1][2][3], Glean [4], Oblivious HTTP [5][6]
+- Telemetry is essential for the maintenance of a browser engine, which is very large, complex, and costly to maintain.
+- Opt-in telemetry does not work and results in data that is unrepresentative and may be misleading.
+- Every new profile on first use provides data collection and use policy and the ability to opt-out.
+- It can be disabled at any time at Settings > Permissions and data > Firefox data collection and use.
+- No Personally Identifiable Information (PII) is sent.
+- Telemetry data can be viewed in `about:telemetry`.
 
 
 Refer to the following sources for more information:
-- [https://ritter.vg/blog-telemetry.html](https://ritter.vg/blog-telemetry.html)
-- 
--  https://crypto.stanford.edu/prio/
--  https://hacks.mozilla.org/2018/10/testing-privacy-preserving-telemetry-with-prio/
--  https://blog.mozilla.org/security/2019/06/06/next-steps-in-privacy-preserving-telemetry-with-prio/
--  https://firefox-source-docs.mozilla.org/toolkit/components/glean/index.html
--  https://firefox-source-docs.mozilla.org/toolkit/components/glean/user/ohttp.html
--  https://blog.mozilla.org/en/tag/oblivious-http/
+- <https://ritter.vg/blog-telemetry.html>
 - [arkenfox issue 1660](https://github.com/arkenfox/user.js/issues/1660)
 - [arkenfox issue 1942](https://github.com/arkenfox/user.js/issues/1942)
 
