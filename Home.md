@@ -1,7 +1,7 @@
 ## Table of Contents
 
-1. [Basics](https://github.com/Willie169/combinedfox/wiki/1-Basics)
-2. [Usage](https://github.com/Willie169/combinedfox/wiki/2-Usage)
+1. [Browsers](https://github.com/Willie169/combinedfox/wiki/1-Browsers)
+2. [Combinedfox-User.js](https://github.com/Willie169/combinedfox/wiki/2-Combinedfox-User.js)
 3. [Extensions](https://github.com/Willie169/combinedfox/wiki/3-Extensions)
 4. [Search Engines](https://github.com/Willie169/combinedfox/wiki/4-Search-Engines)
 5. [Android](https://github.com/Willie169/combinedfox/wiki/5-Android)
