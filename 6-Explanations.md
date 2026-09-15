@@ -342,6 +342,8 @@ To enable WebGPU in Firefox, go to `about:config`, and set `dom.webgpu.enabled` 
 
 ### Telemetry
 
+According to [62f1346c-4576-42b3-afcb-23ef1820da34's comment on arkenfox pull request 2056](https://github.com/arkenfox/user.js/pull/2056#issuecomment-5605912495) and [arkenfox issue 2076](https://github.com/arkenfox/user.js/issues/2076), if `browser.profiles.enabled` is set to true (default since FF150 and set to true in Peskyfox), all profiles share the same settings for Settings > Permissions and data > Firefox data collection and use and the corresponding user.js prefs are not honored. You might want to check and manually adjust those settings in the GUI of one of your profiles.
+
 [combinedfox overrides for arkenfox user.js arkenfox-overrides.js](https://github.com/Willie169/combinedfox/raw/refs/heads/main/arkenfox-overrides.js) re-enables the disabled telemetry in TELEMETRY section in arkenfox because
 - Arkenfox and combinedfox do not consider these Firefox telemetry to be a privacy or security concern.
 - Building a browser is hard; building a good browser inevitably requires gathering a lot of data to make sure that things that work in the lab work in the field, according to [moz://a HACKS Testing Privacy-Preserving Telemetry with Prio](https://hacks.mozilla.org/2018/10/testing-privacy-preserving-telemetry-with-prio).
@@ -371,8 +373,6 @@ However, the followings that are disabled in arkenfox and remain disabled in com
     * [Normandy](https://mozilla.github.io/normandy)
 - Nimbus rollouts/experiments: Refer to:
     * [Mozilla Nimbus Documentation/Experiemnter documentation](https://experimenter.info)
-
-According to [62f1346c-4576-42b3-afcb-23ef1820da34's comment on arkenfox pull request 2056](https://github.com/arkenfox/user.js/pull/2056#issuecomment-5605912495) and [arkenfox issue 2076](https://github.com/arkenfox/user.js/issues/2076), if `browser.profiles.enabled` is set to true (default since FF150 and set to true in Peskyfox), all profiles share the same settings for Settings > Permissions and data > Firefox data collection and use and the corresponding user.js prefs are not honored. You might want to check and manually adjust those settings in the GUI of one of your profiles.
 
 There are two main ways of gathering data in Firefox:
 - Desktop Telemetry, which is used in Firefox Desktop. Refer to:
