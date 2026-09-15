@@ -348,6 +348,7 @@ According to [62f1346c-4576-42b3-afcb-23ef1820da34's comment on arkenfox pull re
 - Arkenfox and combinedfox do not consider these Firefox telemetry to be a privacy or security concern.
 - Building a browser is hard; building a good browser inevitably requires gathering a lot of data to make sure that things that work in the lab work in the field, according to [moz://a HACKS Testing Privacy-Preserving Telemetry with Prio](https://hacks.mozilla.org/2018/10/testing-privacy-preserving-telemetry-with-prio).
 - There are several problems with opt-in telemetry and asking users: they are prone to inaccurate and misleading data, they're undiscoverable for less technical users, and if they are discoverable, then they are usually displayed in such a way they aggressively shift users' focus, according to [Opt-in Telemetry and Asking Users for Feedback May Not Work in Practice](https://tesk.page/2023/07/16/opt-in-telemetry-and-asking-users-for-feedback-may-not-work-in-practice).
+- No Personally Identifiable Information (PII) is collected, according to [arkenfox commit 3d76c74c](https://github.com/arkenfox/user.js/commit/3d76c74c).
 - Every new profile on first use provides data collection and use policy and the ability to opt-out.
 - It can be disabled at any time.
 - Data collected can be viewed in `about:telemetry`.
