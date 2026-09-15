@@ -349,12 +349,14 @@ To enable WebGPU in Firefox, go to `about:config`, and set `dom.webgpu.enabled` 
    Arkenfox does not consider Firefox telemetry to be a privacy or security concern - comments below.
    But since most arkenfox users prefer it disabled, we'll do that rather than cause overrides.
 
+   READ: https://ritter.vg/blog-telemetry.html
+
    Opt-out
    - Telemetry is essential: a browser engine is a _very_ large complex beast costing billions to maintain
    - Opt-in telemetry _does not_ work and results in data that is unrepresentative and may be misleading
    Choice
    - Every new profile on first use provides data collection/use policy and the abillty to opt-out
-   - It can be disabled at any time (Settings>Privacy & Security>Data Collection and Use)
+   - It can be disabled at any time (Settings>Permissions and data>Firefox data collection and use)
    Data
    - no PII (Personally Identifiable Information)
    - can be viewed in about:telemetry
@@ -369,7 +371,10 @@ To enable WebGPU in Firefox, go to `about:config`, and set `dom.webgpu.enabled` 
 ***/
 ```
 
-Refer to links above, [arkenfox issue 1660](https://github.com/arkenfox/user.js/issues/1660), and [1942](https://github.com/arkenfox/user.js/issues/1942) for more information.
+Refer to the following sources for more information:
+- [https://ritter.vg/blog-telemetry.html](https://ritter.vg/blog-telemetry.html)
+- [arkenfox issue 1660](https://github.com/arkenfox/user.js/issues/1660)
+- [arkenfox issue 1942](https://github.com/arkenfox/user.js/issues/1942)
 
 Crash Reports are disabled in arkenfox and remain disabled in combinedfox because arkenfox/combinedfox modify a lot of preferences, which makes the crash reports not productive to be sent to Mozilla, and the recommended way is to reproduce it in a new profile then send your crash report, according to [arkenfox issue 1625](https://github.com/arkenfox/user.js/issues/1625).
 
