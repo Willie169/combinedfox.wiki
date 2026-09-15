@@ -41,7 +41,7 @@ To go to the profile folder, go to `about:support` in Firefox, find the **Profil
 
 Run the following one-liner in the profile folder to run the updater and prefsCleaner for macOS and Linux. Execute it only if you know what you're doing.
 ```
-./prefsCleaner.sh -s && ./updater.sh -su
+./updater.sh -su && ./prefsCleaner.sh -s
 ```
 
 ### Backup
@@ -65,7 +65,7 @@ Download the following files to the profile folder
 - [`updater.sh`](https://github.com/Willie169/combinedfox/raw/refs/heads/main/updater.sh)
 or execute the following in the profile folder (wget required):
 ```
-wget https://github.com/arkenfox/user.js/raw/refs/heads/master/prefsCleaner.sh
+wget https://github.com/Willie169/combinedfox/raw/refs/heads/main/prefsCleaner.sh
 wget https://github.com/Willie169/combinedfox/raw/refs/heads/main/updater.sh
 ```
 and make them executable:
@@ -77,8 +77,8 @@ chmod +x updater.sh
 #### Windows
 
 Download the following files to the profile folder:
-- [`prefsCleaner.bat`](https://github.com/arkenfox/user.js/raw/refs/heads/master/prefsCleaner.bat)
-- [`updater.bat`](https://github.com/arkenfox/user.js/raw/refs/heads/master/updater.bat)
+- [`prefsCleaner.bat`](https://github.com/Willie169/combinedfox/raw/refs/heads/main/prefsCleaner.bat)
+- [`updater.bat`](https://github.com/Willie169/combinedfox/raw/refs/heads/main/updater.bat)
 
 ### Overrides
 
@@ -103,24 +103,10 @@ arkenfox and combinedfox both set Enhanced Tracking Protection (ETP) Strict mode
 
 ### Updater
 
-Execute [`updater.sh`](https://github.com/Willie169/combinedfox/raw/refs/heads/main/updater.sh) for macOS and Linux and [`updater.bat`](https://github.com/arkenfox/user.js/raw/refs/heads/master/updater.bat) for Windows. The scripts is modified from that of arkenfox with only `user.js` download links changed. Thus, refer to [arkenfox wiki 5.1 Updater [Options]](https://github.com/arkenfox/user.js/wiki/5.1-Updater-%5BOptions%5D) for the instructions.
+Execute `updater.sh` for macOS and Linux and `updater.bat` for Windows. The scripts is modified from that of arkenfox with `user.js` download links changed to those of combinedfox. Thus, refer to [arkenfox wiki 5.1 Updater [Options]](https://github.com/arkenfox/user.js/wiki/5.1-Updater-%5BOptions%5D) for the instructions.
 
 ### prefsCleaner
 
-Execute [`prefsCleaner.sh`](https://github.com/arkenfox/user.js/raw/refs/heads/master/prefsCleaner.sh) for macOS and Linux and [`prefsCleaner.bat`](https://github.com/arkenfox/user.js/raw/refs/heads/master/prefsCleaner.bat) for Windows. Do not delete `user.js` before execution since the scripts depend on it. Refer to [arkenfox wiki 3.5 prefsCleaner](https://github.com/arkenfox/user.js/wiki/3.5-prefsCleaner) for the instructions.
-
-### Migrate from 1.x
-
-#### MacOS and Linux
-
-1. Go to the profile folder.
-2. Optionally remove old backups
-    ```
-    rm -rf userjs_backups useroverridesjs_backups
-    ```
-
-
-
-
+Execute `prefsCleaner.sh` for macOS and Linux and `prefsCleaner.bat` for Windows. Do not delete `user.js` before execution since the scripts depend on it. The scripts are copied from the branch of arkenfox that combinedfox is currently using. Thus, refer to [arkenfox wiki 3.5 prefsCleaner](https://github.com/arkenfox/user.js/wiki/3.5-prefsCleaner) for the instructions.
 
 Next: [3. Extensions](https://github.com/Willie169/combinedfox/wiki/3-Extensions)

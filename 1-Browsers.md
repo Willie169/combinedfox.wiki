@@ -31,3 +31,4 @@ The combinedfox instructions and extensions settings in this wiki cover recent e
 
 Refer to [PrivacyTests.org](https://privacytests.org) for a regular independent report of how default browsers fare in various privacy tests.
 
+Next: [Combinedfox-User.js](https://github.com/Willie169/combinedfox/wiki/2-Combinedfox-User.js)
