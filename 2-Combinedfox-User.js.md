@@ -1,4 +1,4 @@
-## Combinedfox User.js 
+## Combinedfox User.js
 
 ### User.js
 

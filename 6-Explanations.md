@@ -163,7 +163,7 @@ Fingerprinting protection in Firefox:
   - Block data URL pages: CanvasBlocker settings page claims that
 
     > Data URL pages cannot be protected against fingerprinting (see https://bugzilla.mozilla.org/show_bug.cgi?id=1475831). Blocking them prevents the real fingerprint to reach any server.
- 
+
     but [Bug 1475831](https://bugzilla.mozilla.org/show_bug.cgi?id=1475831) has actually been resolved.
 
 ### Trusted Recursive Resolver (TRR) / DNS-over-HTTPS (DoH)
@@ -359,7 +359,7 @@ Refer to the following sources for more information:
 - [arkenfox issue 1660](https://github.com/arkenfox/user.js/issues/1660)
 - [arkenfox issue 1942](https://github.com/arkenfox/user.js/issues/1942)
 
-Reverse them to disabled in your overrides if you don't want them.
+Reverse them to disabled in your overrides if your threat model calls for it.
 
 However, the followings that are disabled in arkenfox and remain disabled in combinedfox.
 - Crash Reports: arkenfox/combinedfox modify a lot of preferences, which makes the crash reports not productive to be sent to Mozilla, and the recommended way is to reproduce it in a new profile then send your crash report, according to [arkenfox issue 1625](https://github.com/arkenfox/user.js/issues/1625). Also crash report can contain personal identifiable information (PII). Refer to [Mozilla Support Crash reports in Firefox for Desktop](https://support.mozilla.org/en-US/kb/crash-report) for more information.
@@ -380,15 +380,16 @@ There are two main ways of gathering data in Firefox:
     * [Mozilla Data Documentation Glean](https://docs.telemetry.mozilla.org/concepts/glean/glean.html)
     * [The Glean Dictionary](https://dictionary.telemetry.mozilla.org)
     * [The Glean SDK Book](https://mozilla.github.io/glean/book/index.html)
+    * [GitHub mozilla/glean](https://github.com/mozilla/glean)
 
 There are three way of sending collected data:
-- Regular
+- Regular telemetry: It discards your IP immediately, according to [ritter.vg telemetry helps. you still get to turn it off](https://ritter.vg/blog-telemetry.html)
 - Oblivious HTTP (OHTTP): It works by routing encrypted data through an intermediary to conceal its source. Refer to
-    * <https://firefox-source-docs.mozilla.org/toolkit/components/glean/user/ohttp.html>
+    * [Firefox Source Docs Using Oblivious HTTP in Firefox on Glean](https://firefox-source-docs.mozilla.org/toolkit/components/glean/user/ohttp.html)
     * [Built for privacy: Partnering to deploy Oblivious HTTP and Prio in Firefox](https://blog.mozilla.org/en/firefox/partnership-ohttp-prio)
     * [Datatracker Oblivious HTTP](https://datatracker.ietf.org/doc/html/draft-ietf-ohai-ohttp-10)
 - Prio/Distributed Aggregation Protocol (DAP): It splits the data into two shares and sends each share to a different server. Refer to
-    * <https://crypto.stanford.edu/prio>
+    * [PrioPrivate, Robust, and Scalable Computation of Aggregate Statistics](https://crypto.stanford.edu/prio)
     * [moz://a HACKS Testing Privacy-Preserving Telemetry with Prio](https://hacks.mozilla.org/2018/10/testing-privacy-preserving-telemetry-with-prio)
     * [Mozilla Security Blog Next steps in privacy-preserving Telemetry with Prio](https://blog.mozilla.org/security/2019/06/06/next-steps-in-privacy-preserving-telemetry-with-prio)
     * [Built for privacy: Partnering to deploy Oblivious HTTP and Prio in Firefox](https://blog.mozilla.org/en/firefox/partnership-ohttp-prio)

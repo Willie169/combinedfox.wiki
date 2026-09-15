@@ -26,9 +26,12 @@
 - <https://codeberg.org/rusty-snake/firefox-config>
 - <https://coveryourtracks.eff.org>
 - <https://crypto.stanford.edu/prio>
+- <https://datatracker.ietf.org>
 - <https://dbaron.org/mozilla/visited-privacy>
 - <https://developer.mozilla.org>
+- <https://dictionary.telemetry.mozilla.org>
 - <https://docs.google.com/document/u/1/d/e/2PACX-1vRBLr_2dxus-aYhZRUkW9Q3B1K0uC-a0qQyE3kQDTU3pcNpDHb36-Pfo9fbETk89e7Jz4nkrqwRhi4j/pub>
+- <https://docs.telemetry.mozilla.org>
 - <https://domeventviewer.com>
 - <https://dopiaza.org/goodies/data-uri-generator>
 - <https://duckduckgo.com/duckduckgo-help-pages>
@@ -37,8 +40,8 @@
 - <https://educatedguesswork.org/posts/traffic-relaying>
 - <https://en.wikipedia.org/wiki/Do_Not_Track>
 - <https://en.wikipedia.org/wiki/Global_Privacy_Control>
+- <https://experimenter.info>
 - <https://fingerprintjs.github.io/fingerprintjs>
-- <https://firefox-source-docs.mozilla.org/index.html>
 - <https://firefox-source-docs.mozilla.org>
 - <https://frantzmiccoli.github.io/visited-captcha-history>
 - <https://gist.github.com/RubenKelevra/fd66c2f856d703260ecdf0379c4f59db?permalink_comment_id=4532937#gistcomment-4532937>
@@ -81,6 +84,7 @@
 - <https://github.com/libredirect/browser_extension>
 - <https://github.com/mozilla-firefox/firefox>
 - <https://github.com/mozilla/fx-private-relay-add-on>
+- <https://github.com/mozilla/glean>
 - <https://github.com/mozilla/multi-account-containers>
 - <https://github.com/omegaee/my-fingerprint>
 - <https://github.com/sblask-webextensions/webextension-skip-redirect>
@@ -117,6 +121,8 @@
 - <https://madaidans-insecurities.github.io/firefox-chromium.html>
 - <https://mathiasbynens.github.io/rel-noopener>
 - <https://medium.com/georg-fritzsche/data-preference-changes-in-firefox-58-2d5df9c428b5>
+- <https://mozilla.github.io/glean/book/index.html>
+- <https://mozilla.github.io/normandy>
 - <https://mullvad.net/en/browser>
 - <https://news.ycombinator.com/item?id=40450267>
 - <https://openuserjs.org>
@@ -129,6 +135,7 @@
 - <https://privacycheck.sec.lrz.de/index.html>
 - <https://privacytests.org>
 - <https://regex101.com/r/vHEc61/1>
+- <https://ritter.vg/blog-telemetry.html>
 - <https://searchfox.org>
 - <https://serpapi.com/blog/google-search-parameters>
 - <https://sourceforge.net/projects/mobidevtools>
@@ -152,6 +159,7 @@
 - <https://www.howsmyssl.com>
 - <https://www.kephyr.com/popupkillertest/index.html>
 - <https://www.mike-gualtieri.com/css-exfil-vulnerability-tester>
+- <https://www.mozilla.org/en-US/privacy>
 - <https://www.ndss-symposium.org/ndss2017/ndss-2017-programme/cross-browser-fingerprinting-os-and-hardware-level-features>
 - <https://www.privacyguides.org>
 - <https://www.reddit.com/r/Fedora/comments/12yxxzm/firefox_with_webgpu_seems_to_work_well_in_f38>
