@@ -1,5 +1,7 @@
 ### Introduction
 
+To migrate from 1.x versions to 2.x or newer versions of combinedfox `user.js` see [Migrate from 1.x](#migrate-from-1x).
+
 It is highly recommended to read [combinedfox wiki](https://github.com/Willie169/combinedfox/wiki) and [arkenfox wiki](https://github.com/arkenfox/user.js/wiki) and recommended to read all files listed in [contents of combinedfox user.js](https://github.com/Willie169/combinedfox/wiki/1-Basics#contents-of-combinedfox-userjs) before using combinedfox `user.js`.
 
 To apply combinedfox `user.js`, you can either use a new profile, which can be created in the Profiles entry or the entry whose name is current profile name of Firefox application menu at the top right, or an existing profile.
@@ -12,18 +14,15 @@ To steps to apply or update combinedfox `user.js` for a profile is as follows:
 1. [Prepare Scripts](#prepare-scripts)
 2. [Cleanup](#cleanup)
 3. Write your [Overrides](#overrides)
-4. [Compose `user-overrides.js`](#compose-user-overridesjs)
 5. [Compose `user.js`](#compose-userjs)
 
-Upon each release of arkenfox, Betterfox, or combinedfox, and upon any modification to your overrides,
-1. Check for the latest [changelog of arkenfox](https://github.com/arkenfox/user.js/issues?utf8=%E2%9C%93&q=is%3Aissue+label%3Achangelog)
-2. Check for the latest [release notes of Betterfox](https://github.com/yokoffing/Betterfox/releases)
-3. Check for the latest [release notes of combinedfox](https://github.com/yokoffing/combinedfox/releases)
+Upon each change of arkenfox, Betterfox, or combinedfox, or your overrides,
+1. Check for the [changelogs and diffs of arkenfox](https://github.com/arkenfox/user.js/issues?q=is%3Aissue%20label%3Achangelog%20OR%20label%3Adiffs)
+2. Check for the [release notes of Betterfox](https://github.com/yokoffing/Betterfox/releases)
+3. Check for the [combinefox wiki changes](https://github.com/Willie169/combinedfox/wiki/2-Usage)
 4. Update combinedfox `user.js`
 
 For security reason, always update browser as soon as possible. Do not wait on arkenfox, Betterfox, or combinedfox.
-
-Refer to [arkenfox wiki 3.4 Apply & Update & Maintain](https://github.com/arkenfox/user.js/wiki/3.4-Apply-&-Update-&-Maintain) for more information.
 
 ### Backup
 
@@ -65,7 +64,6 @@ chmod +x updater.sh
 
 Download the following files to the profile folder:
 - [`prefsCleaner.bat`](https://github.com/arkenfox/user.js/raw/refs/heads/master/prefsCleaner.bat)
-- [`updater.bat`](https://github.com/arkenfox/user.js/raw/refs/heads/master/updater.bat)
 
 ### Overrides
 
