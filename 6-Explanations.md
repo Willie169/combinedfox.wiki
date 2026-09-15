@@ -342,38 +342,51 @@ To enable WebGPU in Firefox, go to `about:config`, and set `dom.webgpu.enabled` 
 
 ### Telemetry
 
-[combinedfox overrides for arkenfox user.js arkenfox-overrides.js](https://github.com/Willie169/combinedfox/raw/refs/heads/main/arkenfox-overrides.js) re-enables the disabled telemetry in TELEMETRY section in arkenfox, while Firefox Home Activity Stream telemetry, Studies, nimbus rollouts, and Normandy/Shield remain disabled.
+[combinedfox overrides for arkenfox user.js arkenfox-overrides.js](https://github.com/Willie169/combinedfox/raw/refs/heads/main/arkenfox-overrides.js) re-enables the disabled telemetry in TELEMETRY section in arkenfox because Arkenfox and combinedfox do not consider these Firefox telemetry to be a privacy or security concern. However the followings that are disabled in arkenfox and remain disabled in combinedfox.
+- Crash Reports: arkenfox/combinedfox modify a lot of preferences, which makes the crash reports not productive to be sent to Mozilla, and the recommended way is to reproduce it in a new profile then send your crash report, according to [arkenfox issue 1625](https://github.com/arkenfox/user.js/issues/1625). Also crash report can contain personal identifiable information (PII). Refer to [Mozilla Support Crash reports in Firefox for Desktop](https://support.mozilla.org/en-US/kb/crash-report) for more information.
+- Firefox Home/Activity Stream telemetry: Refer to [Mozilla Data Documentation Activity Stream Datasets](https://docs.telemetry.mozilla.org/datasets/obsolete/activity-stream/reference).
+- Shield Studies/Normandy (Shield Recipe Client): Refer to
+    * [MozillaWiki Firefox/Shield/Shield Studies](https://wiki.mozilla.org/Firefox/Shield/Shield_Studies)
+    * [Mozilla Support Sheild](https://support.mozilla.org/en-US/kb/shield)
+    * [Firefox Source Docs Shield Recipe Client](https://firefox-source-docs.mozilla.org/toolkit/components/normandy/normandy)
+    * [Normandy](https://mozilla.github.io/normandy)
+- Nimbus rollouts/experiments: Refer to:
+    * [Mozilla Nimbus Documentation/Experiemnter documentation](https://experimenter.info)
 
-Firefox telemetry includes:
+Data collected can be viewed in `about:telemetry`.
+
+There are two main ways of gathering data in Firefox:
+- Desktop Telemetry, which is used in Firefox Desktop. Refer to:
+    * [Firefox Source Docs Telemetry](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/index.html)
+- Glean, which is Mozilla's newer telemetry framework and used in all Mozilla projects needing data collection. Refer to:
+    * [Firefox Source Docs Firefox on Glean (FOG)](https://firefox-source-docs.mozilla.org/toolkit/components/glean/index.html)
+    * [Mozilla Data Documentation Glean](https://docs.telemetry.mozilla.org/concepts/glean/glean.html)
+
 - Prio-based Distributed Aggregation Protocol (DAP): Refer to
     * <https://crypto.stanford.edu/prio>
     * <https://hacks.mozilla.org/2018/10/testing-privacy-preserving-telemetry-with-prio>
     * <https://blog.mozilla.org/security/2019/06/06/next-steps-in-privacy-preserving-telemetry-with-prio>
-    * <https://datatracker.ietf.org/doc/draft-ietf-ppm-dap>
     * <https://blog.mozilla.org/en/firefox/partnership-ohttp-prio>
-- Glean: Refer to
-    * <https://firefox-source-docs.mozilla.org/toolkit/components/glean/index.html>
-    * <https://github.com/mozilla/glean>
+    * <https://datatracker.ietf.org/doc/draft-ietf-ppm-dap>
 - Oblivious HTTP (OHTTP): Refer to
     * <https://firefox-source-docs.mozilla.org/toolkit/components/glean/user/ohttp.html>
-    * <https://datatracker.ietf.org/doc/html/draft-ietf-ohai-ohttp-10>
     * <https://blog.mozilla.org/en/firefox/partnership-ohttp-prio>
+    * <https://datatracker.ietf.org/doc/html/draft-ietf-ohai-ohttp-10>
 
-Arkenfox and combinedfox do not consider Firefox telemetry to be a privacy or security concern.
 - Telemetry is essential for the maintenance of a browser engine, which is very large, complex, and costly to maintain.
 - Opt-in telemetry does not work and results in data that is unrepresentative and may be misleading.
 - Every new profile on first use provides data collection and use policy and the ability to opt-out.
 - It can be disabled at any time at Settings > Permissions and data > Firefox data collection and use.
 - No Personally Identifiable Information (PII) is sent.
-- Telemetry data can be viewed in `about:telemetry`.
 
 
 Refer to the following sources for more information:
-- <https://ritter.vg/blog-telemetry.html>
+- [ritter.vg telemetry helps. you still get to turn it off](https://ritter.vg/blog-telemetry.html)
+- [Mozilla Data Documentation](https://docs.telemetry.mozilla.org)
+- [Firefox Privacy Notice](https://www.mozilla.org/en-US/privacy/firefox)
 - [arkenfox issue 1660](https://github.com/arkenfox/user.js/issues/1660)
 - [arkenfox issue 1942](https://github.com/arkenfox/user.js/issues/1942)
 
-Crash Reports are disabled in arkenfox and remain disabled in combinedfox because arkenfox/combinedfox modify a lot of preferences, which makes the crash reports not productive to be sent to Mozilla, and the recommended way is to reproduce it in a new profile then send your crash report, according to [arkenfox issue 1625](https://github.com/arkenfox/user.js/issues/1625).
 
 ### Tor Browser
 
