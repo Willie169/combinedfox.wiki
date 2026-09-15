@@ -133,6 +133,7 @@
 - <https://serpapi.com/blog/google-search-parameters>
 - <https://sourceforge.net/projects/mobidevtools>
 - <https://support.mozilla.org>
+- <https://tesk.page/2023/07/16/opt-in-telemetry-and-asking-users-for-feedback-may-not-work-in-practice>
 - <https://testsafebrowsing.appspot.com>
 - <https://trustmyip.com/referrer-leak-test>
 - <https://web.archive.org/web/20250713080246/https://jcarlosnorte.com/security/2016/03/06/advanced-tor-browser-fingerprinting.html>

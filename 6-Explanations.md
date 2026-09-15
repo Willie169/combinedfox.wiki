@@ -51,7 +51,7 @@ According to [arkenfox wiki 3.3 Overrides [To RFP or Not]](https://github.com/ar
 Refer to [W3C Group Note Mitigating Browser Fingerprinting in Web Specifications](https://www.w3.org/TR/fingerprinting-guidance) and [thorin's stuff by  Thorin Oakenpants](https://arkenfox.github.io/thorin) for more information.
 
 Fingerprinting protection in Firefox:
-- Known Fingerprinters: It is enabled by default for Enhanced Tracking Protection (ETP) Standard mode. The “Known Fingerprinters” protection feature works by blocking scripts listed in Disconnect’s fingerprinting list. This prevents companies specializing in fingerprinting from examining your device and obtaining details about their hardware, software or IP address. While this serves as an initial defense, it does not safeguard you against companies that are not included in the list. Additionally, we sometimes have to create exceptions for this list to ensure that websites continue to work as intended.
+- Known Fingerprinters: It is enabled by default for Enhanced Tracking Protection (ETP) Standard mode. The “Known Fingerprinters” protection feature works by blocking scripts listed in Disconnect's fingerprinting list. This prevents companies specializing in fingerprinting from examining your device and obtaining details about their hardware, software or IP address. While this serves as an initial defense, it does not safeguard you against companies that are not included in the list. Additionally, we sometimes have to create exceptions for this list to ensure that websites continue to work as intended.
 - RFPTargets: The list of all targets can be viewed at [RFPTargets.inc](https://searchfox.org/firefox-main/source/toolkit/components/resistfingerprinting/RFPTargets.inc). They, as of the time writing this, are listed below, some with descriptions found in [Mozilla Support Firefox's protection against fingerprinting](https://support.mozilla.org/en-US/kb/firefox-protection-against-fingerprinting), [Mozilla Support Resist Fingerprinting](https://support.mozilla.org/en-US/kb/resist-fingerprinting), [arkenfox user.js](https://github.com/arkenfox/user.js/blob/master/user.js), and [Bugzilla](https://bugzilla.mozilla.org).
   - TouchEvents: The Radius, Rotation and Force attributes of Touch Events are set to 0.
   - PointerEvents: Several Pointer Event attributes, such as Tilt and Pressure, are set to constant values.
@@ -316,9 +316,9 @@ Refer to [Bug 1670058](https://bugzilla.mozilla.org/show_bug.cgi?id=1670058), [a
 
 According to [Plugging the CSS History Leak](https://blog.mozilla.org/security/2010/03/31/plugging-the-css-history-leak),
 
-> Links can look different on web sites based on whether or not you’ve visited the page they reference. You’ve probably seen this before: in some cases, visited links are purple instead of blue. This is just one of the many features web designers use to make the web the best it can be, and for the most part that’s a good thing.
+> Links can look different on web sites based on whether or not you've visited the page they reference. You've probably seen this before: in some cases, visited links are purple instead of blue. This is just one of the many features web designers use to make the web the best it can be, and for the most part that's a good thing.
 >
-> The problem is that appearance can be detected by the page showing you links, cluing the page into which of the presented pages you’ve been to. The result: not only can you see where you’ve been, but so can the web site!
+> The problem is that appearance can be detected by the page showing you links, cluing the page into which of the presented pages you've been to. The result: not only can you see where you've been, but so can the web site!
 
 Firefox has deployed ways to mitigate the attack, but this can't block attacks that involve user interaction. To block such attacks, combinedfox sets `layout.css.visited_links_enabled` to false with the cost of disabling the coloring of visited links. Refer to [Mozilla Security Blog Plugging the CSS History Leak](https://blog.mozilla.org/security/2010/03/31/plugging-the-css-history-leak) and [Preventing attacks on a user's history through CSS :visited selectors by David Baron](http://dbaron.org/mozilla/visited-privacy) for more information.
 
@@ -326,7 +326,7 @@ Firefox has deployed ways to mitigate the attack, but this can't block attacks t
 
 According to [XS-Leaks Wiki](https://xsleaks.dev),
 
-> Cross-site leaks (aka XS-Leaks, XSLeaks) are a class of vulnerabilities derived from side-channels built into the web platform. They take advantage of the web’s core principle of composability, which allows websites to interact with each other, and abuse legitimate mechanisms to infer information about the user.
+> Cross-site leaks (aka XS-Leaks, XSLeaks) are a class of vulnerabilities derived from side-channels built into the web platform. They take advantage of the web's core principle of composability, which allows websites to interact with each other, and abuse legitimate mechanisms to infer information about the user.
 
 Virtually all browsers, including Tor Browser, are subjected to it. You can test it on [XSinator XS-Leak Browser Test Suite](https://xsinator.com/testing.html). Note that many tests may have different results on multiple runs on the same setup and may be influenced by features such as fingerprint spoofing.
 
@@ -342,7 +342,26 @@ To enable WebGPU in Firefox, go to `about:config`, and set `dom.webgpu.enabled` 
 
 ### Telemetry
 
-[combinedfox overrides for arkenfox user.js arkenfox-overrides.js](https://github.com/Willie169/combinedfox/raw/refs/heads/main/arkenfox-overrides.js) re-enables the disabled telemetry in TELEMETRY section in arkenfox because Arkenfox and combinedfox do not consider these Firefox telemetry to be a privacy or security concern. However the followings that are disabled in arkenfox and remain disabled in combinedfox.
+[combinedfox overrides for arkenfox user.js arkenfox-overrides.js](https://github.com/Willie169/combinedfox/raw/refs/heads/main/arkenfox-overrides.js) re-enables the disabled telemetry in TELEMETRY section in arkenfox because
+- Arkenfox and combinedfox do not consider these Firefox telemetry to be a privacy or security concern.
+- Building a browser is hard; building a good browser inevitably requires gathering a lot of data to make sure that things that work in the lab work in the field, according to [moz://a HACKS Testing Privacy-Preserving Telemetry with Prio](https://hacks.mozilla.org/2018/10/testing-privacy-preserving-telemetry-with-prio).
+- There are several problems with opt-in telemetry and asking users: they are prone to inaccurate and misleading data, they're undiscoverable for less technical users, and if they are discoverable, then they are usually displayed in such a way they aggressively shift users' focus, according to [Opt-in Telemetry and Asking Users for Feedback May Not Work in Practice](https://tesk.page/2023/07/16/opt-in-telemetry-and-asking-users-for-feedback-may-not-work-in-practice).
+- Every new profile on first use provides data collection and use policy and the ability to opt-out.
+- It can be disabled at any time.
+- Data collected can be viewed in `about:telemetry`.
+
+Refer to the following sources for more information:
+- [ritter.vg telemetry helps. you still get to turn it off](https://ritter.vg/blog-telemetry.html)
+- [Mozilla Data Documentation](https://docs.telemetry.mozilla.org)
+- [Firefox Privacy Notice](https://www.mozilla.org/en-US/privacy/firefox)
+- [Mozilla Privacy Policy](https://www.mozilla.org/en-US/privacy)
+- [Mozilla Support Manage technical and interaction data collection settings in Firefox](https://support.mozilla.org/en-US/kb/technical-and-interaction-data)
+- [arkenfox issue 1660](https://github.com/arkenfox/user.js/issues/1660)
+- [arkenfox issue 1942](https://github.com/arkenfox/user.js/issues/1942)
+
+Reverse them to disabled in your overrides if you don't want them.
+
+However, the followings that are disabled in arkenfox and remain disabled in combinedfox.
 - Crash Reports: arkenfox/combinedfox modify a lot of preferences, which makes the crash reports not productive to be sent to Mozilla, and the recommended way is to reproduce it in a new profile then send your crash report, according to [arkenfox issue 1625](https://github.com/arkenfox/user.js/issues/1625). Also crash report can contain personal identifiable information (PII). Refer to [Mozilla Support Crash reports in Firefox for Desktop](https://support.mozilla.org/en-US/kb/crash-report) for more information.
 - Firefox Home/Activity Stream telemetry: Refer to [Mozilla Data Documentation Activity Stream Datasets](https://docs.telemetry.mozilla.org/datasets/obsolete/activity-stream/reference).
 - Shield Studies/Normandy (Shield Recipe Client): Refer to
@@ -353,40 +372,27 @@ To enable WebGPU in Firefox, go to `about:config`, and set `dom.webgpu.enabled` 
 - Nimbus rollouts/experiments: Refer to:
     * [Mozilla Nimbus Documentation/Experiemnter documentation](https://experimenter.info)
 
-Data collected can be viewed in `about:telemetry`.
-
 There are two main ways of gathering data in Firefox:
 - Desktop Telemetry, which is used in Firefox Desktop. Refer to:
     * [Firefox Source Docs Telemetry](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/index.html)
 - Glean, which is Mozilla's newer telemetry framework and used in all Mozilla projects needing data collection. Refer to:
     * [Firefox Source Docs Firefox on Glean (FOG)](https://firefox-source-docs.mozilla.org/toolkit/components/glean/index.html)
     * [Mozilla Data Documentation Glean](https://docs.telemetry.mozilla.org/concepts/glean/glean.html)
+    * [The Glean Dictionary](https://dictionary.telemetry.mozilla.org)
+    * [The Glean SDK Book](https://mozilla.github.io/glean/book/index.html)
 
-- Prio-based Distributed Aggregation Protocol (DAP): Refer to
-    * <https://crypto.stanford.edu/prio>
-    * <https://hacks.mozilla.org/2018/10/testing-privacy-preserving-telemetry-with-prio>
-    * <https://blog.mozilla.org/security/2019/06/06/next-steps-in-privacy-preserving-telemetry-with-prio>
-    * <https://blog.mozilla.org/en/firefox/partnership-ohttp-prio>
-    * <https://datatracker.ietf.org/doc/draft-ietf-ppm-dap>
-- Oblivious HTTP (OHTTP): Refer to
+There are three way of sending collected data:
+- Regular
+- Oblivious HTTP (OHTTP): It works by routing encrypted data through an intermediary to conceal its source. Refer to
     * <https://firefox-source-docs.mozilla.org/toolkit/components/glean/user/ohttp.html>
-    * <https://blog.mozilla.org/en/firefox/partnership-ohttp-prio>
-    * <https://datatracker.ietf.org/doc/html/draft-ietf-ohai-ohttp-10>
-
-- Telemetry is essential for the maintenance of a browser engine, which is very large, complex, and costly to maintain.
-- Opt-in telemetry does not work and results in data that is unrepresentative and may be misleading.
-- Every new profile on first use provides data collection and use policy and the ability to opt-out.
-- It can be disabled at any time at Settings > Permissions and data > Firefox data collection and use.
-- No Personally Identifiable Information (PII) is sent.
-
-
-Refer to the following sources for more information:
-- [ritter.vg telemetry helps. you still get to turn it off](https://ritter.vg/blog-telemetry.html)
-- [Mozilla Data Documentation](https://docs.telemetry.mozilla.org)
-- [Firefox Privacy Notice](https://www.mozilla.org/en-US/privacy/firefox)
-- [arkenfox issue 1660](https://github.com/arkenfox/user.js/issues/1660)
-- [arkenfox issue 1942](https://github.com/arkenfox/user.js/issues/1942)
-
+    * [Built for privacy: Partnering to deploy Oblivious HTTP and Prio in Firefox](https://blog.mozilla.org/en/firefox/partnership-ohttp-prio)
+    * [Datatracker Oblivious HTTP](https://datatracker.ietf.org/doc/html/draft-ietf-ohai-ohttp-10)
+- Prio/Distributed Aggregation Protocol (DAP): It splits the data into two shares and sends each share to a different server. Refer to
+    * <https://crypto.stanford.edu/prio>
+    * [moz://a HACKS Testing Privacy-Preserving Telemetry with Prio](https://hacks.mozilla.org/2018/10/testing-privacy-preserving-telemetry-with-prio)
+    * [Mozilla Security Blog Next steps in privacy-preserving Telemetry with Prio](https://blog.mozilla.org/security/2019/06/06/next-steps-in-privacy-preserving-telemetry-with-prio)
+    * [Built for privacy: Partnering to deploy Oblivious HTTP and Prio in Firefox](https://blog.mozilla.org/en/firefox/partnership-ohttp-prio)
+    * [Datatracker Distributed Aggregation Protocol for Privacy Preserving Measurement](https://datatracker.ietf.org/doc/draft-ietf-ppm-dap)
 
 ### Tor Browser
 
