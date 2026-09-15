@@ -342,18 +342,11 @@ To enable WebGPU in Firefox, go to `about:config`, and set `dom.webgpu.enabled` 
 
 ### Telemetry
 
-[combinedfox overrides for arkenfox user.js arkenfox-overrides.js](https://github.com/Willie169/combinedfox/raw/refs/heads/main/arkenfox-overrides.js) re-enables the disabled telemetry in TELEMETRY section in arkenfox, while Firefox Home Activity Stream telemetry, Studies, and Normandy/Shield remain disabled.
+[combinedfox overrides for arkenfox user.js arkenfox-overrides.js](https://github.com/Willie169/combinedfox/raw/refs/heads/main/arkenfox-overrides.js) re-enables the disabled telemetry in TELEMETRY section in arkenfox, while Firefox Home Activity Stream telemetry, Studies, nimbus rollouts, and Normandy/Shield remain disabled.
 
-```
-/*** [SECTION 8500]: TELEMETRY
-   Arkenfox does not consider Firefox telemetry to be a privacy or security concern - comments below.
-   But since most arkenfox users prefer it disabled, we'll do that rather than cause overrides.
-
-   READ: https://ritter.vg/blog-telemetry.html
-
-   Opt-out
-   - Telemetry is essential: a browser engine is a _very_ large complex beast costing billions to maintain
-   - Opt-in telemetry _does not_ work and results in data that is unrepresentative and may be misleading
+Arkenfox and combinedfox do not consider Firefox telemetry to be a privacy or security concern.
+- Telemetry is essential for maintainence of a browser engine, which is very large, complex, and
+- Opt-in telemetry does not work and results in data that is unrepresentative and may be misleading
    Choice
    - Every new profile on first use provides data collection/use policy and the abillty to opt-out
    - It can be disabled at any time (Settings>Permissions and data>Firefox data collection and use)
@@ -362,17 +355,16 @@ To enable WebGPU in Firefox, go to `about:config`, and set `dom.webgpu.enabled` 
    - can be viewed in about:telemetry
    - uses Prio [1][2][3], Glean [4], Oblivious HTTP [5][6]
 
-   [1] https://crypto.stanford.edu/prio/
-   [2] https://hacks.mozilla.org/2018/10/testing-privacy-preserving-telemetry-with-prio/
-   [3] https://blog.mozilla.org/security/2019/06/06/next-steps-in-privacy-preserving-telemetry-with-prio/
-   [4] https://firefox-source-docs.mozilla.org/toolkit/components/glean/index.html
-   [5] https://firefox-source-docs.mozilla.org/toolkit/components/glean/user/ohttp.html
-   [6] https://blog.mozilla.org/en/tag/oblivious-http/
-***/
-```
 
 Refer to the following sources for more information:
 - [https://ritter.vg/blog-telemetry.html](https://ritter.vg/blog-telemetry.html)
+- 
+-  https://crypto.stanford.edu/prio/
+-  https://hacks.mozilla.org/2018/10/testing-privacy-preserving-telemetry-with-prio/
+-  https://blog.mozilla.org/security/2019/06/06/next-steps-in-privacy-preserving-telemetry-with-prio/
+-  https://firefox-source-docs.mozilla.org/toolkit/components/glean/index.html
+-  https://firefox-source-docs.mozilla.org/toolkit/components/glean/user/ohttp.html
+-  https://blog.mozilla.org/en/tag/oblivious-http/
 - [arkenfox issue 1660](https://github.com/arkenfox/user.js/issues/1660)
 - [arkenfox issue 1942](https://github.com/arkenfox/user.js/issues/1942)
 
