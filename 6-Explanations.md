@@ -372,6 +372,8 @@ However, the followings that are disabled in arkenfox and remain disabled in com
 - Nimbus rollouts/experiments: Refer to:
     * [Mozilla Nimbus Documentation/Experiemnter documentation](https://experimenter.info)
 
+According to [62f1346c-4576-42b3-afcb-23ef1820da34's comment on arkenfox pull request 2056](https://github.com/arkenfox/user.js/pull/2056#issuecomment-5605912495) and [arkenfox issue 2076](https://github.com/arkenfox/user.js/issues/2076), if `browser.profiles.enabled` is set to true (default since FF150 and set to true in Peskyfox), all profiles share the same settings for Settings > Permissions and data > Firefox data collection and use and the corresponding user.js prefs are not honored. You might want to check and manually adjust those settings in the GUI of one of your profiles.
+
 There are two main ways of gathering data in Firefox:
 - Desktop Telemetry, which is used in Firefox Desktop. Refer to:
     * [Firefox Source Docs Telemetry](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/index.html)
