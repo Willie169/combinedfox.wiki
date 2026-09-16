@@ -69,6 +69,20 @@
 			},
 			"to": "https://kittygram.irelephant.net$1",
 			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "redirect",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "web_request",
+			"name": "Redirect YouTube to invidious.nerdvpn.de",
+			"condition": {
+				"regex": "^(?:https?:\\/\\/)?(?:(?:www|m)\\.)?(?:youtube(?:-nocookie)?\\.com|youtu.be)(\\/.*)?$"
+			},
+			"to": "https://invidious.nerdvpn.de$1",
+			"encoding": "utf-8"
 		}
 	],
 	"sendHeader": [
