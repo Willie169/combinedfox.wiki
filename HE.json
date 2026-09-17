@@ -1,17 +1,17 @@
 {
 	"request": [
 		{
-			"enable": false,
+			"enable": true,
 			"group": "Ungrouped",
 			"ruleType": "redirect",
 			"isFunction": false,
 			"code": "",
 			"forceRunner": "auto",
-			"name": "Redirect X to nitter.net (will be re-enabled after Nitter is back)",
+			"name": "Redirect X to nitter.meowing.monster",
 			"condition": {
 				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:twitter|x)\\.com(\\/.*)?$"
 			},
-			"to": "https://nitter.net$1",
+			"to": "https://nitter.meowing.monster$1",
 			"encoding": "utf-8"
 		},
 		{
