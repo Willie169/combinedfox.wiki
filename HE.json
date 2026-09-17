@@ -83,6 +83,76 @@
 			},
 			"to": "https://invidious.nerdvpn.de$1",
 			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "redirect",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "web_request",
+			"name": "Redirect BiliBili to watch.typetype.video",
+			"condition": {
+				"regex": "^(?:https?:\\/\\/)?(?:(?:www|m)\\.)?(?:bilibili\\.com\\/video\\/|b23\\.tv\\/)((?:(?!\\?).)*)(?:\\?.*)?$"
+			},
+			"to": "https://watch.typetype.video/watch?v=$1",
+			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "redirect",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "web_request",
+			"name": "Redirect Pixiv to pixiv.perennialte.ch",
+			"condition": {
+				"regex": "^(?:https?:\\/\\/)?(?:(?:www|touch)\\.)?(?:pixiv\\.net\\/)(?:(?:[a-zA-Z0-9]*\\/)?((?:artworks|users\\/)(?:.*)))?$"
+			},
+			"to": "https://pixiv.perennialte.ch/$1",
+			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "redirect",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "web_request",
+			"name": "Redirect watch.typetype.video channel?url with 2 substrings to original URL",
+			"condition": {
+				"regex": "^(?:https?:\\/\\/)?(?:watch\\.typetype\\.video\\/channel\\?url=(?:https?%3A%2F%2F)?)(?:((?:(?!%2F)[a-zA-Z0-9@:.%_\\+~#=-])*)%2F)(?:((?:(?!%2F)[a-zA-Z0-9@:.%_\\+~#=-])*)(?:%2F)?)$"
+			},
+			"to": "https://$1/$2",
+			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "redirect",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "web_request",
+			"name": "Redirect watch.typetype.video channel?url with 3 substrings to original URL_clone",
+			"condition": {
+				"regex": "^(?:https?:\\/\\/)?(?:watch\\.typetype\\.video\\/channel\\?url=(?:https?%3A%2F%2F)?)(?:((?:(?!%2F)[a-zA-Z0-9@:.%_\\+~#=-])*)%2F)(?:((?:(?!%2F)[a-zA-Z0-9@:.%_\\+~#=-])*)%2F)(?:((?:(?!%2F)[a-zA-Z0-9@:.%_\\+~#=-])*)(?:%2F)?)$"
+			},
+			"to": "https://$1/$2/$3",
+			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "redirect",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "web_request",
+			"name": "Redirect NicoNico to watch.typetype.video",
+			"condition": {
+				"regex": "^(?:https?:\\/\\/)?(?:www|sp)?(?:\\.nicovideo\\.jp\\/watch\\/)((?:(?!\\?).)*)(?:\\?.*)?$"
+			},
+			"to": "https://watch.typetype.video/watch?v=$1",
+			"encoding": "utf-8"
 		}
 	],
 	"sendHeader": [
@@ -111,10 +181,11 @@
 			"isFunction": false,
 			"code": "",
 			"forceRunner": "auto",
-			"name": "BiliBili User-Agent spoof to Linux Firefox to play videos on Android (Android needs to enable Desktop site)",
+			"name": "BiliBili User-Agent spoof to Linux Firefox to redirect videos on Android",
 			"condition": {
 				"domain": [
-					"bilibili.com"
+					"bilibili.com",
+					"b23.tv"
 				]
 			},
 			"headers": {
