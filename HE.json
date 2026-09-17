@@ -133,7 +133,7 @@
 			"isFunction": false,
 			"code": "",
 			"forceRunner": "web_request",
-			"name": "Redirect watch.typetype.video channel?url with 3 substrings to original URL_clone",
+			"name": "Redirect watch.typetype.video channel?url with 3 substrings to original URL",
 			"condition": {
 				"regex": "^(?:https?:\\/\\/)?(?:watch\\.typetype\\.video\\/channel\\?url=(?:https?%3A%2F%2F)?)(?:((?:(?!%2F)[a-zA-Z0-9@:.%_\\+~#=-])*)%2F)(?:((?:(?!%2F)[a-zA-Z0-9@:.%_\\+~#=-])*)%2F)(?:((?:(?!%2F)[a-zA-Z0-9@:.%_\\+~#=-])*)(?:%2F)?)$"
 			},
