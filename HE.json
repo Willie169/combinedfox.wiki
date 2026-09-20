@@ -77,11 +77,11 @@
 			"isFunction": false,
 			"code": "",
 			"forceRunner": "web_request",
-			"name": "Redirect YouTube to invidious.nerdvpn.de",
+			"name": "Redirect YouTube to invidious.f5.si",
 			"condition": {
-				"regex": "^(?:https?:\\/\\/)?(?:(?:www|m)\\.)?(?:youtube(?:-nocookie)?\\.com|youtu.be)(\\/.*)?$"
+				"regex": "^(?:https?:\\/\\/)?(?:(?:www|m)\\.)?(?:youtube(?:-nocookie)?\\.com|youtu\\.be)(\\/.*)?$"
 			},
-			"to": "https://invidious.nerdvpn.de$1",
+			"to": "https://invidious.f5.si$1",
 			"encoding": "utf-8"
 		},
 		{
