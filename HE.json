@@ -21,7 +21,7 @@
 			"isFunction": false,
 			"code": "",
 			"forceRunner": "web_request",
-			"name": "Brave Search disable AI",
+			"name": "Brave Search disable AI unless summary parameter is set",
 			"condition": {
 				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:search\\.brave\\.com\\/search\\?)(?!summary=)(?!.*&summary=)(.*)$"
 			},
@@ -35,7 +35,7 @@
 			"isFunction": false,
 			"code": "",
 			"forceRunner": "web_request",
-			"name": "Google Search disable AI",
+			"name": "Google Search disable AI unless udm parameter is set",
 			"condition": {
 				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:google\\.com\\/search\\?)(?!udm=)(?!.*&udm=)(.*)$$"
 			},
