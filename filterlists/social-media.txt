@@ -60,7 +60,7 @@ reddit.com##.outer:style(height: unset !important;)
 ! }
 
 ! https://www.reddit.com/r/uBlockOrigin/comments/1g6ptm4/comment/ltxi5ti
-! Remove Facebook login popup on desktop
+! Remove Facebook login popup
 ! {
 facebook.com##+js(trusted-click-element, body > div[id^="mount"] #scrollview ~ div div[role="button"]:has(> div[data-visualcompletion="ignore"]) )
 facebook.com##div[id^="mount"] div:not([id]):not([class]):not([style]) > div[data-nosnippet]
