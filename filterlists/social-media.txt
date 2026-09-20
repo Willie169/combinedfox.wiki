@@ -85,4 +85,4 @@ gamer.com.tw##.open-app
 ||downapp.baidu.com$document,domain=downapp.baidu.com
 
 ! Remove Facebook login popup on Android
-facebook##.bottom.fixed-container.m
+facebook.com##.bottom.fixed-container.m
