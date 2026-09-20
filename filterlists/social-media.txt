@@ -59,15 +59,30 @@ reddit.com##.blurred:style(filter: unset !important; background: unset !importan
 reddit.com##.outer:style(height: unset !important;)
 ! }
 
-! remove Google login popup
+! https://www.reddit.com/r/uBlockOrigin/comments/1g6ptm4/comment/ltxi5ti
+! Remove Facebook login popup on desktop
+! {
+facebook.com##+js(trusted-click-element, body > div[id^="mount"] #scrollview ~ div div[role="button"]:has(> div[data-visualcompletion="ignore"]) )
+facebook.com##div[id^="mount"] div:not([id]):not([class]):not([style]) > div[data-nosnippet]
+facebook.com##+js(aeld, scroll)
+facebook.com##body > div[class*="__fb-light-mode"]
+
+! 20250519 click in the cookie dialog
+facebook.com##+js(trusted-click-element, [role="dialog"]:has([href="https://www.facebook.com/policies/cookies/"]) [aria-hidden="true"] + [aria-label][tabindex="0"], , 1000)
+! }
+
+! Remove Google login popup
 ###credential_picker_container
 
-! remove 巴哈姆特 開啟 APP popups
+! Remove 巴哈姆特 開啟 APP (Open APP) popups
 gamer.com.tw##.open-app
 
-! fix old.reddit.com needs login
+! Fix that old.reddit.com needs login
 ! https://lemmy.world/post/50546583
 ||reddit.com^$header=referer:
 
-! prevent baidu from downloading app
+! Prevent baidu from downloading app
 ||downapp.baidu.com$document,domain=downapp.baidu.com
+
+! Remove Facebook login popup on Android
+facebook##.bottom.fixed-container.m
