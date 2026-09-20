@@ -2,12 +2,12 @@
 ! Expires: 1 days
 ! Homepage: https://github.com/Willie169/combinedfox
 
-! fix 点击查看全文 can't be clicked due to filter in AdGuard – Mobile App Banners
+! Fix that 点击查看全文 (Click to view the full text) can't be clicked due to filter in AdGuard – Mobile App Banners
 zhihu.com#@#.MobileModal-wrapper:style(display: none !important;)
 
-! fix Facebook reel can't play due to filter in Easy Privacy
+! Fix that Facebook reel can't play due to filter in Easy Privacy
 facebook.com@@||facebook.com/a/bz?
 
-! exclude from HaGeZi Multi's telemetry.mozilla.org
+! Exclude from HaGeZi Multi's telemetry.mozilla.org
 @@||docs.telemetry.mozilla.org
 @@||dictionary.telemetry.mozilla.org
