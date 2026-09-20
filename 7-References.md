@@ -171,6 +171,7 @@
 - <https://www.regexpro.dev/patterns/twitter-url>
 - <https://www.top10vpn.com/tools/do-i-leak>
 - <https://www.torproject.org>
+- <https://www.useragentstring.com>
 - <https://www.w3.org/TR/fingerprinting-guidance>
 - <https://www.whatismybrowser.com>
 - <https://www.xn--80ak6aa92e.com>
