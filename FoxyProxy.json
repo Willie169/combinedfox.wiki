@@ -1,5 +1,5 @@
 {
-  "mode": "disable",
+  "mode": "pattern",
   "sync": true,
   "autoBackup": false,
   "passthrough": "",
