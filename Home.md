@@ -10,6 +10,7 @@
 
 ## Assets
 
+- [`FoxyProxy.json`](FoxyProxy.json): See [Extensions](https://github.com/Willie169/combinedfox/wiki/3-Extensions).
 - [`HE.json`](HE.json): See [Extensions](https://github.com/Willie169/combinedfox/wiki/3-Extensions).
 - [`my-ublock-backup.txt`](my-ublock-backup.txt): See [Extensions](https://github.com/Willie169/combinedfox/wiki/3-Extensions).
 - [`quick-fixes.txt`](filterlists/quick-fixes.txt): See [Extensions](https://github.com/Willie169/combinedfox/wiki/3-Extensions).
