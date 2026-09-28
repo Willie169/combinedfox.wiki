@@ -79,7 +79,7 @@
 			"forceRunner": "web_request",
 			"name": "Redirect YouTube to invidious.nerdvpn.de",
 			"condition": {
-				"regex": "^(?:https?:\\/\\/)?(?:(?:www|m)\\.)?(?:youtube(?:-nocookie)?\\.com|youtu\\.be)(\\/.*)?$"
+				"regex": "^(?:https?:\\/\\/)?(?:(?:www|m)\\.)?(?:youtube\\.com|youtu\\.be)(\\/.*)?$"
 			},
 			"to": "https:/invidious.nerdvpn.de$1",
 			"encoding": "utf-8"
