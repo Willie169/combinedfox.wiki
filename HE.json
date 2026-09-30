@@ -4,6 +4,19 @@
 			"enable": true,
 			"group": "Ungrouped",
 			"ruleType": "redirect",
+			"isFunction": true,
+			"forceRunner": "auto",
+			"name": "Google redirect",
+			"condition": {
+				"regex": "^https:\\/\\/www\\.google\\.com\\/url\\?q="
+			},
+			"code": "while (/^https:\\/\\/www\\.google\\.com\\/url\\?q=/.test(val)) {\n  val = decodeURIComponent(val)\n    .replace(/^https:\\/\\/www\\.google\\.com\\/url\\?q=/, \"\")\n    .replace(/&.*$/, \"\");\n}\nreturn val;\n",
+			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "redirect",
 			"isFunction": false,
 			"code": "",
 			"forceRunner": "auto",

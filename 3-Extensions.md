@@ -75,6 +75,7 @@ This section explains my Header Editor rules, [`HE.json`](HE.json), which includ
 - [Brave Search](https://search.brave.com): Disable AI by setting `summary=0` parameter unless `summary` parameter is already set, e.g., `https://search.brave.com/search?summary=1&q=<query>`.
 - [Discord](https://discord.com): Spoof User-Agent to Linux Firefox for invite links, that is `https://discord.com/invite/<name>`, to use [Discord website](https://discord.com/app) instead of trying to open Discord app on Android. You need to enable desktop site on Android when at the invite link for this to work.
 - [Google Chat](https://chat.google.com): Spoof User-Agent to Linux Firefox to use [Google Chat website](https://chat.google.com) instead of trying to open Google Chat app on Android. You need to enable desktop site on Android for this to work.
+- Google redirect: Redirect Google redirecting link with trackers `https://www.google.com/url?q=` to the actual link.
 - [Google Search](https://google.com): Disable AI by setting `udm=14` parameter unless `udm` parameter is already set, e.g., `https://www.google.com/search?udm=0&q=<query>`.
 - [Instagram](https://instagram.com): Redirect to [kittygram.irelephant.net](https://kittygram.irelephant.net), the official [Kittygram](https://codeberg.org/irelephant/kittygram) instance.
 - [Pixiv](https://pixiv.net): Redirect artworks and users to [pixiv.perennialte.ch](https://pixiv.perennialte.ch), the official [PixivFE](https://codeberg.org/PixivFE/PixivFE) instance.
