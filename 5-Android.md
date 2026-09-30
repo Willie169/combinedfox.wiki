@@ -35,9 +35,10 @@ Refer to [Fennec F-Droid on F-Droid](https://f-droid.org/packages/org.mozilla.fe
 
 If adding extension redirects to download, go to IronFox settings, turn off Allow installation of add-ons and turn on again.
 
-Phoenix and IronFox set the following preferences about web extension content-security-policy (CSP):
+[Phoenix](https://codeberg.org/celenity/Phoenix) and [IronFox](https://gitlab.com/ironfox-oss/IronFox) set the following preferences about web extension content-security-policy (CSP):
 ```
-defaultPref("extensions.webextensions.base-content-security-policy", "script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline'; upgrade-insecure-requests;");
+defaultPref("extensions.webextensions.base-content-security-policy", "script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline'; upgrade-insecure-requests;"); // [ANDROID]
+defaultPref("extensions.webextensions.base-content-security-policy", "script-src 'self' 'unsafe-inline'; upgrade-insecure-requests;"); // [NO-ANDROID]
 defaultPref("extensions.webextensions.base-content-security-policy.v3", "script-src 'self'; upgrade-insecure-requests;");
 defaultPref("extensions.webextensions.base-content-security-policy.v3-with-localhost", "script-src 'self'; upgrade-insecure-requests;");
 ```
