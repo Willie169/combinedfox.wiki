@@ -35,7 +35,11 @@ Refer to [Fennec F-Droid on F-Droid](https://f-droid.org/packages/org.mozilla.fe
 
 If adding extension redirects to download, go to IronFox settings, turn off Allow installation of add-ons and turn on again.
 
-[Phoenix](https://codeberg.org/celenity/Phoenix) and [IronFox](https://gitlab.com/ironfox-oss/IronFox) set the following preferences about web extension content-security-policy (CSP):
+Refer to [IronFox documentation](https://ironfoxoss.org/docs) and [repo](https://gitlab.com/ironfox-oss/IronFox) for more information.
+
+#### WebExtension Content Security Policy (CSP)
+
+[Phoenix](https://codeberg.org/celenity/Phoenix) and [IronFox](https://gitlab.com/ironfox-oss/IronFox) set the following preferences about WebExtension Content Security Policy (CSP):
 ```
 defaultPref("extensions.webextensions.base-content-security-policy", "script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline'; upgrade-insecure-requests;"); // [ANDROID]
 defaultPref("extensions.webextensions.base-content-security-policy", "script-src 'self' 'unsafe-inline'; upgrade-insecure-requests;"); // [NO-ANDROID]
@@ -70,8 +74,14 @@ Beware to only add extensions you trust. Refer to <a href="https://github.com/Wi
 
 For example, in [Header Editor full/Manifest V2 version](https://addons.mozilla.org/en-US/firefox/addon/header-editor), you need to add back <code>unsafe-eval</code> to <code>extensions.webextensions.base-content-security-policy</code> to unblock functionalities such as custom function, which will show a rule blocked by CSP pop-up when blocked. Refer to <a href="https://github.com/Willie169/combinedfox/wiki/3-Extensions#optional">Extensions - Optional</a> section for more information.
 
-IronFox sends DNT, and you can go to `about:config` and toggle `privacy.donottrackheader.enabled` to false to remove it if you want. Refer to [Do Not Track (DNT) and Global Privacy Control (GPC)](https://github.com/Willie169/combinedfox/wiki/6-Explanations#do-not-track-dnt-and-global-privacy-control-gpc) section for more information.
+I've reported this to the maintainer, and they say
 
-Refer to [IronFox documentation](https://ironfoxoss.org/docs) and [repo](https://gitlab.com/ironfox-oss/IronFox) for more information.
+> we generally do document web compat issues like this, so i will ensure i add this specific case, appreciate you letting us know!
+>
+> i agree it’s probably worth documenting the csp policies more broadly as well though, so will definitely look into that too. ideally for ironfox i’d like to add a way to control it per-extension at some point, via ui or otherwise.
+
+#### Do Not Track (DNT)
+
+IronFox sends DNT, and you can go to `about:config` and toggle `privacy.donottrackheader.enabled` to false to remove it if you want. Refer to [Do Not Track (DNT) and Global Privacy Control (GPC)](https://github.com/Willie169/combinedfox/wiki/6-Explanations#do-not-track-dnt-and-global-privacy-control-gpc) section for more information.
 
 Next: [6. Explanations](https://github.com/Willie169/combinedfox/wiki/6-Explanations)
