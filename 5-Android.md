@@ -66,6 +66,8 @@ to
 ```
 script-src 'self' 'wasm-unsafe-eval' http://localhost:* http://127.0.0.1:*;
 ```
+Beware to only add extensions you trust. Refer to <a href="https://github.com/Willie169/combinedfox/wiki/3-Extensions#security">Extensions - Security</a> section for more information.
+
 For example, in [Header Editor full/Manifest V2 version](https://addons.mozilla.org/en-US/firefox/addon/header-editor), you need to add back <code>unsafe-eval</code> to <code>extensions.webextensions.base-content-security-policy</code> to unblock functionalities such as custom function, which will show a rule blocked by CSP pop-up when blocked. Refer to <a href="https://github.com/Willie169/combinedfox/wiki/3-Extensions#optional">Extensions - Optional</a> section for more information.
 
 IronFox sends DNT, and you can go to `about:config` and toggle `privacy.donottrackheader.enabled` to false to remove it if you want. Refer to [Do Not Track (DNT) and Global Privacy Control (GPC)](https://github.com/Willie169/combinedfox/wiki/6-Explanations#do-not-track-dnt-and-global-privacy-control-gpc) section for more information.
