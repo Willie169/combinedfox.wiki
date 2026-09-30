@@ -35,7 +35,39 @@ Refer to [Fennec F-Droid on F-Droid](https://f-droid.org/packages/org.mozilla.fe
 
 If adding extension redirects to download, go to IronFox settings, turn off Allow installation of add-ons and turn on again.
 
-It sends DNT, and you can go to `about:config` and toggle `privacy.donottrackheader.enabled` to false to remove it if you want. Refer to [Do Not Track (DNT) and Global Privacy Control (GPC)](https://github.com/Willie169/combinedfox/wiki/6-Explanations#do-not-track-dnt-and-global-privacy-control-gpc) section for more information.
+IronFox sets the following preferences about web extension content-security-policy (CSP):
+```
+defaultPref("extensions.webextensions.base-content-security-policy", "script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline'; upgrade-insecure-requests;");
+defaultPref("extensions.webextensions.base-content-security-policy.v3", "script-src 'self'; upgrade-insecure-requests;");
+defaultPref("extensions.webextensions.base-content-security-policy.v3-with-localhost", "script-src 'self'; upgrade-insecure-requests;");
+```
+To let Manifest V2 extensions work as normal, go to `about:config` and set
+```
+extensions.webextensions.base-content-security-policy
+```
+to
+```
+script-src 'self' https://* http://localhost:* http://127.0.0.1:* moz-extension: blob: filesystem: 'unsafe-eval' 'wasm-unsafe-eval' 'unsafe-inline';
+```
+To let Manifest V3 extensions on non-localhost work as normal, go to `about:config` and set
+```
+extensions.webextensions.base-content-security-policy.v3
+```
+to
+```
+script-src 'self' 'wasm-unsafe-eval';
+```
+To let Manifest V3 extensions on localhost work as normal, go to `about:config` and set
+```
+extensions.webextensions.base-content-security-policy.v3-with-localhost
+```
+to
+```
+script-src 'self' 'wasm-unsafe-eval' http://localhost:* http://127.0.0.1:*;
+```
+For example, functionalities such as custom function in Header Editor (full/Manifest V2 version) needs `unsafe-eval` in `extensions.webextensions.base-content-security-policy` to work. Refer to <a href="https://github.com/Willie169/combinedfox/wiki/3-Extensions#optional">Extensions - Optional</a> section for more information.
+
+IronFox sends DNT, and you can go to `about:config` and toggle `privacy.donottrackheader.enabled` to false to remove it if you want. Refer to [Do Not Track (DNT) and Global Privacy Control (GPC)](https://github.com/Willie169/combinedfox/wiki/6-Explanations#do-not-track-dnt-and-global-privacy-control-gpc) section for more information.
 
 Refer to [IronFox documentation](https://ironfoxoss.org/docs) and [repo](https://gitlab.com/ironfox-oss/IronFox) for more information.
 
