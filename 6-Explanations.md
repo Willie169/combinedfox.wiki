@@ -486,6 +486,7 @@ Fingerprint all-in-one:
 - CreepJS: <https://abrahamjuliot.github.io/creepjs/index.html>
 - Device Info: <https://www.deviceinfo.me>
 - FingerprintJS: <https://fingerprintjs.github.io/fingerprintjs>
+- fundr. games What Your Browser Knows: <https://www.fundrstudio.com/games/what-your-browser-knows>
 
 Fingerprint multiple pages:
 - TorZillaPrint: <https://arkenfox.github.io/TZP/index.html>

@@ -154,6 +154,7 @@
 - <https://www.eff.org/deeplinks/2017/08/how-captive-portals-interfere-wireless-security-and-privacy>
 - <https://www.eff.org/deeplinks/2020/12/dns-doh-and-odoh-oh-my-year-review-2020>
 - <https://www.firefox.com>
+- <https://www.fundrstudio.com/games/what-your-browser-knows>
 - <https://www.ghacks.net/2025/11/24/these-two-tweaks-should-improve-firefoxs-performance-on-youtube-significantly>
 - <https://www.grc.com/dns/dns.htm>
 - <https://www.howsmyssl.com>
