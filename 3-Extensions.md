@@ -88,7 +88,9 @@ This section explains my Header Editor rules in [`HE.json`](HE.json), which incl
 #### Violentmonkey Userscripts
 
 This section lists my installed userscripts in [violentmonkey.zip](violentmonkey.zip).
-<a href="https://greasyfork.org/zh-CN/scripts/378351-csdngreener-csdn%E5%B9%BF%E5%91%8A%E5%AE%8C%E5%85%A8%E8%BF%87%E6%BB%A4-%E5%85%8D%E7%99%BB%E5%BD%95-%E4%B8%AA%E6%80%A7%E5%8C%96%E6%8E%92%E7%89%88-%E6%9C%80%E5%BC%BA%E8%80%81%E7%89%8C%E8%84%9A%E6%9C%AC-%E6%8C%81%E7%BB%AD%E6%9B%B4%E6%96%B0">最强的老牌脚本CSDNGreener：CSDN广告完全过滤、人性化脚本优化</a> (homepage: <a href="https://github.com/adlered/CSDNGreener">CSDNGreener GitHub</a>) and <a href="https://userscripts.adtidy.org/release/adguard-extra/1.0/adguard-extra.user.js">AdGuard Extra</a> (homepage: <a href="https://github.com/AdguardTeam/AdGuardExtra">AdGuardExtra GitHub</a>).</p>
 
+- [AdGuard Extra](https://userscripts.adtidy.org/release/adguard-extra/1.0/adguard-extra.user.js): [AdGuardExtra GitHub](https://github.com/AdguardTeam/AdGuardExtra)
+- [AdsBypasser Full Edition (Nightly)](https://adsbypasser.github.io/nightly/adsbypasser.full.user.js): [AdsBypasser GitHub](https://github.com/adsbypasser/adsbypasser), [AdsBypasser site](https://adsbypasser.github.io)
+- [最强的老牌脚本CSDNGreener：CSDN广告完全过滤、人性化脚本优化](https://greasyfork.org/zh-CN/scripts/378351-csdngreener-csdn%E5%B9%BF%E5%91%8A%E5%AE%8C%E5%85%A8%E8%BF%87%E6%BB%A4-%E5%85%8D%E7%99%BB%E5%BD%95-%E4%B8%AA%E6%80%A7%E5%8C%96%E6%8E%92%E7%89%88-%E6%9C%80%E5%BC%BA%E8%80%81%E7%89%8C%E8%84%9A%E6%9C%AC-%E6%8C%81%E7%BB%AD%E6%9B%B4%E6%96%B0): [CSDNGreener GitHub](https://github.com/adlered/CSDNGreener)
 
 Next: [4. Search Engines](https://github.com/Willie169/combinedfox/wiki/4-Search-Engines)
