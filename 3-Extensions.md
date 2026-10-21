@@ -78,7 +78,7 @@ This section explains my Header Editor rules in [`HE.json`](HE.json), which incl
 - [Google Chat](https://chat.google.com): Spoof User-Agent to Linux Firefox to use [Google Chat website](https://chat.google.com) instead of trying to open Google Chat app on Android. You need to enable desktop site on Android for this to work.
 - Google redirect: Redirect Google redirecting link `https://www.google.com/url?q=<actual_url>[&trackers]` to `<actual_url>`.
 - [Google Search](https://google.com): Disable AI by setting `udm=14` parameter unless `udm` parameter is already set, e.g., `https://www.google.com/search?udm=0&q=<query>`.
-- [Instagram](https://instagram.com): Redirect to [kittygram.irelephant.net](https://kittygram.irelephant.net), the official [Kittygram](https://codeberg.org/irelephant/kittygram) instance.
+- [Instagram](https://instagram.com): Redirect to [kittygr.am](https://kittygr.am), the official [Kittygram](https://codeberg.org/irelephant/kittygram) instance.
 - [Pixiv](https://pixiv.net): Redirect artworks and users to [pixiv.perennialte.ch](https://pixiv.perennialte.ch), the official [PixivFE](https://codeberg.org/PixivFE/PixivFE) instance.
 - [Reddit](https://reddit.com): Redirect to [redlib.catsarch.com](https://redlib.catsarch.com), an [Redlib](https://github.com/redlib-org/redlib) instance, except RSS links, that is, `<subreddit or user link>.rss`.
 - [X (Twitter)](https://x.com): Redirect to [nitter.meowing.monster](https://nitter.meowing.monster), an [Nitter](https://github.com/zedeus/nitter) instance.
