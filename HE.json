@@ -76,11 +76,11 @@
 			"isFunction": false,
 			"code": "",
 			"forceRunner": "web_request",
-			"name": "Redirect Instagram to kittygram.irelephant.net",
+			"name": "Redirect Instagram to kittygr.am",
 			"condition": {
 				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:instagram\\.com|ig\\.me)(\\/.*)?$"
 			},
-			"to": "https://kittygram.irelephant.net$1",
+			"to": "https://kittygr.am$1",
 			"encoding": "utf-8"
 		},
 		{
