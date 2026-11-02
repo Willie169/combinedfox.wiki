@@ -42,6 +42,37 @@
       ],
       "exclude": [],
       "tabProxy": []
+    },
+    {
+      "active": true,
+      "title": "Tor",
+      "type": "socks5",
+      "hostname": "127.0.0.1",
+      "port": "9050",
+      "username": "",
+      "password": "",
+      "cc": "",
+      "city": "",
+      "color": "#008000",
+      "pac": "",
+      "pacString": "",
+      "proxyDNS": true,
+      "include": [
+        {
+          "type": "regex",
+          "title": "",
+          "pattern": "^(?:https?://)?[a-zA-Z0-9@:.%_\\+~#=-]*\\.onion$",
+          "active": true
+        },
+        {
+          "type": "regex",
+          "title": "",
+          "pattern": "^(?:https?://)?[a-zA-Z0-9@:.%_\\+~#=-]*\\.onion/.*$",
+          "active": true
+        }
+      ],
+      "exclude": [],
+      "tabProxy": []
     }
   ]
 }
