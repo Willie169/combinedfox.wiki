@@ -76,10 +76,12 @@ After importing, select Proxy by Patterns to use the proxies only on the sites d
 
 My FoxyProxy proxies include:
 - Proxy .i2p sites to HTTP proxy at `127.0.0.1:4444`.
-    - On desktop, you may install I2P according to [the official site](https://i2p.net/en/downloads), start it, and setup at `http://127.0.0.1:7657`.
-    - On Android, you may use [the official Android app](https://github.com/i2p/i2p.i2p).
+    - On desktop, you may use [I2P](https://i2p.net/en/downloads) and setup at `http://127.0.0.1:7657`.
+    - On Android, you may use [I2P app](https://github.com/i2p/i2p.i2p).
 - Proxy .onion sites to SOCKS5 proxy at `127.0.0.1:9050`.
     - This is not a replacement of Tor Browser. We discourage connecting over Tor on browsers other than Tor Browser or applying any `user.js` on Tor Browser or Mullvad Browser, unless anonymity is not a concern. Use Tor Browser or Mullvad Browser with a truthworthy VPN if your threat model calls for it or for accessing hidden services. Read [Tor Browser](https://github.com/Willie169/combinedfox/wiki/6-Explanations#tor-browser) and [Mullvad Browser](https://github.com/Willie169/combinedfox/wiki/6-Explanations#mullvad-browser) sections for more information.
+    - On desktop, you may use [Tor](https://support.torproject.org/little-t-tor/getting-started/installing).
+    - On Android, you may use [Orbot](https://github.com/guardianproject/orbot-android).
 
 ### Header Editor Rules
 
