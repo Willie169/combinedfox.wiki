@@ -90,9 +90,10 @@
 			"isFunction": false,
 			"code": "",
 			"forceRunner": "web_request",
-			"name": "Redirect YouTube to invidious.nerdvpn.de",
+			"name": "Redirect YouTube video to invidious.nerdvpn.de",
 			"condition": {
-				"regex": "^(?:https?:\\/\\/)?(?:(?:www|m)\\.)?(?:youtube\\.com|youtu\\.be)(\\/.*)?$"
+				"regex": "^(?:https?:\\/\\/)?(?:(?:www|m)\\.)?(?:youtube\\.com|youtu\\.be)(\\/.*)?$",
+				"ignoreCase": true
 			},
 			"to": "https:/invidious.nerdvpn.de$1",
 			"encoding": "utf-8"
@@ -104,9 +105,10 @@
 			"isFunction": false,
 			"code": "",
 			"forceRunner": "web_request",
-			"name": "Redirect BiliBili to watch.typetype.video",
+			"name": "Redirect BiliBili video to watch.typetype.video",
 			"condition": {
-				"regex": "^(?:https?:\\/\\/)?(?:(?:www|m)\\.)?(?:bilibili\\.com\\/video\\/|b23\\.tv\\/)((?:(?!\\?).)*)(?:\\?.*)?$"
+				"ignoreCase": true,
+				"regex": "^(?:https?:\\/\\/)?(?:(?:www|m)\\.)?(?:bilibili\\.com\\/video\\/)((?:(?!\\?).)*)(?:\\?.*)?$"
 			},
 			"to": "https://watch.typetype.video/watch?v=$1",
 			"encoding": "utf-8"
@@ -132,39 +134,72 @@
 			"isFunction": false,
 			"code": "",
 			"forceRunner": "web_request",
-			"name": "Redirect watch.typetype.video channel?url with 2 substrings to original URL",
+			"name": "Redirect NicoNico video to watch.typetype.video",
 			"condition": {
-				"regex": "^(?:https?:\\/\\/)?(?:watch\\.typetype\\.video\\/channel\\?url=(?:https?%3A%2F%2F)?)(?:((?:(?!%2F)[a-zA-Z0-9@:.%_\\+~#=-])*)%2F)(?:((?:(?!%2F)[a-zA-Z0-9@:.%_\\+~#=-])*)(?:%2F)?)$"
-			},
-			"to": "https://$1/$2",
-			"encoding": "utf-8"
-		},
-		{
-			"enable": true,
-			"group": "Ungrouped",
-			"ruleType": "redirect",
-			"isFunction": false,
-			"code": "",
-			"forceRunner": "web_request",
-			"name": "Redirect watch.typetype.video channel?url with 3 substrings to original URL",
-			"condition": {
-				"regex": "^(?:https?:\\/\\/)?(?:watch\\.typetype\\.video\\/channel\\?url=(?:https?%3A%2F%2F)?)(?:((?:(?!%2F)[a-zA-Z0-9@:.%_\\+~#=-])*)%2F)(?:((?:(?!%2F)[a-zA-Z0-9@:.%_\\+~#=-])*)%2F)(?:((?:(?!%2F)[a-zA-Z0-9@:.%_\\+~#=-])*)(?:%2F)?)$"
-			},
-			"to": "https://$1/$2/$3",
-			"encoding": "utf-8"
-		},
-		{
-			"enable": true,
-			"group": "Ungrouped",
-			"ruleType": "redirect",
-			"isFunction": false,
-			"code": "",
-			"forceRunner": "web_request",
-			"name": "Redirect NicoNico to watch.typetype.video",
-			"condition": {
-				"regex": "^(?:https?:\\/\\/)?(?:www|sp)?(?:\\.nicovideo\\.jp\\/watch\\/)((?:(?!\\?).)*)(?:\\?.*)?$"
+				"regex": "^(?:https?:\\/\\/)?(?:www|sp)?(?:\\.nicovideo\\.jp\\/watch\\/)((?:(?!\\?).)*)(?:\\?.*)?$",
+				"ignoreCase": true
 			},
 			"to": "https://watch.typetype.video/watch?v=$1",
+			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "redirect",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "web_request",
+			"name": "Redirect NicoNico channel to watch.typetype.video",
+			"condition": {
+				"ignoreCase": true,
+				"regex": "^(?:https?:\\/\\/)?(?:www|sp)?(?:\\.nicovideo\\.jp\\/user\\/)((?:(?![?\\/]).)*)(?:\\/.*)?(?:\\?.*)?$"
+			},
+			"to": "https://watch.typetype.video/channel/niconico/$1",
+			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "redirect",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "web_request",
+			"name": "Redirect BiliBili channel to watch.typetype.video",
+			"condition": {
+				"ignoreCase": true,
+				"regex": "^(?:https?:\\/\\/)?(?:(?:www|m)\\.)?(?:space\\.bilibili\\.com\\/|bilibili\\.com\\/space\\/)((?:(?![?\\/]).)*)(?:\\/.*)?(?:\\?.*)?$"
+			},
+			"to": "https://watch.typetype.video/channel/bilibili/$1",
+			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "redirect",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "web_request",
+			"name": "Redirect Twitch video to watch.typetype.video",
+			"condition": {
+				"ignoreCase": true,
+				"regex": "^(?:https?:\\/\\/)?(?:(?:www|m)\\.)?(?:twitch\\.tv\\/videos\\/)((?:(?!\\?).)*)(?:\\?.*)?$"
+			},
+			"to": "https://watch.typetype.video/twitch/watch?v=%22$1%22",
+			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "redirect",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "web_request",
+			"name": "Redirect Twitch channel to watch.typetype.video",
+			"condition": {
+				"ignoreCase": true,
+				"regex": "^(?:https?:\\/\\/)?(?:(?:www|m)\\.)?(?:twitch\\.tv\\/)(?!videos\\/)((?:(?![?\\/]).)*)(?:\\/.*)?(?:\\?.*)?$"
+			},
+			"to": "https://watch.typetype.video/twitch/channel/$1",
 			"encoding": "utf-8"
 		}
 	],
@@ -184,25 +219,6 @@
 			},
 			"headers": {
 				"user-agent": "Mozilla/5.0 (Android 17; Mobile; rv:155.0) Gecko/154.0 Firefox/154.0"
-			},
-			"encoding": "utf-8"
-		},
-		{
-			"enable": true,
-			"group": "Ungrouped",
-			"ruleType": "modifySendHeader",
-			"isFunction": false,
-			"code": "",
-			"forceRunner": "auto",
-			"name": "BiliBili User-Agent spoof to Linux Firefox to redirect videos on Android",
-			"condition": {
-				"domain": [
-					"bilibili.com",
-					"b23.tv"
-				]
-			},
-			"headers": {
-				"user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:154.0) Gecko/20100101 Firefox/154.0"
 			},
 			"encoding": "utf-8"
 		},
