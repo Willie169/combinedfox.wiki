@@ -28,7 +28,7 @@ uBlock Origin is a must.
 
 <table>
 <tr><th>Name</th><th>Source Code</th><th>Desktop</th><th>Android</th><th>My Settings and Remarks</th><th>Self Description</th></tr>
-<tr><td>uBlock Origin</td><td><a href="https://github.com/gorhill/uBlock">GitHub</a></td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin">Desktop</a></td><td><a href="https://addons.mozilla.org/en-US/android/addon/ublock-origin">Android</a></td><td>My settings is <a href="my-ublock-backup.txt"><code>my-ublock-backup.txt</code></a>, which uses <a href="https://github.com/gorhill/uBlock/wiki/Dynamic-filtering:-Benefits-of-blocking-3rd-party-iframe-tags">dynamic filtering of third-party iframe tags</a> enhanced easy mode to avoid site breaking, <a href="https://gitlab.com/celenityy/BadBlock/-/raw/pages/hardened/block-page-visibility.txt">Block Page Visibility</a> to allow background audio/vedio playback, <a href="https://raw.githubusercontent.com/wiki/Willie169/combinedfox/filterlists/quick-fixes.txt">combinedfox filters - quick fixes (<code>quick-fixes.txt</code>)</a>, <a href="https://raw.githubusercontent.com/wiki/Willie169/combinedfox/filterlists/social-media.txt">combinedfox filters - social media (<code>social-media.txt</code>)</a>, and more. A lot of lists including some large and complex lists are used in it, which may slow down site loading for devices with limited resources. Try to disable some lists if you encounter performance issue. For people with higher threat model, consider <a href="https://github.com/gorhill/uBlock/wiki/Blocking-mode">higher blocking mode of uBlock Origin</a> but expect some site breakings. Refer to <a href="https://github.com/gorhill/uBlock/wiki">uBlock Origin wiki</a> for more information.</td><td>Finally, an efficient wide-spectrum content blocker. Easy on CPU and memory.</td></tr>
+<tr><td>uBlock Origin</td><td><a href="https://github.com/gorhill/uBlock">GitHub</a></td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin">Desktop</a></td><td><a href="https://addons.mozilla.org/en-US/android/addon/ublock-origin">Android</a></td><td>My settings is <a href="my-ublock-backup.txt"><code>my-ublock-backup.txt</code></a>, with explanations in <a href="#uBlock Origin Settings">uBlock Origin Settings</a>. For people with higher threat model, consider <a href="https://github.com/gorhill/uBlock/wiki/Blocking-mode">higher blocking mode of uBlock Origin</a> but expect some site breakings. Refer to <a href="https://github.com/gorhill/uBlock/wiki">uBlock Origin wiki</a> for more information.</td><td>Finally, an efficient wide-spectrum content blocker. Easy on CPU and memory.</td></tr>
 </table>
 
 A related project of mine is [combinedfox-all-in-one-filterlist](https://github.com/Willie169/combinedfox-all-in-one-filterlist), which combines the lists used above and is designed for situations where using single list is the only option or more convenient, such as Content Filtering of Brave for Android to not add lists one by one manually. For situations where multiple lists can be used, imported, and exported easily, such as uBlock Origin extension, using the original lists is recommended.
@@ -67,6 +67,19 @@ A related project of mine is [combinedfox-all-in-one-filterlist](https://github.
 <tr><td>Violentmonkey</td><td><a href="https://github.com/Violentmonkey/Violentmonkey">GitHub</a></td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/violentmonkey">Desktop</a></td><td><a href="https://addons.mozilla.org/en-US/android/addon/violentmonkey">Android</a></td><td>I recommended using Violentmonkey for userscript support over Greasemonkey, which lacks many APIs and functionalities, and Tampermonkey, which is not open source. My settings and installed scripts are in <a href="violentmonkey.zip"><code>violentmonkey.zip</code></a>, with explanations in <a href="#violentmonkey-userscripts">Violentmonkey Userscripts</a>.</td><td>Userscript support for browsers, open source.</td></tr>
 <tr><td>Web Archives</td><td><a href="https://github.com/dessant/web-archives">GitHub</a></td><td><a href="https://addons.mozilla.org/en-US/firefox/addon/view-page-archive">Desktop</a></td><td><a href="https://addons.mozilla.org/en-US/android/addon/view-page-archive">Android</a></td><td></td><td>View archived and cached versions of web pages on various search engines, such as the Wayback Machine and Archive․is.</td></tr>
 </table>
+
+### uBlock Origin Settings
+
+I use [dynamic filtering of third-party iframe tags](https://github.com/gorhill/uBlock/wiki/Dynamic-filtering:-Benefits-of-blocking-3rd-party-iframe-tags) enhanced easy mode to avoid site breaking.
+
+I adjusted Advanced settings to add caption and logger to pop-up and trust many lists.
+
+Large and complex lists are used, which may slow down site loading for devices with limited resources. Try to disable some lists if you encounter performance issue.
+
+A non-exhaustive list of filter list used:
+- [Block Page Visibility](https://gitlab.com/celenityy/BadBlock/-/raw/pages/hardened/block-page-visibility.txt) to allow background audio/vedio playback.
+- [combinedfox filters - quick fixes (`quick-fixes.txt`)](https://raw.githubusercontent.com/wiki/Willie169/combinedfox/filterlists/quick-fixes.txt)
+- [combinedfox filters - social media (`social-media.txt`)](https://raw.githubusercontent.com/wiki/Willie169/combinedfox/filterlists/social-media.txt)
 
 ### FoxyProxy Settings
 
