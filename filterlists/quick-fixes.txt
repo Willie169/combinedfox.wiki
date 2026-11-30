@@ -12,5 +12,5 @@ facebook.com@@||facebook.com/a/bz?
 @@||docs.telemetry.mozilla.org
 @@||dictionary.telemetry.mozilla.org
 
-! Fix sites such as apkpure.com showing white page due to https://github.com/ABPindo/indonesianadblockrules
+! Fix site breaking such as apkpure.com showing white page due to https://github.com/ABPindo/indonesianadblockrules
 #@#[class*="google-anno"]:style(display: none !important;)
