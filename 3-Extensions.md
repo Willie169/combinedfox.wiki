@@ -70,18 +70,29 @@ A related project of mine is [combinedfox-all-in-one-filterlist](https://github.
 
 ### uBlock Origin Settings
 
+Refer to [`my-ublock-backup.txt`](my-ublock-backup.txt) for the actual contents.
+
 I use [dynamic filtering of third-party iframe tags](https://github.com/gorhill/uBlock/wiki/Dynamic-filtering:-Benefits-of-blocking-3rd-party-iframe-tags) enhanced easy mode to avoid site breaking.
 
 I adjusted Advanced settings to add caption and logger to pop-up and trust many lists.
 
 Large and complex lists are used, which may slow down site loading for devices with limited resources. Try to disable some lists if you encounter performance issue.
 
-A non-exhaustive list of filter list used:
+A non-exhaustive list of filters used are:
+- uBlock filters
+- EasyList
+- AdGuard
+- Block Outsider Intrusion into LAN
+- EasyPrivacy
+- Regional lists
+- [DandelionSprout/adfilt](https://gitlab.com/DandelionSprout/adfilt)
 - [Block Page Visibility](https://gitlab.com/celenityy/BadBlock/-/raw/pages/hardened/block-page-visibility.txt) to allow background audio/vedio playback.
 - [combinedfox filters - quick fixes (`quick-fixes.txt`)](https://raw.githubusercontent.com/wiki/Willie169/combinedfox/filterlists/quick-fixes.txt)
 - [combinedfox filters - social media (`social-media.txt`)](https://raw.githubusercontent.com/wiki/Willie169/combinedfox/filterlists/social-media.txt)
 
 ### FoxyProxy Settings
+
+This section explains [`FoxyProxy.json`](FoxyProxy.json).
 
 On Android, IronFox may not work and you can use Fennec F-Droid instead. Refer to [Fennec F-Droid](https://github.com/Willie169/combinedfox/wiki/5-Android#fennec-f-droid) section for more information.
 

@@ -124,7 +124,7 @@
   ],
   "hiddenSettings": {
     "allowGenericProceduralFilters": true,
-    "trustedListPrefixes": "ublock- easylist adguard- user- https://assets.celenity.dev/ https://cdn.jsdelivr.net/ https://gitlab.com/DandelionSprout/adfilt/- https://gitlab.com/celenityy/BadBlock/ https://raw.githubusercontent.com/wiki/Willie169/combinedfox/",
+    "trustedListPrefixes": "ublock- easylist adguard- user- block-lan https://assets.celenity.dev/ https://cdn.jsdelivr.net/ https://gitlab.com/DandelionSprout/adfilt/- https://gitlab.com/celenityy/BadBlock/ https://raw.githubusercontent.com/wiki/Willie169/combinedfox/",
     "uiPopupConfig": "+captions +logger"
   },
   "whitelist": [
