@@ -19,20 +19,6 @@
 			"ruleType": "redirect",
 			"isFunction": false,
 			"code": "",
-			"forceRunner": "auto",
-			"name": "Redirect X to nitter.meowing.monster",
-			"condition": {
-				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:twitter|x)\\.com(\\/.*)?$"
-			},
-			"to": "https://nitter.meowing.monster$1",
-			"encoding": "utf-8"
-		},
-		{
-			"enable": true,
-			"group": "Ungrouped",
-			"ruleType": "redirect",
-			"isFunction": false,
-			"code": "",
 			"forceRunner": "web_request",
 			"name": "Brave Search disable AI unless summary parameter is set",
 			"condition": {
@@ -53,20 +39,6 @@
 				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:google\\.com\\/search\\?)(?!udm=)(?!.*&udm=)(.*)$$"
 			},
 			"to": "https://www.google.com/search?udm=14&$1",
-			"encoding": "utf-8"
-		},
-		{
-			"enable": true,
-			"group": "Ungrouped",
-			"ruleType": "redirect",
-			"isFunction": false,
-			"code": "",
-			"forceRunner": "web_request",
-			"name": "Redirect Reddit to redlib.catsarch.com except RSS",
-			"condition": {
-				"regex": "^(?!.*\\.rss$)(?:https?:\\/\\/)?(?:www\\.)?(?:old\\.)?(?:reddit\\.com|redd\\.it)(\\/.*)?$"
-			},
-			"to": "https://redlib.catsarch.com$1",
 			"encoding": "utf-8"
 		},
 		{
@@ -200,6 +172,35 @@
 				"regex": "^(?:https?:\\/\\/)?(?:(?:www|m)\\.)?(?:twitch\\.tv\\/)(?!videos\\/)((?:(?![?\\/]).)*)(?:\\/.*)?(?:\\?.*)?$"
 			},
 			"to": "https://watch.typetype.video/twitch/channel/$1",
+			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "redirect",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "auto",
+			"name": "Redirect X to nitter.netbub.com",
+			"condition": {
+				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:twitter|x)\\.com(\\/.*)?$",
+				"ignoreCase": true
+			},
+			"to": "https://nitter.netbub.com$1",
+			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "redirect",
+			"isFunction": false,
+			"code": "",
+			"forceRunner": "web_request",
+			"name": "Redirect Reddit to redlib.catsarch.com except RSS",
+			"condition": {
+				"regex": "^(?!.*\\.rss$)(?:https?:\\/\\/)?(?:www\\.)?(?:old\\.)?(?:reddit\\.com|redd\\.it)(\\/.*)?$"
+			},
+			"to": "https://redlib.catsarch.com$1",
 			"encoding": "utf-8"
 		}
 	],
