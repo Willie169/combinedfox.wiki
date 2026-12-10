@@ -120,7 +120,7 @@ This section explains my Header Editor rules in [`HE.json`](HE.json), which incl
 - [Instagram](https://instagram.com): Redirect to [kittygr.am](https://kittygr.am), the official [Kittygram](https://codeberg.org/irelephant/kittygram) instance.
 - [Pixiv](https://pixiv.net): Redirect artworks and users to [pixiv.perennialte.ch](https://pixiv.perennialte.ch), the official [PixivFE](https://codeberg.org/PixivFE/PixivFE) instance.
 - [Reddit](https://reddit.com): Redirect to [redlib.catsarch.com](https://redlib.catsarch.com), an [Redlib](https://github.com/redlib-org/redlib) instance, except RSS links, that is, `<subreddit or user link>.rss`.
-- [X (Twitter)](https://x.com): Redirect to [nitter.meowing.monster](https://nitter.meowing.monster), an [Nitter](https://github.com/zedeus/nitter) instance.
+- [X (Twitter)](https://x.com): Redirect to [nitter.netbub.com](https://nitter.netbub.com), an [Nitter](https://github.com/zedeus/nitter) instance.
 - [YouTube](https://youtube.com): Redirect to [invidious.nerdvpn.de](https://invidious.nerdvpn.de), an [Invidious](https://github.com/iv-org/invidious) instance that allows embedded videos. [youtube-nocookie.com](https://youtube-nocookie.com) is not redirected since doing so will break [Duck Player](https://duckduckgo.com/duckduckgo-help-pages/duck-player).
 - [Zhihu](https://zhihu.com): Spoof User-Agent to Android Firefox to skip login on desktop. If you are using AdGuard – Mobile App Banners filterlist, also use <a href="https://raw.githubusercontent.com/wiki/Willie169/combinedfox/filterlists/quick-fixes.txt">combinedfox filters - quick fixes (<code>quick-fixes.txt</code>)</a> to fix that 点击查看全文 (Click to view the full text) can't be clicked.
 
