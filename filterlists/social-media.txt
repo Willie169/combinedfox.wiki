@@ -86,3 +86,7 @@ facebook.com##.bottom.fixed-container.m
 
 ! Remove Ready to transform your studies? popup
 bunpro.jp##.text-center.p-16.bg-primary-bg.border-t-rim.border-t.gap-8.w-full.grid.pointer-events-auto
+
+! https://www.reddit.com/r/uBlockOrigin/comments/1x40421/remove_chatgpts_get_pro_banner_chatgptcom
+! Remove ChatGPT's "Get Pro" banner 
+chatgpt.com##form[data-composer-placement="thread"]>.contents>.w-full:has(button[aria-label="Dismiss ChatGPT beacon banner"])
