@@ -19,6 +19,21 @@
 			"ruleType": "redirect",
 			"isFunction": false,
 			"code": "",
+			"forceRunner": "auto",
+			"name": "Redirect X to nitter.netbub.com",
+			"condition": {
+				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:twitter|x)\\.com(\\/.*)?$",
+				"ignoreCase": true
+			},
+			"to": "https://nitter.netbub.com$1",
+			"encoding": "utf-8"
+		},
+		{
+			"enable": true,
+			"group": "Ungrouped",
+			"ruleType": "redirect",
+			"isFunction": false,
+			"code": "",
 			"forceRunner": "web_request",
 			"name": "Brave Search disable AI unless summary parameter is set",
 			"condition": {
@@ -53,21 +68,6 @@
 				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:instagram\\.com|ig\\.me)(\\/.*)?$"
 			},
 			"to": "https://kittygr.am$1",
-			"encoding": "utf-8"
-		},
-		{
-			"enable": true,
-			"group": "Ungrouped",
-			"ruleType": "redirect",
-			"isFunction": false,
-			"code": "",
-			"forceRunner": "web_request",
-			"name": "Redirect YouTube video to invidious.nerdvpn.de",
-			"condition": {
-				"regex": "^(?:https?:\\/\\/)?(?:(?:www|m)\\.)?(?:youtube\\.com|youtu\\.be)(\\/.*)?$",
-				"ignoreCase": true
-			},
-			"to": "https:/invidious.nerdvpn.de$1",
 			"encoding": "utf-8"
 		},
 		{
@@ -180,13 +180,12 @@
 			"ruleType": "redirect",
 			"isFunction": false,
 			"code": "",
-			"forceRunner": "auto",
-			"name": "Redirect X to nitter.netbub.com",
+			"forceRunner": "web_request",
+			"name": "Redirect Reddit to redlib.catsarch.com except RSS",
 			"condition": {
-				"regex": "^(?:https?:\\/\\/)?(?:www\\.)?(?:twitter|x)\\.com(\\/.*)?$",
-				"ignoreCase": true
+				"regex": "^(?!.*\\.rss$)(?:https?:\\/\\/)?(?:www\\.)?(?:old\\.)?(?:reddit\\.com|redd\\.it)(\\/.*)?$"
 			},
-			"to": "https://nitter.netbub.com$1",
+			"to": "https://redlib.catsarch.com$1",
 			"encoding": "utf-8"
 		},
 		{
@@ -196,11 +195,12 @@
 			"isFunction": false,
 			"code": "",
 			"forceRunner": "web_request",
-			"name": "Redirect Reddit to redlib.catsarch.com except RSS",
+			"name": "Redirect YouTube to invidious.nerdvpn.de except RSS",
 			"condition": {
-				"regex": "^(?!.*\\.rss$)(?:https?:\\/\\/)?(?:www\\.)?(?:old\\.)?(?:reddit\\.com|redd\\.it)(\\/.*)?$"
+				"regex": "^(?:https?:\\/\\/)?(?:(?:www|m)\\.)?(?:youtube\\.com|youtu\\.be)(\\/(?:(?!feeds).)*)?$",
+				"ignoreCase": true
 			},
-			"to": "https://redlib.catsarch.com$1",
+			"to": "https:/invidious.nerdvpn.de$1",
 			"encoding": "utf-8"
 		}
 	],
